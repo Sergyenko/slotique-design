@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique for Business — Calendar</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { background: var(--cream); }
+  .app { display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
+  .sidebar { background: var(--charcoal); color: var(--cream); padding: 20px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .sb-brand { display: flex; align-items: center; gap: 8px; padding: 8px 8px 20px; }
+  .sb-brand .name { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--cream); }
+  .sb-brand .biz { font-size: 11px; color: var(--charcoal-300); margin-top: 2px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--r-md); font-size: 13px; color: var(--charcoal-300); cursor: pointer; transition: all .12s ease; }
+  .sb-link:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+  .sb-link.active { background: rgba(255,255,255,0.08); color: var(--cream); }
+  .sb-link.active::before { content: ''; width: 3px; height: 16px; background: var(--terracotta); border-radius: 2px; margin-left: -10px; margin-right: 7px; }
+  .sb-section { font-family: var(--font-mono); font-size: 9px; color: var(--charcoal-300); letter-spacing: .12em; padding: 16px 10px 6px; }
+
+  .main { display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--soft-gray); flex-shrink: 0; background: var(--cream); }
+  .seg { display: inline-flex; padding: 3px; background: var(--cream-200); border-radius: 999px; }
+  .seg span { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--charcoal-500); }
+  .seg span.active { background: #fff; color: var(--charcoal); box-shadow: var(--sh-sm); }
+  .date-nav { display: flex; align-items: center; gap: 4px; }
+  .date-nav button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--soft-gray-2); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .date-label { font-family: var(--font-display); font-size: 18px; font-weight: 600; min-width: 200px; text-align: center; }
+
+  .cal-wrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .cal-head {
+    display: grid; flex-shrink: 0; border-bottom: 1px solid var(--soft-gray); background: var(--cream);
+  }
+  .cal-head .col-time { width: 60px; }
+  .cal-head .col {
+    padding: 10px 12px; text-align: left; border-right: 1px solid var(--soft-gray);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cal-body {
+    flex: 1; overflow: auto; position: relative; background: #fff;
+  }
+  .cal-grid {
+    display: grid; position: relative;
+  }
+  .col-time { width: 60px; flex-shrink: 0; background: var(--cream); border-right: 1px solid var(--soft-gray); }
+  .timelabel { height: 60px; padding: 6px 8px; font-size: 11px; color: var(--charcoal-500); font-family: var(--font-mono); border-bottom: 1px solid var(--soft-gray); }
+  .day-col { border-right: 1px solid var(--soft-gray); position: relative; }
+  .hour-row { height: 60px; border-bottom: 1px solid var(--soft-gray); }
+  .half { border-bottom: 1px dashed var(--cream-200); }
+  .now-line { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--terracotta); z-index: 5; pointer-events: none; }
+  .now-line::before { content: ''; position: absolute; left: -6px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); }
+
+  .appt {
+    position: absolute; left: 4px; right: 4px;
+    border-radius: var(--r-md); padding: 8px 10px;
+    background: #fff; box-shadow: var(--sh-sm);
+    border: 1px solid var(--soft-gray); border-left: 4px solid var(--sage);
+    cursor: grab; overflow: hidden;
+    transition: box-shadow .12s ease, transform .12s ease;
+    user-select: none; font-size: 12px;
+  }
+  .appt:hover { box-shadow: var(--sh-md); }
+  .appt.dragging { opacity: 0.7; cursor: grabbing; box-shadow: var(--sh-lg); z-index: 20; }
+  .appt.honey { border-left-color: var(--honey); background: #FBF6E8; }
+  .appt.clay { border-left-color: var(--clay); background: #FAF1ED; }
+  .appt.cancelled { border-left-color: var(--charcoal-300); background: var(--soft-gray); opacity: 0.7; text-decoration: line-through; }
+  .appt .ttl { font-weight: 600; font-size: 13px; line-height: 1.2; }
+  .appt .who { color: var(--charcoal-500); margin-top: 2px; font-size: 11px; }
+  .appt .resize-handle {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.06));
+  }
+  .appt.selected { box-shadow: 0 0 0 2px var(--terracotta), var(--sh-md); }
+
+  /* Drawer */
+  .drawer-overlay { position: fixed; inset: 0; background: rgba(43,43,43,0.3); z-index: 100; display: flex; justify-content: flex-end; }
+  .drawer { width: 420px; background: #fff; height: 100%; box-shadow: var(--sh-lg); display: flex; flex-direction: column; animation: slideIn .25s cubic-bezier(.2,.8,.2,1); }
+  @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .drawer-head { padding: 20px 24px; border-bottom: 1px solid var(--soft-gray); display: flex; justify-content: space-between; align-items: flex-start; }
+  .drawer-body { padding: 20px 24px; flex: 1; overflow-y: auto; }
+  .drawer-footer { padding: 16px 24px; border-top: 1px solid var(--soft-gray); display: flex; gap: 8px; }
+  .drawer-row { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--soft-gray); align-items: flex-start; font-size: 14px; }
+  .drawer-row:last-child { border-bottom: none; }
+  .drawer-row .lbl { width: 80px; color: var(--charcoal-500); font-size: 12px; flex-shrink: 0; padding-top: 2px; }
+
+  /* FAB */
+  .fab { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; border-radius: 50%; background: var(--terracotta); color: #fff; border: none; cursor: pointer; box-shadow: var(--sh-lg); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .fab:hover { background: var(--terracotta-700); }
+
+  /* Quick-create popover */
+  .popover { position: absolute; background: #fff; border-radius: var(--r-md); box-shadow: var(--sh-lg); border: 1px solid var(--soft-gray); padding: 14px; width: 240px; z-index: 30; }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../slotique-ui.jsx"></script>
+<div id="root"></div>
+<script type="text/babel">
+const { Ic, ICONS, Wordmark, Avatar, Stars, Badge } = window;
+const { useState, useRef, useEffect } = React;
+
+const STAFF = [
+  { id: 'mariana', name: 'Mariana R.', spec: 'Cuts, color', initials: 'MR', color: 'terra' },
+  { id: 'jules', name: 'Jules K.', spec: 'Cuts, blowouts', initials: 'JK', color: 'sage' },
+  { id: 'priya', name: 'Priya S.', spec: 'Master colorist', initials: 'PS', color: 'cream' },
+  { id: 'leo', name: 'Leo M.', spec: 'Barber', initials: 'LM', color: 'charcoal' },
+];
+
+// times in minutes since 8:00am (480). 60min = 1hr block height
+const HOUR = 60;
+const START_HOUR = 8;
+const END_HOUR = 20;
+const HOURS = END_HOUR - START_HOUR;
+
+const INITIAL_APPTS = [
+  { id: 'a1', staff: 'mariana', start: 60, end: 135, title: 'Haircut & blowout', client: 'Ada Delacroix', status: 'confirmed', price: 85 },
+  { id: 'a2', staff: 'mariana', start: 180, end: 300, title: 'Single-process color', client: 'Marisol Pena', status: 'confirmed', price: 140 },
+  { id: 'a3', staff: 'mariana', start: 360, end: 540, title: 'Balayage', client: 'Hana T.', status: 'pending', price: 240 },
+  { id: 'a4', staff: 'jules', start: 90, end: 135, title: 'Wash & style', client: 'Jordan B.', status: 'confirmed', price: 55 },
+  { id: 'a5', staff: 'jules', start: 165, end: 240, title: 'Haircut', client: 'Sam R.', status: 'noshow', price: 65 },
+  { id: 'a6', staff: 'jules', start: 270, end: 345, title: 'Cut & blowout', client: 'Lola V.', status: 'confirmed', price: 85 },
+  { id: 'a7', staff: 'priya', start: 30, end: 210, title: 'Highlights', client: 'Eleanor W.', status: 'confirmed', price: 220 },
+  { id: 'a8', staff: 'priya', start: 270, end: 450, title: 'Color correction', client: 'Mia K.', status: 'confirmed', price: 320 },
+  { id: 'a9', staff: 'leo', start: 60, end: 105, title: 'Beard trim', client: 'Theo H.', status: 'confirmed', price: 35 },
+  { id: 'a10', staff: 'leo', start: 120, end: 165, title: 'Haircut', client: 'Marcus J.', status: 'confirmed', price: 45 },
+  { id: 'a11', staff: 'leo', start: 180, end: 240, title: 'Cut + beard', client: 'Will C.', status: 'cancelled', price: 60 },
+  { id: 'a12', staff: 'leo', start: 270, end: 315, title: 'Hot towel shave', client: 'Drew L.', status: 'confirmed', price: 50 },
+];
+
+function minToTime(m) {
+  const total = m + START_HOUR * 60;
+  const h = Math.floor(total / 60);
+  const mm = total % 60;
+  const ampm = h >= 12 ? 'pm' : 'am';
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12}:${String(mm).padStart(2,'0')}${ampm}`;
+}
+
+function App() {
+  const [appts, setAppts] = useState(INITIAL_APPTS);
+  const [selected, setSelected] = useState(null);
+  const [drawer, setDrawer] = useState(null);
+  const [popover, setPopover] = useState(null);
+  const [view, setView] = useState('day');
+  const [drag, setDrag] = useState(null); // {id, mode: 'move'|'resize', startY, origStart, origEnd}
+  const gridRef = useRef(null);
+
+  // Drag-and-resize logic (15-minute snap)
+  useEffect(() => {
+    if (!drag) return;
+    function move(e) {
+      const dy = e.clientY - drag.startY;
+      const minutes = Math.round(dy / (HOUR / 60) / 15) * 15; // snap 15 min
+      setAppts(prev => prev.map(a => {
+        if (a.id !== drag.id) return a;
+        if (drag.mode === 'move') {
+          let s = drag.origStart + minutes;
+          let e = drag.origEnd + minutes;
+          // clamp
+          const len = drag.origEnd - drag.origStart;
+          if (s < 0) { s = 0; e = len; }
+          if (e > HOURS * 60) { e = HOURS * 60; s = e - len; }
+          return { ...a, start: s, end: e };
+        } else {
+          // resize
+          let e = drag.origEnd + minutes;
+          if (e < a.start + 15) e = a.start + 15;
+          if (e > HOURS * 60) e = HOURS * 60;
+          return { ...a, end: e };
+        }
+      }));
+    }
+    function up() { setDrag(null); }
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+  }, [drag]);
+
+  function startDrag(e, a, mode) {
+    e.stopPropagation();
+    setSelected(a.id);
+    setDrag({ id: a.id, mode, startY: e.clientY, origStart: a.start, origEnd: a.end });
+  }
+
+  function handleSlotClick(e, staffId) {
+    if (drag) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    const minute = Math.round(y / (HOUR/60) / 15) * 15;
+    setPopover({ staff: staffId, start: minute, x: e.clientX, y: e.clientY });
+  }
+
+  function statusClass(s) {
+    if (s === 'pending') return 'honey';
+    if (s === 'noshow') return 'clay';
+    if (s === 'cancelled') return 'cancelled';
+    return '';
+  }
+
+  const selectedAppt = appts.find(a => a.id === drawer);
+
+  const totalToday = appts.filter(a=>a.status!=='cancelled').reduce((sum,a)=>sum+a.price, 0);
+  const visibleStaff = view === 'day' ? STAFF : STAFF.slice(0,1);
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="sb-brand">
+          <span style={{ width: 32, height: 32, borderRadius: 8, background: 'var(--terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ width: 16, height: 16, borderRadius: '50%', background: 'var(--cream)' }}/>
+          </span>
+          <div>
+            <div className="name">Slotique</div>
+            <div className="biz">Driftwood &amp; Co.</div>
+          </div>
+        </div>
+        <div className="sb-section">WORKSPACE</div>
+        <div className="sb-link active"><Ic d={ICONS.cal} size={16}/>Calendar</div>
+        <div className="sb-link"><Ic d={ICONS.card} size={16}/>Sales</div>
+        <div className="sb-link"><Ic d={ICONS.user} size={16}/>Clients</div>
+        <div className="sb-link"><Ic d={ICONS.scissors} size={16}/>Catalog</div>
+        <div className="sb-link"><Ic d={ICONS.bell} size={16}/>Marketing</div>
+        <div className="sb-link"><Ic d={ICONS.user} size={16}/>Team</div>
+        <div className="sb-section">INSIGHTS</div>
+        <div className="sb-link"><Ic d={ICONS.star} size={16}/>Reports</div>
+        <div className="sb-link"><Ic d={ICONS.heart} size={16}/>Online presence</div>
+        <div style={{ flex: 1 }}/>
+        <div className="sb-link" style={{ marginBottom: 8 }}>
+          <Avatar initials="DC" color="cream" size={28}/>
+          <div style={{ flex: 1 }}>
+            <div style={{ color: 'var(--cream)', fontSize: 12, fontWeight: 600 }}>Driftwood Owner</div>
+            <div style={{ fontSize: 10, color: 'var(--charcoal-300)' }}>Solo plan</div>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main">
+        <div className="topbar">
+          <div className="date-nav">
+            <button><Ic d={ICONS.chevL} size={14}/></button>
+            <button style={{ width: 'auto', padding: '0 12px', fontSize: 13 }}>Today</button>
+            <button><Ic d={ICONS.chevR} size={14}/></button>
+          </div>
+          <div className="date-label">Tue, May 12 2026</div>
+          <div className="seg">
+            <span className={view==='day'?'active':''} onClick={()=>setView('day')}>Day</span>
+            <span className={view==='week'?'active':''} onClick={()=>setView('week')}>Week</span>
+            <span>Month</span>
+          </div>
+          <div style={{ flex: 1 }}/>
+          <div style={{ fontSize: 13, color: 'var(--charcoal-700)' }}>
+            <span style={{ fontWeight: 600 }}>${totalToday}</span> booked today · {appts.filter(a=>a.status!=='cancelled').length} appointments
+          </div>
+          <button className="btn btn-secondary btn-sm"><Ic d={ICONS.filter} size={14}/> All staff</button>
+          <button className="btn btn-primary btn-sm"><Ic d={ICONS.plus} size={14}/> New</button>
+        </div>
+
+        <div className="cal-wrap">
+          <div className="cal-head" style={{ gridTemplateColumns: `60px repeat(${visibleStaff.length}, 1fr)` }}>
+            <div className="col-time"></div>
+            {visibleStaff.map(s => (
+              <div key={s.id} className="col">
+                <Avatar initials={s.initials} color={s.color} size={32}/>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>{s.name}</div>
+                  <div style={{ fontSize: 11, color: 'var(--charcoal-500)' }}>{s.spec}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="cal-body" ref={gridRef} onClick={()=>{ setSelected(null); setPopover(null); }}>
+            <div className="cal-grid" style={{ gridTemplateColumns: `60px repeat(${visibleStaff.length}, 1fr)`, height: HOURS * HOUR }}>
+              <div className="col-time">
+                {Array.from({length: HOURS}).map((_,i)=> {
+                  const h = START_HOUR + i;
+                  const ampm = h >= 12 ? 'pm' : 'am';
+                  const h12 = ((h + 11) % 12) + 1;
+                  return <div key={i} className="timelabel">{h12}:00{ampm}</div>;
+                })}
+              </div>
+              {visibleStaff.map(s => (
+                <div key={s.id} className="day-col" onClick={(e)=>handleSlotClick(e, s.id)}>
+                  {Array.from({length: HOURS}).map((_,i)=>(
+                    <div key={i} className="hour-row half"></div>
+                  ))}
+                  {/* Now line at 1:25pm = 5h 25m from 8 = 325 */}
+                  <div className="now-line" style={{ top: 325 }}></div>
+                  {appts.filter(a=>a.staff===s.id).map(a => {
+                    const top = a.start;
+                    const h = a.end - a.start;
+                    return (
+                      <div key={a.id}
+                           className={`appt ${statusClass(a.status)} ${selected===a.id?'selected':''} ${drag?.id===a.id?'dragging':''}`}
+                           style={{ top, height: h }}
+                           onMouseDown={(e)=>startDrag(e, a, 'move')}
+                           onClick={(e)=>{ e.stopPropagation(); setSelected(a.id); }}
+                           onDoubleClick={(e)=>{ e.stopPropagation(); setDrawer(a.id); }}>
+                        <div className="ttl">{a.title}</div>
+                        <div className="who">{a.client} · {minToTime(a.start)} – {minToTime(a.end)}</div>
+                        {h > 50 && a.status !== 'cancelled' && <div style={{ fontSize: 11, color: 'var(--charcoal-500)', marginTop: 4 }}>${a.price}</div>}
+                        <div className="resize-handle" onMouseDown={(e)=>startDrag(e, a, 'resize')}/>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Popover quick-create */}
+        {popover && (
+          <div className="popover" style={{ left: popover.x + 8, top: popover.y + 8 }} onClick={(e)=>e.stopPropagation()}>
+            <div style={{ fontSize: 11, color: 'var(--charcoal-500)', fontFamily: 'var(--font-mono)', letterSpacing: '.06em' }}>NEW · {minToTime(popover.start)}</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, marginTop: 4 }}>Quick add</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12 }}>
+              <button className="btn btn-secondary btn-sm" style={{ justifyContent: 'flex-start' }}><Ic d={ICONS.cal} size={14}/> Appointment</button>
+              <button className="btn btn-secondary btn-sm" style={{ justifyContent: 'flex-start' }}><Ic d={ICONS.card} size={14}/> Walk-in sale</button>
+              <button className="btn btn-secondary btn-sm" style={{ justifyContent: 'flex-start' }}><Ic d={ICONS.x} size={14}/> Block time</button>
+            </div>
+            <button className="btn btn-tertiary btn-sm" style={{ marginTop: 8, width: '100%' }} onClick={()=>setPopover(null)}>Cancel</button>
+          </div>
+        )}
+
+        <button className="fab" onClick={(e)=>{ e.stopPropagation(); setPopover({ staff: 'mariana', start: 0, x: window.innerWidth - 280, y: window.innerHeight - 220 }); }}>
+          <Ic d={ICONS.plus} size={22} stroke={2.2}/>
+        </button>
+      </main>
+
+      {/* Drawer */}
+      {drawer && selectedAppt && (
+        <div className="drawer-overlay" onClick={()=>setDrawer(null)}>
+          <div className="drawer" onClick={(e)=>e.stopPropagation()}>
+            <div className="drawer-head">
+              <div>
+                <Badge tone={selectedAppt.status==='pending'?'honey':selectedAppt.status==='noshow'?'clay':'sage'}>● {selectedAppt.status}</Badge>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 600, marginTop: 8 }}>{selectedAppt.title}</div>
+                <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 4 }}>{minToTime(selectedAppt.start)} – {minToTime(selectedAppt.end)} · {selectedAppt.end - selectedAppt.start} min</div>
+              </div>
+              <button className="iconbtn" style={{ width: 32, height: 32, border: 'none', background: 'var(--cream-200)', borderRadius: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={()=>setDrawer(null)}><Ic d={ICONS.x} size={16}/></button>
+            </div>
+            <div className="drawer-body">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0' }}>
+                <Avatar initials={selectedAppt.client.split(' ').map(s=>s[0]).join('').slice(0,2)} color="terra" size={48}/>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16 }}>{selectedAppt.client}</div>
+                  <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>4th visit · Last: Mar 28</div>
+                </div>
+                <button className="btn btn-tertiary btn-sm" style={{ marginLeft: 'auto' }}>View profile</button>
+              </div>
+              <div className="drawer-row"><div className="lbl">Service</div><div>{selectedAppt.title} · ${selectedAppt.price}</div></div>
+              <div className="drawer-row"><div className="lbl">Stylist</div><div>{STAFF.find(s=>s.id===selectedAppt.staff)?.name}</div></div>
+              <div className="drawer-row"><div className="lbl">Notes</div><div style={{ color: 'var(--charcoal-500)', fontStyle: 'italic' }}>"Same as last time — a little shorter on the sides."</div></div>
+              <div className="drawer-row"><div className="lbl">Payment</div><div>Visa ···· 4242 · captured at checkout</div></div>
+              <div className="drawer-row" style={{ borderBottom: 'none' }}>
+                <div className="lbl">Tags</div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <Badge tone="gray">VIP</Badge>
+                  <Badge tone="gray">Allergies on file</Badge>
+                </div>
+              </div>
+            </div>
+            <div className="drawer-footer">
+              <button className="btn btn-tertiary"><Ic d={ICONS.edit} size={14}/></button>
+              <button className="btn btn-tertiary">Reschedule</button>
+              <div style={{ flex: 1 }}/>
+              <button className="btn btn-primary">Check out · ${selectedAppt.price}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

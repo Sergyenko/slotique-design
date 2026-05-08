@@ -1,0 +1,251 @@
+🦥
+SLOTIQUE
+Take it slow. Look your best.
+Design Specification for Prototype
+Salon, Spa &amp; Wellness Booking Platform
+Inspired by Fresha — reimagined with a slow-living mascot
+Version 1.0   •   May 2026
+## 1. Project Overview
+Slotique is a salon, spa, and wellness booking marketplace and business management platform. The product is a feature replica of Fresha (fresha.com) with a distinct brand identity centered on a baby sloth mascot and a calmer, more nature-inspired aesthetic. The platform serves two audiences from the same codebase: clients who discover and book beauty/wellness appointments, and businesses (salons, spas, barbers, nail technicians, massage therapists) who manage their calendar, payments, clients, and marketing.
+The brand voice plays on the sloth&apos;s slow-living personality. Where Fresha is bright, energetic and corporate-blue, Slotique is unhurried, warm, and earthy. Booking should feel like a small act of self-care, not a transaction.
+## Tagline &amp; Voice
+Primary tagline: &quot;Take it slow. Look your best.&quot;
+Alternate taglines: &quot;Hang on to your appointments.&quot; / &quot;Beauty, on sloth time.&quot;
+Voice: warm, gently witty, never corporate. Microcopy occasionally references slow-living (&quot;Hanging in the calendar&quot;, &quot;No rush — your slot&apos;s saved&quot;).
+## Mascot: Sage the Baby Sloth
+The mascot is a baby three-toed sloth named Sage. Sage appears throughout the product as illustrated spot graphics — never photo-real. The illustration style is soft, rounded, with muted earth tones. Sage&apos;s expressions vary by context: sleeping (loading states), waving (welcome), holding scissors (booking confirmed), hanging from a calendar (scheduling).
+Empty states always feature Sage in a relevant pose.
+Loading spinners use a slowly rotating sloth instead of a generic spinner.
+Confirmation screens feature Sage with a small celebratory leaf.
+## 2. Brand &amp; Visual Identity
+## Color Palette
+The palette draws from a sloth&apos;s natural habitat: sage greens, warm cream, soft terracotta. This deliberately departs from Fresha&apos;s bright cyan-blue.
+Token
+Hex
+Use
+WCAG
+Primary / Sage
+#7A9B7E
+Buttons, links, accents
+AA on cream
+Background / Cream
+#F5EFE6
+App background, cards
+—
+Accent / Terracotta
+#C97B5C
+CTAs, highlights, logo
+AA on cream
+Text / Charcoal
+#2B2B2B
+Body copy, headings
+AAA
+Muted / Soft Gray
+#EAE7E1
+Borders, dividers
+—
+Success / Moss
+#5C8A66
+Confirmations
+AA
+Warning / Honey
+#D4A24C
+Alerts, pending state
+AA
+Error / Clay
+#B5523C
+Errors, destructive
+AA
+## Typography
+Display / Headings: &quot;Fraunces&quot; (serif, slightly soft and editorial). Weights 500–700.
+Body / UI: &quot;Inter&quot; (sans-serif). Weights 400, 500, 600.
+Mono (rare, used for IDs/codes): &quot;JetBrains Mono&quot;.
+Type scale (px / line-height): H1 40/48 · H2 32/40 · H3 24/32 · H4 20/28 · Body 16/24 · Small 14/20 · Caption 12/16.
+## Logo
+Wordmark &quot;Slotique&quot; set in Fraunces SemiBold, with the dot of the &quot;i&quot; replaced by a tiny sloth silhouette hanging from a horizontal branch that doubles as a baseline accent. App icon is a circular cream tile with a stylized sloth face in terracotta and sage.
+## Iconography
+Use a single icon set throughout (recommended: Lucide or Phosphor Duotone). 1.5px stroke, rounded line caps. Icon size scales: 16, 20, 24, 32. Avoid mixing icon families.
+## Imagery &amp; Illustration
+Photography: warm, naturally-lit salon and spa imagery. Avoid cool blue tones; preference for golden-hour light and earthy tones.
+Illustration: custom Sage poses (see Section 1) plus simple botanical accents (eucalyptus, fern fronds) used sparingly as page corners and dividers.
+Avoid stock-photo &quot;smiling on a phone&quot; tropes.
+## Spacing, Radius, Elevation
+Spacing scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96.
+Border radius: sm 8px, md 12px, lg 16px, xl 24px, pill 999px. Default to 12px on cards, 999px on primary buttons.
+Shadows are soft and warm-tinted: shadow-sm 0 1px 2px rgba(43,43,43,0.06); shadow-md 0 4px 12px rgba(43,43,43,0.08); shadow-lg 0 12px 32px rgba(43,43,43,0.10). No harsh black drop shadows.
+## 3. Information Architecture
+Slotique has two distinct surfaces sharing infrastructure: the consumer marketplace (Slotique) and the business platform (Slotique for Business). Mirrors Fresha&apos;s separation of fresha.com (consumer) and partners.fresha.com (business).
+## 3.1 Consumer Marketplace — Top-level navigation
+Home / Discover (search by service, location, date)
+Categories (Hair, Nails, Skin, Massage, Brows &amp; Lashes, Barber, Wellness)
+Map view
+My Bookings
+Favorites
+Profile (account, payment methods, notifications)
+## 3.2 Business Platform — Top-level navigation
+Calendar (default landing — week/day/team views)
+Sales (POS, checkout, daily sales, payments)
+Clients (client list, profiles, history, notes, forms)
+Catalog (services, products, memberships, gift cards, packages)
+Marketing (campaigns, automations, deals, reviews)
+Team (staff, schedules, commissions, time off)
+Reports (sales, finances, performance, inventory)
+Online presence (marketplace listing, booking link, integrations)
+Settings (business profile, billing, locations, taxes)
+## 4. Consumer App — Screens to Prototype
+Each screen below should be designed for both mobile (390px) and desktop (1440px) breakpoints. Mobile-first; desktop adapts via wider grids and a persistent sidebar.
+## 4.1 Home / Discover
+Hero search bar with three fields: Service or business · Location · Date &amp; time. Primary CTA button &quot;Find slot&quot; in terracotta.
+Above-fold mascot moment: small Sage illustration with greeting (&quot;Hey, what are you in the mood for?&quot;).
+Horizontally-scrolling category chips with iconography (Hair, Nails, Skin, Massage, Brows, Barber, Wellness).
+&quot;Top-rated near you&quot; carousel of business cards.
+&quot;Available today&quot; carousel showing same-day openings — important conversion surface.
+&quot;New on Slotique&quot; section.
+Editorial section: &quot;Slow Edits&quot; — curated city guides (&quot;Best Sunday massages in Brooklyn&quot;).
+## 4.2 Search Results
+Two-pane on desktop: filters left (price range, rating, distance, services, availability), results center, map right.
+Each result card: business photo, name, neighborhood, rating + review count, price-range glyphs ($/$$/$$$), top services with prices, next available slot, distance.
+Sort: Recommended (default), Top rated, Nearest, Soonest available, Price low–high.
+Empty state: Sage napping with caption &quot;No spots match yet — try widening your dates.&quot;
+## 4.3 Business Detail Page
+Photo gallery with hero image (parallax on desktop).
+Business header: name, rating, address, hours, badges (Top Rated, New, Sustainability).
+Sticky service menu with categorized services. Each row: name, duration, price, &quot;Book&quot; button.
+Team section: photo, name, specialty, rating per stylist.
+Reviews with filter (most recent, highest, lowest, with photos).
+About / Amenities / Cancellation policy collapsible sections.
+Map and directions.
+Sticky bottom bar on mobile: &quot;Book now&quot; CTA.
+## 4.4 Booking Flow
+Multi-step flow with breadcrumb progress indicator. Each step is its own screen on mobile, side-panel on desktop.
+Step 1 — Select services (multi-select, running total in sticky footer).
+Step 2 — Select stylist (or &quot;Any available&quot; option).
+Step 3 — Select date &amp; time (calendar grid + slot list; show only real available slots).
+Step 4 — Review &amp; confirm (summary card, cancellation policy, optional notes for stylist).
+Step 5 — Sign in or sign up (phone number / email / Apple / Google).
+Step 6 — Payment (deposit if required; saved cards; Apple Pay / Google Pay).
+Step 7 — Confirmation screen with Sage holding scissors and a small leaf, calendar add-to options, and a friendly note about timing.
+## 4.5 My Bookings
+Tabs: Upcoming · Past · Cancelled.
+Each card: business name, service, stylist, date/time, status pill, primary action (Reschedule / Get directions / Rate).
+Tap-into detail view with QR code for check-in.
+Empty state: Sage hanging from a branch — &quot;Nothing on the calendar. Treat yourself?&quot;
+## 4.6 Account / Profile
+Personal info, saved payment methods, notification preferences (email, SMS, push), language, currency.
+Loyalty: points balance, tier progress (Sage / Moss / Canopy).
+Referral: &quot;Share Slotique, you both get $10.&quot;
+## 5. Business Platform — Screens to Prototype
+## 5.1 Calendar (default landing)
+Multi-column staff calendar view, color-coded per stylist.
+Top bar: today / week / month toggle, date picker, location switcher (multi-location), view filters (all staff / specific staff).
+Drag-and-drop appointments. Resize to extend duration.
+Click empty slot → quick-create appointment popover.
+Click appointment → side drawer with full detail, client info, checkout button, edit, cancel, mark no-show.
+Visual treatment: appointment blocks have rounded corners (12px), soft drop shadow, status indicated by left border (sage = confirmed, honey = pending deposit, clay = no-show, gray = cancelled).
+Floating action button bottom-right: &quot;+ New&quot; with options (Appointment / Sale / Block time).
+## 5.2 Sales / POS Checkout
+Cart pane left: services, products, memberships, gift cards, add-ons. Subtotal, discounts, taxes, tip suggestions, total.
+Catalog grid right: search and tap-to-add. Tabs for Services, Products, Memberships, Gift cards, Packages.
+Payment screen: card terminal, tap-to-pay, cash, gift card, saved card, split payment, partial payment.
+Receipt options: email, SMS, print, no receipt.
+End-of-day summary view.
+## 5.3 Clients
+List view with search, filters (last visit, lifetime value, source, tags).
+Client profile: contact info, appointment history, notes, photos (consent tracked), forms completed, lifetime value, preferred stylist, marketing consent toggles, tags.
+Quick actions: book, message, view forms, add note.
+## 5.4 Catalog
+Services: name, category, duration, price, online bookable toggle, deposit required, eligible staff, resources required (rooms/equipment).
+Products: name, SKU, cost, retail price, stock, low-stock alert.
+Memberships, gift cards, packages — each with their own setup screen.
+## 5.5 Marketing
+Dashboard with key metrics (campaigns sent, revenue attributed, repeat-visit rate).
+Campaign builder: email &amp; SMS, with templates (&quot;Win-back lapsed clients&quot;, &quot;Birthday&quot;, &quot;Last-minute openings&quot;, &quot;Seasonal offer&quot;).
+Automations: appointment reminders, no-show prevention, post-visit thanks, review requests, birthday discounts.
+Deals: flash deals visible to marketplace users.
+Reviews inbox with reply, report, and Google sync toggle.
+## 5.6 Team
+Staff list: photo, role, working hours, services they perform, commission rate.
+Schedule editor (weekly grid, recurring shifts, time off).
+Commissions and payroll summary.
+Permissions matrix per role.
+## 5.7 Reports
+Sales (revenue by service, by staff, by day).
+Finances (payments, refunds, tips, taxes).
+Clients (new vs returning, retention, lifetime value).
+Inventory (stock levels, sell-through, low-stock alerts).
+All reports exportable to CSV/PDF and date-range filterable.
+## 5.8 Online Presence
+Marketplace profile editor (photos, description, amenities, cancellation policy).
+Direct booking link for own website / Instagram / Google.
+Integrations: Google Business, Meta Pixel, Google Analytics, Mailchimp, Xero/QuickBooks.
+## 5.9 Settings
+Business profile, locations, hours, taxes, currencies.
+Subscription &amp; billing (plans: Solo, Studio, Salon, Enterprise).
+Cancellation &amp; no-show policy.
+Forms &amp; consent templates.
+Notification settings (templates for SMS/email reminders).
+## 6. Component Library
+Build the prototype with a small, consistent set of components. Each should have default, hover, focus, active, disabled, and loading states.
+## Core components
+Button — primary (terracotta), secondary (sage outline), tertiary (text), destructive (clay). Sizes sm/md/lg. Pill radius.
+Input — text, email, phone, password (with reveal), search (with leading icon), with helper and error text.
+Select / Combobox / Multi-select with search.
+Date picker (single, range, with time slots).
+Checkbox, Radio, Toggle, Slider.
+Card — service card, business card, appointment card, stat card.
+Tag / Chip / Badge — filter chips, status badges, category tags.
+Avatar (with initials fallback), AvatarGroup.
+Modal, Drawer, Sheet (mobile), Popover, Tooltip.
+Tabs, Segmented control, Accordion.
+Toast, Banner, Inline alert.
+Empty state — always with a Sage illustration.
+Loading — skeleton screens preferred; sloth-spinner only for transitions &gt; 800ms.
+Pagination, Stepper, Breadcrumbs.
+Table with sortable columns and row actions (business platform).
+## Patterns
+Search-with-suggestions used in Discover and Catalog.
+Sticky bottom CTA bar on mobile booking flow.
+Side drawer for detail views (appointment, client) without leaving the calendar.
+Inline editing on calendar appointments — no full-page navigation.
+## 7. Accessibility &amp; Quality Bar
+WCAG 2.2 AA minimum across all screens.
+Color contrast verified for every text/background combination listed in palette.
+Focus rings — 2px sage outline with 2px offset; never remove the focus indicator.
+Hit targets 44×44pt minimum on mobile.
+All form fields have visible labels (no placeholder-as-label).
+Calendar and booking flows fully keyboard-navigable; date picker reachable via arrow keys.
+Screen reader announcements for live booking-slot updates and toast notifications.
+Reduced-motion media query respected — sloth-spinner becomes a static icon, parallax disabled.
+Localization-ready — no concatenated strings; copy externalized; date/time/currency formatted per locale.
+## 8. Prototype Deliverables
+When building the design prototype, produce the following in order. Each can be a discrete artifact.
+## Phase 1 — Foundations
+Brand sheet artifact: logo lockups, palette swatches with hex/contrast, type scale, spacing scale, mascot poses.
+Component library artifact: each component with all states, on a single scrollable page.
+## Phase 2 — Consumer marketplace
+Mobile screens: Home, Search results, Business detail, Booking flow (7 steps), My bookings, Profile.
+Desktop screens: Home, Search results with map, Business detail, Booking modal flow.
+## Phase 3 — Business platform
+Desktop screens: Calendar (week + day views), Appointment side drawer, POS checkout, Client profile, Service catalog editor, Marketing campaign builder, Reports dashboard.
+Mobile screens: Calendar (day view), Quick checkout, Client lookup.
+## Phase 4 — Marketing site
+Public landing page for Slotique for Business (mirror of fresha.com/for-business): hero, feature grid, testimonials, pricing table, FAQ.
+## Format
+Each screen as a self-contained HTML artifact using Tailwind, inline SVG for the mascot, and the color tokens defined in Section 2.
+Use real-feeling content (sample salon names, plausible service prices in USD, realistic stylist names) — no Lorem Ipsum.
+Mobile artifacts at 390px wide, desktop at 1440px wide, both centered in viewport with a soft cream background outside the frame.
+## 9. Differentiation Notes
+Slotique should feel like its own brand, not a Fresha skin. The following are intentional departures.
+Fresha is bright cyan and white; Slotique is sage, cream, and terracotta.
+Fresha uses geometric sans-serifs throughout; Slotique pairs a soft serif (Fraunces) with Inter for warmth.
+Fresha&apos;s voice is efficient and corporate; Slotique&apos;s voice is warm, slightly playful, references slow living.
+Fresha has no central mascot; Sage is a recurring character that gives Slotique personality.
+Fresha&apos;s empty states are utilitarian; Slotique&apos;s are illustrated and on-brand.
+Loyalty tiers: Fresha doesn&apos;t have named tiers; Slotique uses Sage / Moss / Canopy.
+Editorial &quot;Slow Edits&quot; section is unique to Slotique — curated content that Fresha doesn&apos;t surface.
+## 10. Out of Scope (for the prototype)
+Real backend, authentication, or payments — all flows are mocked.
+Multi-language localization beyond English copy.
+Native iOS/Android shells — web prototype only.
+Full admin/superuser tooling for Slotique&apos;s own staff.
+— end of specification —

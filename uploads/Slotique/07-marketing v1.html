@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Booking, with feeling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--cream); }
+  .nav { display: flex; align-items: center; gap: 28px; padding: 22px 48px; max-width: 1280px; margin: 0 auto; }
+  .nav .links { display: flex; gap: 24px; font-size: 14px; color: var(--charcoal-700); }
+  .nav .links a { cursor: pointer; }
+  .nav .actions { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; color: var(--terracotta); letter-spacing: .12em; text-transform: uppercase; }
+  h1.hero { font-family: var(--font-display); font-weight: 600; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; letter-spacing: -0.02em; margin: 16px 0 24px; }
+  h1.hero em { font-style: italic; color: var(--terracotta); font-weight: 500; }
+  .lead { font-size: 19px; line-height: 1.45; color: var(--charcoal-700); max-width: 540px; }
+
+  /* Hero V1 — Default */
+  .hero-v1 { padding: 32px 0 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .hero-card-stack { position: relative; height: 540px; }
+  .hero-card { position: absolute; background: #fff; border-radius: 18px; padding: 22px; box-shadow: var(--sh-lg); border: 1px solid var(--soft-gray); }
+  .hero-card.c1 { top: 0; right: 40px; width: 360px; transform: rotate(-2deg); }
+  .hero-card.c2 { top: 180px; left: 0; width: 320px; transform: rotate(2deg); z-index: 2; }
+  .hero-card.c3 { bottom: 0; right: 0; width: 280px; transform: rotate(-1deg); }
+
+  /* Hero V2 — Big type */
+  .hero-v2 { padding: 32px 0 80px; text-align: center; }
+  .hero-v2 h1 { font-size: clamp(60px, 12vw, 156px); line-height: 0.92; }
+  .hero-v2 .lead { margin: 32px auto; }
+
+  /* Hero V3 — Side image */
+  .hero-v3 { padding: 32px 0 80px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .full-photo { aspect-ratio: 4/5; border-radius: 24px; background: linear-gradient(135deg, var(--terracotta-100), var(--cream-200)); display: flex; align-items: center; justify-content: center; color: var(--charcoal-500); font-size: 13px; position: relative; overflow: hidden; }
+  .full-photo::after { content: 'photo · 4:5 · salon mid-appt'; position: absolute; bottom: 16px; left: 16px; font-family: var(--font-mono); font-size: 10px; padding: 4px 8px; background: rgba(255,255,255,0.7); border-radius: 999px; }
+
+  /* Logo bar */
+  .logos { padding: 40px 0 80px; }
+  .logos-row { display: flex; gap: 48px; align-items: center; justify-content: center; flex-wrap: wrap; opacity: 0.6; }
+  .logo-ph { font-family: var(--font-display); font-style: italic; font-size: 22px; font-weight: 500; color: var(--charcoal); }
+
+  /* Section base */
+  section { padding: 80px 0; }
+  .section-h { font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; max-width: 720px; }
+  .section-sub { font-size: 17px; color: var(--charcoal-700); max-width: 540px; margin-top: 16px; }
+
+  /* Two-sided */
+  .two-sided { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .pillar { padding: 40px; border-radius: 24px; }
+  .pillar.book { background: var(--cream-200); }
+  .pillar.run { background: var(--charcoal); color: var(--cream); }
+  .pillar h3 { font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .pillar.run h3 { color: var(--cream); }
+  .pillar ul { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .pillar li { font-size: 15px; display: flex; gap: 10px; align-items: flex-start; }
+  .pillar li::before { content: '—'; color: var(--terracotta); font-weight: 600; flex-shrink: 0; }
+  .pillar.run li::before { color: var(--terracotta); }
+
+  /* Features grid */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--soft-gray); border-radius: 24px; overflow: hidden; margin-top: 56px; }
+  .feature { padding: 36px 28px; background: #fff; }
+  .feature .num { font-family: var(--font-mono); font-size: 12px; color: var(--terracotta); letter-spacing: .08em; }
+  .feature h4 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 8px 0 10px; letter-spacing: -0.01em; }
+  .feature p { font-size: 14px; color: var(--charcoal-700); line-height: 1.5; }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .quote { background: #fff; padding: 28px; border-radius: 18px; box-shadow: var(--sh-sm); }
+  .quote p { font-family: var(--font-display); font-size: 19px; line-height: 1.35; letter-spacing: -0.005em; }
+  .quote .who { display: flex; gap: 10px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--soft-gray); }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .price-card { padding: 32px 28px; border-radius: 18px; background: #fff; border: 1px solid var(--soft-gray); }
+  .price-card.featured { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .price-card .name { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; opacity: 0.8; }
+  .price-card .amt { font-family: var(--font-display); font-size: 56px; font-weight: 600; letter-spacing: -0.02em; margin: 8px 0; }
+  .price-card .amt .per { font-size: 16px; font-weight: 400; opacity: 0.6; }
+  .price-card .desc { font-size: 14px; opacity: 0.85; margin-bottom: 20px; }
+  .price-card ul { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .price-card li::before { content: '✓'; color: var(--sage); margin-right: 8px; font-weight: 600; }
+  .price-card.featured li::before { color: #fff; }
+
+  /* CTA */
+  .big-cta { background: var(--terracotta); color: #fff; padding: 100px 48px; text-align: center; border-radius: 32px; margin: 80px 0; position: relative; overflow: hidden; }
+  .big-cta::before { content: ''; position: absolute; top: -100px; right: -100px; width: 320px; height: 320px; border-radius: 50%; background: var(--terracotta-700); opacity: 0.5; }
+  .big-cta::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,0.1); }
+  .big-cta > * { position: relative; z-index: 2; }
+  .big-cta h2 { font-family: var(--font-display); font-size: clamp(40px, 7vw, 80px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .big-cta p { font-size: 18px; opacity: 0.9; max-width: 480px; margin: 20px auto 32px; }
+
+  footer { background: var(--charcoal); color: var(--cream); padding: 60px 48px 40px; }
+  .foot { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+  .foot h5 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--charcoal-300); margin-bottom: 16px; }
+  .foot a { display: block; font-size: 14px; color: var(--cream); padding: 6px 0; cursor: pointer; opacity: 0.85; }
+  .foot a:hover { opacity: 1; color: var(--terracotta); }
+  .foot-base { max-width: 1280px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px; color: var(--charcoal-300); }
+
+  /* Variation switcher */
+  .variant-switch {
+    position: fixed; top: 20px; right: 20px; background: rgba(43,43,43,0.92); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 4px; z-index: 100; display: flex; gap: 2px;
+    box-shadow: var(--sh-lg);
+  }
+  .variant-switch button {
+    padding: 8px 14px; background: transparent; border: none; color: var(--cream); cursor: pointer;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; border-radius: 999px;
+  }
+  .variant-switch button.active { background: var(--terracotta); }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="slotique-ui.jsx"></script>
+<div id="root"></div>
+
+<script type="text/babel">
+const { Ic, ICONS, Wordmark, Avatar, Stars, Badge } = window;
+const { useState } = React;
+
+function Nav() {
+  return (
+    <nav className="nav">
+      <Wordmark size={26}/>
+      <div className="links">
+        <a>For clients</a>
+        <a>For business</a>
+        <a>Pricing</a>
+        <a>About</a>
+      </div>
+      <div className="actions">
+        <a style={{ fontSize: 14 }}>Sign in</a>
+        <button className="btn btn-primary btn-sm">Start free trial</button>
+      </div>
+    </nav>
+  );
+}
+
+function HeroV1() {
+  return (
+    <section className="container hero-v1">
+      <div>
+        <div className="eyebrow">FOR INDEPENDENT BEAUTY &amp; WELLNESS</div>
+        <h1 className="hero">Booking, <em>with feeling.</em></h1>
+        <p className="lead">Slotique pairs a calendar your team will actually use with a booking experience clients fall for. No clock-watching. No friction. Just better hours.</p>
+        <div style={{ display: 'flex', gap: 12, marginTop: 32 }}>
+          <button className="btn btn-primary btn-lg">Try free for 30 days</button>
+          <button className="btn btn-tertiary btn-lg">Watch a 90-sec tour →</button>
+        </div>
+        <div style={{ display: 'flex', gap: 24, marginTop: 32, fontSize: 13, color: 'var(--charcoal-500)' }}>
+          <span>✓ No credit card</span>
+          <span>✓ Switch in a day</span>
+          <span>✓ Cancel anytime</span>
+        </div>
+      </div>
+      <div className="hero-card-stack">
+        <div className="hero-card c1">
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em' }}>BOOKING · CONFIRMED</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 600, marginTop: 8 }}>Balayage with Priya</div>
+          <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 4 }}>Tue, May 12 · 2:30pm · 3h</div>
+          <div style={{ display: 'flex', gap: 8, marginTop: 16, padding: '12px 0', borderTop: '1px solid var(--soft-gray)' }}>
+            <Avatar initials="PS" color="cream" size={32}/>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>Priya S.</div>
+              <Stars rating={5}/>
+            </div>
+          </div>
+        </div>
+        <div className="hero-card c2" style={{ background: 'var(--charcoal)', color: 'var(--cream)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em' }}>YOUR DAY · MAY 12</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '8px 12px', background: 'rgba(255,255,255,0.06)', borderRadius: 8, borderLeft: '3px solid var(--sage)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, opacity: 0.6 }}>9:00</span>
+              <span style={{ fontSize: 13 }}>Ada · Cut & blowout</span>
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '8px 12px', background: 'rgba(255,255,255,0.06)', borderRadius: 8, borderLeft: '3px solid var(--terracotta)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, opacity: 0.6 }}>11:00</span>
+              <span style={{ fontSize: 13 }}>Hana · Balayage</span>
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '8px 12px', background: 'rgba(255,255,255,0.06)', borderRadius: 8, borderLeft: '3px solid var(--honey)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, opacity: 0.6 }}>2:30</span>
+              <span style={{ fontSize: 13 }}>Lola · Cut & style</span>
+            </div>
+          </div>
+        </div>
+        <div className="hero-card c3">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--sage-100)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--sage)' }}>
+              <Ic d={ICONS.check} size={16} stroke={2.5}/>
+            </span>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16 }}>+$1,420 today</div>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 8 }}>Avg ticket up 18% vs. last May</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroV2() {
+  return (
+    <section className="container hero-v2">
+      <div className="eyebrow" style={{ textAlign: 'center', marginBottom: 24 }}>BOOKING SOFTWARE FOR PEOPLE WHO BOOK BY HAND</div>
+      <h1 className="hero">Hours that feel like <em>yours</em>.</h1>
+      <p className="lead">Slotique is the calendar, the booking page, the POS, and the client memory — all in one warm, human-shaped tool.</p>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 32 }}>
+        <button className="btn btn-primary btn-lg">Start free trial</button>
+        <button className="btn btn-secondary btn-lg">See how it works</button>
+      </div>
+    </section>
+  );
+}
+
+function HeroV3() {
+  return (
+    <section className="container hero-v3">
+      <div>
+        <div className="eyebrow">A SOFTER WAY TO RUN A BUSINESS</div>
+        <h1 className="hero">Run your day, <em>not the other way</em>.</h1>
+        <p className="lead">Built with stylists, barbers, brow artists, and tattooers. Slotique replaces 4 tools at once — and handles the awkward parts (no-shows, deposits, last-minute) so you don't have to.</p>
+        <div style={{ display: 'flex', gap: 12, marginTop: 32 }}>
+          <button className="btn btn-primary btn-lg">Start free trial</button>
+          <button className="btn btn-tertiary btn-lg">Book a demo →</button>
+        </div>
+      </div>
+      <div className="full-photo"></div>
+    </section>
+  );
+}
+
+function App() {
+  const [variant, setVariant] = useState('v1');
+
+  return (
+    <>
+      <div className="variant-switch">
+        {[['v1','LAYERED'],['v2','BIG TYPE'],['v3','PHOTO']].map(([v, label]) => (
+          <button key={v} className={variant===v?'active':''} onClick={()=>setVariant(v)}>{label}</button>
+        ))}
+      </div>
+
+      <Nav/>
+      {variant === 'v1' && <HeroV1/>}
+      {variant === 'v2' && <HeroV2/>}
+      {variant === 'v3' && <HeroV3/>}
+
+      <section className="logos container">
+        <div style={{ textAlign: 'center', fontSize: 12, color: 'var(--charcoal-500)', fontFamily: 'var(--font-mono)', letterSpacing: '.1em', marginBottom: 32 }}>TRUSTED BY 12,000+ INDEPENDENT STUDIOS</div>
+        <div className="logos-row">
+          <div className="logo-ph">Driftwood &amp; Co.</div>
+          <div className="logo-ph">Hollow Oak Barber</div>
+          <div className="logo-ph">Wren Studio</div>
+          <div className="logo-ph">Rosa Beauty</div>
+          <div className="logo-ph">North &amp; Knot</div>
+          <div className="logo-ph">Field Day Salon</div>
+        </div>
+      </section>
+
+      {/* Two pillars */}
+      <section className="container">
+        <div className="eyebrow">TWO SIDES, ONE CALENDAR</div>
+        <h2 className="section-h">Built for the people booking, and the people booked.</h2>
+        <p className="section-sub">Slotique is the only platform where the consumer app and the business tool are designed by the same team — so the seams don't show.</p>
+        <div className="two-sided">
+          <div className="pillar book">
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--terracotta)', letterSpacing: '.1em' }}>FOR CLIENTS</div>
+            <h3>Find someone. Book in 60 seconds.</h3>
+            <p style={{ fontSize: 15, color: 'var(--charcoal-700)' }}>A directory that doesn't feel like a directory. Real photos, real stylists, real prices. No junk filters.</p>
+            <ul>
+              <li>Apple/Google sign-in — no passwords</li>
+              <li>See exact stylists, exact slots, exact prices</li>
+              <li>Reschedule by tapping. No phone tag.</li>
+              <li>Tip in advance. Walk out and go.</li>
+            </ul>
+            <button className="btn btn-secondary" style={{ marginTop: 32 }}>Browse studios →</button>
+          </div>
+          <div className="pillar run">
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--terracotta)', letterSpacing: '.1em' }}>FOR BUSINESS</div>
+            <h3>One tool for the whole day.</h3>
+            <p style={{ fontSize: 15, opacity: 0.85 }}>Calendar, POS, client history, marketing. The data flows between them automatically — because it's one product, not five.</p>
+            <ul>
+              <li>Drag-resize calendar (any device)</li>
+              <li>Built-in POS with tap-to-pay</li>
+              <li>Client memory — formulas, allergies, last note</li>
+              <li>Auto-deposits and no-show recovery</li>
+            </ul>
+            <button className="btn btn-primary" style={{ marginTop: 32, background: 'var(--terracotta)' }}>Start free trial →</button>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="container">
+        <div className="eyebrow">WHAT'S IN THE BOX</div>
+        <h2 className="section-h">Everything you'd cobble together. None of the seams.</h2>
+        <div className="features">
+          {[
+            { n: '01', t: 'Drag-resize calendar', p: 'Click to add. Drag to move. Pull the bottom edge to extend. Same gestures on phone, iPad, laptop.' },
+            { n: '02', t: 'Branded booking page', p: 'A page so good your clients send it to friends. Customize colors, copy, and which services bookable when.' },
+            { n: '03', t: 'POS with tap-to-pay', p: 'Charge cards, cash, gift, or store credit. Tipping built-in. Payouts next day.' },
+            { n: '04', t: 'Client memory', p: 'Every visit, formula, allergy, and "her birthday is in March" automatically organized.' },
+            { n: '05', t: 'No-show recovery', p: 'Deposits for first-time clients. Auto-reminders 48h, 24h, 1h. Auto-fill from waitlist.' },
+            { n: '06', t: 'Marketing on autopilot', p: 'Birthday notes, win-back nudges, post-visit reviews. Set once, runs always.' },
+          ].map(f => (
+            <div className="feature" key={f.n}>
+              <div className="num">{f.n}</div>
+              <h4>{f.t}</h4>
+              <p>{f.p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="container">
+        <div className="eyebrow">WHAT OWNERS ARE SAYING</div>
+        <h2 className="section-h">"I got my Sundays back."</h2>
+        <div className="quotes">
+          <div className="quote">
+            <p>"Switched from a tool I'd used for 9 years. Took half a day. My clients noticed within a week — they called the new booking page 'easy.' I had never heard them call the old one anything."</p>
+            <div className="who">
+              <Avatar initials="MR" color="terra" size={40}/>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 14 }}>Mariana Reyes</div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Driftwood & Co. · Brooklyn</div>
+              </div>
+            </div>
+          </div>
+          <div className="quote">
+            <p>"The deposits feature alone paid for the year. We were losing $2k a month to no-shows. Now we lose almost zero."</p>
+            <div className="who">
+              <Avatar initials="LH" color="sage" size={40}/>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 14 }}>Lena Hartwell</div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Hollow Oak Barber · Austin</div>
+              </div>
+            </div>
+          </div>
+          <div className="quote">
+            <p>"I run a 1-person studio. The fact that the client app and my admin tool are made by the same people shows. Nothing feels duct-taped."</p>
+            <div className="who">
+              <Avatar initials="JK" color="cream" size={40}/>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 14 }}>Jules Kim</div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Wren Studio · Portland</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="container">
+        <div className="eyebrow">PRICING</div>
+        <h2 className="section-h">Honest pricing. No per-staff games.</h2>
+        <div className="pricing-grid">
+          <div className="price-card">
+            <div className="name">SOLO</div>
+            <div className="amt">$29<span className="per">/mo</span></div>
+            <div className="desc">For independent stylists, barbers, and artists working alone.</div>
+            <button className="btn btn-secondary" style={{ width: '100%', marginBottom: 24 }}>Start free trial</button>
+            <ul>
+              <li>1 calendar, unlimited bookings</li>
+              <li>Branded booking page</li>
+              <li>POS + payments (2.6% + 10¢)</li>
+              <li>Client memory & SMS</li>
+            </ul>
+          </div>
+          <div className="price-card featured">
+            <div className="name">STUDIO · MOST POPULAR</div>
+            <div className="amt">$69<span className="per">/mo</span></div>
+            <div className="desc">For teams of up to 8. Everything in Solo, plus team tools.</div>
+            <button className="btn" style={{ width: '100%', marginBottom: 24, background: '#fff', color: 'var(--terracotta)' }}>Start free trial</button>
+            <ul>
+              <li>Up to 8 staff, all calendars</li>
+              <li>Custom commission &amp; tip-out</li>
+              <li>Marketing automations</li>
+              <li>Reports &amp; payroll exports</li>
+            </ul>
+          </div>
+          <div className="price-card">
+            <div className="name">SHOP</div>
+            <div className="amt">$149<span className="per">/mo</span></div>
+            <div className="desc">For multi-location shops with 9+ staff or chair-rental setups.</div>
+            <button className="btn btn-secondary" style={{ width: '100%', marginBottom: 24 }}>Talk to sales</button>
+            <ul>
+              <li>Unlimited staff &amp; locations</li>
+              <li>Chair-rental billing</li>
+              <li>Advanced permissions</li>
+              <li>Priority human support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Big CTA */}
+      <section className="container">
+        <div className="big-cta">
+          <h2>The kind of software<br/>you'd actually <em style={{ fontStyle: 'italic' }}>recommend</em>.</h2>
+          <p>Try Slotique free for 30 days. Switch in a day. Keep your existing booking page live during transition. We'll help you migrate.</p>
+          <button className="btn btn-lg" style={{ background: '#fff', color: 'var(--terracotta)' }}>Start free trial — no card required</button>
+        </div>
+      </section>
+
+      <footer>
+        <div className="foot">
+          <div>
+            <Wordmark size={24} color="cream"/>
+            <p style={{ fontSize: 13, color: 'var(--charcoal-300)', marginTop: 16, maxWidth: 320 }}>Booking software for independent beauty &amp; wellness — designed by people who've worked behind the chair.</p>
+          </div>
+          <div>
+            <h5>PRODUCT</h5>
+            <a>For clients</a><a>For business</a><a>POS</a><a>Pricing</a>
+          </div>
+          <div>
+            <h5>COMPANY</h5>
+            <a>About</a><a>Stories</a><a>Careers</a><a>Press</a>
+          </div>
+          <div>
+            <h5>SUPPORT</h5>
+            <a>Help center</a><a>Contact</a><a>Status</a><a>Migration</a>
+          </div>
+        </div>
+        <div className="foot-base">
+          <span>© 2026 Slotique, Inc.</span>
+          <span>Brooklyn · Mexico City · Lisbon</span>
+          <span>Privacy · Terms · DPA</span>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

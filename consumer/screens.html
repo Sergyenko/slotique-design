@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Consumer canvas</title>
+<meta name="viewport" content="width=2400" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { background: var(--paper); padding: 56px 64px 120px; }
+  .wrap { max-width: 2400px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  section { display: flex; flex-direction: column; gap: 24px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fog); padding-bottom: 12px; }
+  .section-head .num { font-family: var(--font-mono); font-size: 13px; color: var(--slate); }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+
+  /* Phone shell */
+  .phone {
+    width: 390px; height: 844px; position: relative;
+    background: var(--paper); border-radius: 48px; overflow: hidden;
+    border: 10px solid #111; box-shadow: var(--sh-pop);
+    flex-shrink: 0;
+  }
+  .phone-notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 124px; height: 32px; background: #000; border-radius: 999px; z-index: 50; }
+  .frame-label { font-family: var(--font-mono); font-size: 11px; color: var(--slate); margin-top: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Tablet */
+  .tablet {
+    width: 834px; height: 1100px; position: relative;
+    background: var(--paper); border-radius: 32px; overflow: hidden;
+    border: 12px solid #111; box-shadow: var(--sh-pop);
+    flex-shrink: 0;
+  }
+
+  /* Desktop browser chrome */
+  .browser {
+    width: 1440px; border-radius: 14px; overflow: hidden;
+    box-shadow: var(--sh-pop); background: var(--paper);
+    flex-shrink: 0; border: 1px solid var(--fog);
+  }
+  .browser-bar { height: 40px; background: #ECECEC; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid #DADADA; }
+  .browser-dot { width: 12px; height: 12px; border-radius: 50%; background: #DDD; }
+  .browser-dot.r { background: #FF5F57; }
+  .browser-dot.y { background: #FEBC2E; }
+  .browser-dot.g { background: #28C840; }
+  .browser-url { margin-left: 16px; flex: 1; height: 24px; background: #fff; border-radius: 6px; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: var(--slate); font-family: var(--font-mono); }
+
+  /* Common */
+  .status-bar { height: 44px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .tab-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--surface); border-top: 1px solid var(--fog); display: flex; align-items: flex-start; padding-top: 10px; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--slate); font-size: 11px; font-weight: 600; }
+  .tab.active { color: var(--electric); }
+
+  /* === Discover content shared === */
+  .loc-pill { background: var(--ink); color: #fff; padding: 6px 14px 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .search-bar { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 14px 16px; box-shadow: var(--sh-soft1); }
+  .cat-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cat-row::-webkit-scrollbar { display: none; }
+  .cat-chip { flex-shrink: 0; padding: 8px 14px; background: var(--surface); border: 1px solid var(--fog); border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .cat-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .biz-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); overflow: hidden; }
+  .rail-card { flex-shrink: 0; width: 220px; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); overflow: hidden; }
+  .rail-card .img { height: 130px; }
+  .rail-card .meta { padding: 12px; }
+
+  /* Map screen */
+  .map-bg {
+    background:
+      linear-gradient(135deg, transparent 49%, rgba(108,75,255,0.08) 50%, transparent 51%),
+      linear-gradient(-45deg, transparent 49%, rgba(108,75,255,0.08) 50%, transparent 51%),
+      repeating-linear-gradient(90deg, var(--paper) 0 60px, var(--fog) 60px 61px),
+      repeating-linear-gradient(0deg, var(--paper) 0 60px, var(--fog) 60px 61px);
+  }
+  .map-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .pin-bubble { background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .pin-bubble.electric { background: var(--electric); color: #fff; transform: scale(1.15); }
+  .pin-tail { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--ink); margin-top: -1px; }
+  .pin-tail.electric { border-top-color: var(--electric); }
+
+  /* Desktop nav */
+  .desktop-nav { background: var(--paper); border-bottom: 1px solid var(--fog); padding: 14px 32px; display: flex; align-items: center; gap: 24px; }
+</style>
+</head>
+<body data-screen-label="03 Consumer">
+<div class="wrap">
+
+  <header class="topnav">
+    <div style="display: flex; align-items: center; gap: 12px;"><div id="wordmark"></div><span class="badge badge-fog">Consumer marketplace · Mobile · Tablet · Desktop</span></div>
+    <a href="../index.html">← All surfaces</a>
+  </header>
+
+  <header>
+    <h1 class="t-h1" style="margin: 0 0 12px;">Consumer marketplace</h1>
+    <p class="t-body-l" style="color: var(--slate); margin: 0; max-width: 720px;">Discover → search → business → book. Mobile uses native patterns (tab bar, bottom sheets); desktop uses a top nav and side panels. Empty states get Bo with binoculars; everything else is sharp and direct.</p>
+  </header>
+
+  <!-- Mobile screens -->
+  <section data-screen-label="03a Mobile screens">
+    <div class="section-head"><span class="num">M.01–M.06</span><h2 class="t-h2" style="margin: 0;">Mobile · iPhone 390 × 844</h2></div>
+
+    <div class="frames">
+      <!-- M.01 Discover -->
+      <div data-screen-label="M.01 Discover">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center;"><svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect y="7" width="3" height="4"/><rect x="5" y="5" width="3" height="6"/><rect x="10" y="2" width="3" height="9"/><rect x="15" width="3" height="11"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="currentColor"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.5"/><rect x="23" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div>
+          <div style="padding: 0 20px 100px; display: flex; flex-direction: column; gap: 20px;">
+            <!-- Top -->
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="loc-pill"><svg width="11" height="13" viewBox="0 0 11 13" fill="currentColor"><path d="M5.5 0 C2.5 0 0 2.4 0 5.5 C0 9.5 5.5 13 5.5 13 S11 9.5 11 5.5 C11 2.4 8.5 0 5.5 0 Z M5.5 7.3 A1.8 1.8 0 1 1 5.5 3.7 A1.8 1.8 0 0 1 5.5 7.3 Z"/></svg>Brooklyn, NY</span>
+              <div class="avatar" style="background: var(--violet); width: 36px; height: 36px;">RA</div>
+            </div>
+
+            <!-- Hero -->
+            <div>
+              <h1 class="t-display-l" style="margin: 4px 0 4px; font-size: 36px; line-height: 1.1;">Tonight's the night.</h1>
+              <p style="color: var(--slate); margin: 0 0 16px; font-size: 14px;">12 spots open near you.</p>
+              <div class="search-bar" style="display: flex; align-items: center; gap: 10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>
+                <span style="color: var(--slate); font-size: 14px;">Service, business, or vibe</span>
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="cat-row">
+              <div class="cat-chip active">All</div>
+              <div class="cat-chip">Hair</div>
+              <div class="cat-chip">Nails</div>
+              <div class="cat-chip">Skin</div>
+              <div class="cat-chip">Massage</div>
+              <div class="cat-chip">Brows</div>
+            </div>
+
+            <!-- Tonight rail -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+                <h3 class="t-h3" style="margin: 0; font-size: 20px;">Tonight</h3>
+                <a style="color: var(--electric); font-size: 13px; font-weight: 600; text-decoration: none;">See all →</a>
+              </div>
+              <div style="display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none;">
+                <div class="rail-card" style="width: 200px;">
+                  <div class="imgph img" style="height: 110px; border-radius: 0;">FORMA · HAIR</div>
+                  <div class="meta" style="padding: 12px;">
+                    <span class="badge badge-lime" style="margin-bottom: 8px;">7:30 tonight</span>
+                    <div style="font-weight: 600; font-size: 14px; margin-top: 8px;">Forma Studio</div>
+                    <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">★ 4.9 · 0.4 mi</div>
+                  </div>
+                </div>
+                <div class="rail-card" style="width: 200px;">
+                  <div class="imgph img" style="height: 110px; border-radius: 0; background: #2A2624; color: #FFF1DC;">ATLAS BARBER</div>
+                  <div class="meta" style="padding: 12px;">
+                    <span class="badge badge-lime" style="margin-bottom: 8px;">8:00 tonight</span>
+                    <div style="font-weight: 600; font-size: 14px; margin-top: 8px;">Atlas Barber Co.</div>
+                    <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">★ 4.8 · 0.7 mi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-rated rail -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+                <h3 class="t-h3" style="margin: 0; font-size: 20px;">Top-rated nearby</h3>
+                <a style="color: var(--electric); font-size: 13px; font-weight: 600; text-decoration: none;">See all →</a>
+              </div>
+              <div class="biz-card">
+                <div class="imgph" style="height: 140px; border-radius: 0;">PROVENANCE NAIL · NAIL ART</div>
+                <div style="padding: 14px;">
+                  <div style="display: flex; gap: 6px; margin-bottom: 8px;"><span class="badge badge-ink">Top rated</span></div>
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-weight: 600; font-size: 15px;">Provenance Nail</div>
+                      <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">Williamsburg · 0.6 mi · ★ 4.9 (240)</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm">Book</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12 L12 4 L21 12 V20 A1 1 0 0 1 20 21 H14 V14 H10 V21 H4 A1 1 0 0 1 3 20 Z"/></svg>Home</div>
+            <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>Search</div>
+            <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9 H20 M9 3 V7 M15 3 V7" stroke-linecap="round"/></svg>Bookings</div>
+            <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6 H20 V18 H4 Z M4 6 L12 13 L20 6"/></svg>Inbox</div>
+            <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21 Q4 14 12 14 Q20 14 20 21"/></svg>You</div>
+          </div>
+        </div>
+        <div class="frame-label">M.01 · Discover</div>
+      </div>
+
+      <!-- M.02 Search results -->
+      <div data-screen-label="M.02 Search results">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span></span></div>
+          <div style="padding: 0 20px;">
+            <!-- search bar with back -->
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+              <button class="btn btn-icon btn-ghost" style="background: transparent;">←</button>
+              <div class="search-bar" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 14px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>
+                <span style="font-weight: 600; font-size: 14px;">Balayage</span>
+              </div>
+            </div>
+            <!-- filter row -->
+            <div style="display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; scrollbar-width: none;">
+              <span class="chip chip-active">Sort: Recommended</span>
+              <span class="chip">$$</span>
+              <span class="chip">4.5+</span>
+              <span class="chip">Tonight</span>
+              <span class="chip">Walk-ins</span>
+            </div>
+            <div style="font-size: 13px; color: var(--slate); margin-bottom: 12px;">28 results · Brooklyn</div>
+          </div>
+
+          <div style="padding: 0 20px 100px; display: flex; flex-direction: column; gap: 12px;">
+            <div class="biz-card">
+              <div class="imgph" style="height: 130px; border-radius: 0;">FORMA STUDIO</div>
+              <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; gap: 6px;"><span class="badge badge-ink">Top rated</span><span class="badge badge-violet">Quick book</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <div style="font-weight: 600; font-size: 16px;">Forma Studio</div>
+                  <span style="font-size: 13px; color: var(--slate);">$$$</span>
+                </div>
+                <div style="font-size: 13px; color: var(--slate);">Williamsburg · 0.4 mi · ★ 4.9 (312)</div>
+                <div style="background: var(--lime); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;">⚡ Tonight 7:30 · Marisol</div>
+              </div>
+            </div>
+
+            <div class="biz-card">
+              <div class="imgph" style="height: 130px; border-radius: 0; background: #1F1F23; color: #FFF1DC;">ATLAS BARBER CO.</div>
+              <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <div style="font-weight: 600; font-size: 16px;">Atlas Barber Co.</div>
+                  <span style="font-size: 13px; color: var(--slate);">$$</span>
+                </div>
+                <div style="font-size: 13px; color: var(--slate);">SoHo · 0.7 mi · ★ 4.8 (188)</div>
+                <div style="font-size: 13px;">Cut $45 · Beard $30 · Hot towel $25</div>
+              </div>
+            </div>
+
+            <div class="biz-card">
+              <div class="imgph" style="height: 130px; border-radius: 0;">PROVENANCE NAIL</div>
+              <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; gap: 6px;"><span class="badge badge-lime">Sustainable</span></div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <div style="font-weight: 600; font-size: 16px;">Provenance Nail</div>
+                  <span style="font-size: 13px; color: var(--slate);">$$</span>
+                </div>
+                <div style="font-size: 13px; color: var(--slate);">Williamsburg · 0.6 mi · ★ 4.9 (240)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-label">M.02 · Search results</div>
+      </div>
+
+      <!-- M.03 Map view -->
+      <div data-screen-label="M.03 Map view">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div style="position: absolute; inset: 0; padding-top: 44px;" class="map-bg">
+            <!-- pins -->
+            <div class="map-pin" style="left: 30%; top: 30%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 50%; top: 40%;"><div class="pin-bubble electric">$$$</div><div class="pin-tail electric"></div></div>
+            <div class="map-pin" style="left: 70%; top: 35%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 25%; top: 55%;"><div class="pin-bubble">$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 60%; top: 60%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+          </div>
+          <div class="status-bar" style="position: relative; z-index: 5;"><span>9:41</span><span></span></div>
+          <!-- search overlay -->
+          <div style="position: absolute; top: 56px; left: 16px; right: 16px; display: flex; gap: 8px; z-index: 10;">
+            <div class="search-bar" style="flex: 1; padding: 10px 14px; display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>
+              <span style="font-weight: 600; font-size: 14px;">28 in Brooklyn</span>
+            </div>
+            <button class="btn btn-icon" style="background: var(--surface); border-color: var(--surface); box-shadow: var(--sh-soft1);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6 H21 M6 12 H18 M9 18 H15"/></svg></button>
+          </div>
+          <!-- bottom sheet -->
+          <div style="position: absolute; left: 0; right: 0; bottom: 84px; background: var(--surface); border-top-left-radius: 24px; border-top-right-radius: 24px; box-shadow: var(--sh-pop); padding: 12px 0 16px;">
+            <div style="width: 36px; height: 4px; background: var(--fog-dark); border-radius: 999px; margin: 0 auto 12px;"></div>
+            <div style="padding: 0 16px; font-size: 13px; color: var(--slate); margin-bottom: 12px;">Forma Studio</div>
+            <div style="display: flex; gap: 10px; overflow-x: auto; padding: 0 16px; scrollbar-width: none;">
+              <div style="flex-shrink: 0; width: 280px; background: var(--surface); border: 1.5px solid var(--electric); border-radius: 12px; padding: 12px; display: flex; gap: 12px;">
+                <div class="imgph" style="width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;">F</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; font-size: 14px;">Forma Studio</div>
+                  <div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.4 mi · $$$</div>
+                  <span class="badge badge-lime">Tonight 7:30</span>
+                </div>
+              </div>
+              <div style="flex-shrink: 0; width: 280px; background: var(--surface); border: 1px solid var(--fog); border-radius: 12px; padding: 12px; display: flex; gap: 12px;">
+                <div class="imgph" style="width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;">P</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; font-size: 14px;">Provenance Nail</div>
+                  <div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.6 mi · $$</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar"><div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12 L12 4 L21 12 V20 A1 1 0 0 1 20 21 H14 V14 H10 V21 H4 A1 1 0 0 1 3 20 Z"/></svg>Home</div><div class="tab active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>Search</div><div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9 H20 M9 3 V7 M15 3 V7" stroke-linecap="round"/></svg>Bookings</div><div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6 H20 V18 H4 Z M4 6 L12 13 L20 6"/></svg>Inbox</div><div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21 Q4 14 12 14 Q20 14 20 21"/></svg>You</div></div>
+        </div>
+        <div class="frame-label">M.03 · Map view</div>
+      </div>
+
+      <!-- M.04 Business detail -->
+      <div data-screen-label="M.04 Business detail">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <!-- hero photo full bleed -->
+          <div class="imgph" style="height: 320px; border-radius: 0; position: absolute; top: 0; left: 0; right: 0;">FORMA STUDIO · HERO</div>
+          <!-- back btn -->
+          <div style="position: absolute; top: 56px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 10;">
+            <button class="btn btn-icon" style="background: rgba(255,255,255,0.9); border-color: transparent;">←</button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-icon" style="background: rgba(255,255,255,0.9); border-color: transparent;">↗</button>
+              <button class="btn btn-icon" style="background: rgba(255,255,255,0.9); border-color: transparent;">♡</button>
+            </div>
+          </div>
+          <!-- content -->
+          <div style="position: absolute; top: 280px; left: 0; right: 0; bottom: 0; background: var(--paper); border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 24px 20px 100px; overflow-y: auto;">
+            <div style="display: flex; gap: 6px; margin-bottom: 12px;"><span class="badge badge-ink">Top rated</span><span class="badge badge-violet">Quick book</span></div>
+            <h1 class="t-h1" style="margin: 0 0 6px; font-size: 28px;">Forma Studio</h1>
+            <div style="font-size: 14px; color: var(--slate); margin-bottom: 4px;">Hair · Williamsburg, Brooklyn</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; margin-bottom: 16px;">
+              <span style="font-weight: 600;">★ 4.9 <span style="color: var(--slate); font-weight: 400;">(312)</span></span>
+              <span style="color: var(--lime); background: var(--ink); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">OPEN · UNTIL 9PM</span>
+            </div>
+
+            <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Tonight 7:30 — Marisol</div>
+                <div style="font-size: 12px; color: var(--slate);">Last opening today</div>
+              </div>
+              <button class="btn btn-primary btn-sm">Book</button>
+            </div>
+
+            <h3 class="t-h3" style="margin: 0 0 12px; font-size: 18px;">Services</h3>
+            <div style="display: flex; flex-direction: column; gap: 1px; background: var(--fog);">
+              <div style="background: var(--surface); padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">Signature cut + style</div>
+                  <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">60 min · from $85</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Book</button>
+              </div>
+              <div style="background: var(--surface); padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">Balayage</div>
+                  <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">2.5h · from $260</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Book</button>
+              </div>
+              <div style="background: var(--surface); padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">Gloss + treatment</div>
+                  <div style="font-size: 12px; color: var(--slate); margin-top: 2px;">75 min · $145</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Book</button>
+              </div>
+            </div>
+          </div>
+          <!-- sticky CTA -->
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--fog); padding: 16px 20px; display: flex; gap: 12px; align-items: center; z-index: 20;">
+            <div style="flex: 1;">
+              <div style="font-size: 12px; color: var(--slate);">Starting at</div>
+              <div style="font-family: var(--font-display); font-weight: 700; font-size: 22px;">$45</div>
+            </div>
+            <button class="btn btn-primary btn-lg">Book the moment</button>
+          </div>
+        </div>
+        <div class="frame-label">M.04 · Business detail</div>
+      </div>
+
+      <!-- M.05 Empty state -->
+      <div data-screen-label="M.05 Empty search">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span></span></div>
+          <div style="padding: 0 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+              <button class="btn btn-icon btn-ghost" style="background: transparent;">←</button>
+              <div class="search-bar" style="flex: 1; padding: 10px 14px; display: flex; align-items: center; gap: 8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>
+                <span style="font-weight: 600; font-size: 14px;">Threading · 7am · 5+ stars</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 80px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+            <div id="empty-bo-mobile"></div>
+            <h2 class="t-h2" style="margin: 0; font-size: 24px;">Nothing matches.</h2>
+            <p style="color: var(--slate); margin: 0; font-size: 15px;">Widen your dates, drop a filter, or try another neighborhood.</p>
+            <div style="display: flex; gap: 8px; margin-top: 8px;">
+              <button class="btn btn-secondary btn-sm">Reset filters</button>
+              <button class="btn btn-primary btn-sm">Try Brooklyn</button>
+            </div>
+          </div>
+        </div>
+        <div class="frame-label">M.05 · Empty results</div>
+      </div>
+
+      <!-- M.06 Confirmation -->
+      <div data-screen-label="M.06 Booking confirmed">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="status-bar"><span>9:41</span><span></span></div>
+          <div style="padding: 32px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;">
+            <div id="confirm-bo"></div>
+            <div>
+              <h1 class="t-h1" style="margin: 0; font-size: 30px;">Booked.</h1>
+              <p style="color: var(--slate); margin: 8px 0 0; font-size: 16px;">See you Thursday at 4.</p>
+            </div>
+
+            <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 20px; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600; font-size: 16px;">Forma Studio</div>
+                  <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Williamsburg · 21 Wythe Ave</div>
+                </div>
+                <div class="imgph" style="width: 44px; height: 44px; border-radius: 8px;">F</div>
+              </div>
+              <div style="height: 1px; background: var(--fog);"></div>
+              <div>
+                <div class="t-cap">Service</div>
+                <div style="font-size: 14px; font-weight: 500; margin-top: 4px;">Signature cut + style with Marisol</div>
+                <div style="font-size: 13px; color: var(--slate); margin-top: 2px;">Thu, Mar 13 · 4:00 PM · 60 min</div>
+              </div>
+              <div style="height: 1px; background: var(--fog);"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="t-cap">Total</span>
+                <span style="font-family: var(--font-display); font-weight: 700; font-size: 22px;">$85</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; width: 100%; margin-top: 8px;">
+              <button class="btn btn-secondary" style="flex: 1;">Add to calendar</button>
+              <button class="btn btn-primary" style="flex: 1;">View booking</button>
+            </div>
+          </div>
+        </div>
+        <div class="frame-label">M.06 · Confirmation</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tablet view -->
+  <section data-screen-label="03b Tablet">
+    <div class="section-head"><span class="num">T.01</span><h2 class="t-h2" style="margin: 0;">Tablet · 834 × 1100</h2></div>
+    <div class="frames">
+      <div data-screen-label="T.01 Discover">
+        <div class="tablet">
+          <!-- top bar -->
+          <div style="padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div id="t-wordmark"></div>
+              <span class="loc-pill">Brooklyn, NY</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <button class="btn btn-tertiary">Bookings</button>
+              <button class="btn btn-tertiary">Favorites</button>
+              <div class="avatar" style="background: var(--violet);">RA</div>
+            </div>
+          </div>
+
+          <!-- hero search -->
+          <div style="padding: 24px 32px;">
+            <h1 class="t-display-l" style="margin: 0 0 24px; font-size: 56px;">Tonight's the night.</h1>
+            <div class="search-bar" style="display: grid; grid-template-columns: 2fr 1.2fr 1fr auto; gap: 0; padding: 0; align-items: stretch;">
+              <div style="padding: 14px 20px; display: flex; align-items: center; gap: 10px; border-right: 1px solid var(--fog);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg><div><div class="t-cap" style="font-size: 10px;">Service</div><div style="font-weight: 600; font-size: 14px;">Hair, nails, massage…</div></div></div>
+              <div style="padding: 14px 20px; border-right: 1px solid var(--fog);"><div class="t-cap" style="font-size: 10px;">Where</div><div style="font-weight: 600; font-size: 14px;">Brooklyn</div></div>
+              <div style="padding: 14px 20px;"><div class="t-cap" style="font-size: 10px;">When</div><div style="font-weight: 600; font-size: 14px;">Tonight</div></div>
+              <button class="btn btn-primary" style="margin: 8px; height: auto;">Search</button>
+            </div>
+          </div>
+
+          <!-- categories grid -->
+          <div style="padding: 24px 32px;">
+            <h2 class="t-h3" style="margin: 0 0 16px;">Browse by service</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+              <div class="card card-hover" style="padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;"><div data-pose="scissors" data-size="60"></div><div style="font-weight: 600; font-size: 14px;">Hair</div><div style="font-size: 12px; color: var(--slate);">412 spots</div></div>
+              <div class="card card-hover" style="padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;"><div data-pose="polish" data-size="60"></div><div style="font-weight: 600; font-size: 14px;">Nails</div><div style="font-size: 12px; color: var(--slate);">208 spots</div></div>
+              <div class="card card-hover" style="padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;"><div data-pose="stone" data-size="60"></div><div style="font-weight: 600; font-size: 14px;">Massage</div><div style="font-size: 12px; color: var(--slate);">94 spots</div></div>
+              <div class="card card-hover" style="padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;"><div style="width: 60px; height: 60px; border-radius: 50%; background: var(--violet-50); display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><path d="M12 2 L4 6 V12 C4 17 7.5 21 12 22 C16.5 21 20 17 20 12 V6 Z"/></svg></div><div style="font-weight: 600; font-size: 14px;">Skin &amp; Brows</div><div style="font-size: 12px; color: var(--slate);">156 spots</div></div>
+            </div>
+          </div>
+
+          <div style="padding: 16px 32px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+              <h2 class="t-h2" style="margin: 0;">Top-rated nearby</h2>
+              <a style="color: var(--electric); font-weight: 600; text-decoration: none;">See all →</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+              <div class="card" style="overflow: hidden;">
+                <div class="imgph" style="height: 160px; border-radius: 0;">FORMA STUDIO</div>
+                <div style="padding: 14px;"><div style="display: flex; gap: 6px; margin-bottom: 8px;"><span class="badge badge-ink">Top rated</span></div><div style="font-weight: 600;">Forma Studio</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.4 mi · $$$</div><span class="badge badge-lime">Tonight 7:30</span></div>
+              </div>
+              <div class="card" style="overflow: hidden;">
+                <div class="imgph" style="height: 160px; border-radius: 0; background: #1F1F23; color: #FFF1DC;">ATLAS BARBER</div>
+                <div style="padding: 14px;"><div style="font-weight: 600;">Atlas Barber Co.</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.8 · 0.7 mi · $$</div><span class="badge badge-violet">Quick book</span></div>
+              </div>
+              <div class="card" style="overflow: hidden;">
+                <div class="imgph" style="height: 160px; border-radius: 0;">PROVENANCE NAIL</div>
+                <div style="padding: 14px;"><div style="font-weight: 600;">Provenance Nail</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.6 mi · $$</div><span class="badge badge-lime">Sustainable</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-label">T.01 · Tablet discover</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desktop -->
+  <section data-screen-label="03c Desktop">
+    <div class="section-head"><span class="num">D.01–D.02</span><h2 class="t-h2" style="margin: 0;">Desktop · 1440 × scroll</h2></div>
+
+    <!-- D.01 Discover -->
+    <div data-screen-label="D.01 Desktop discover">
+      <div class="browser">
+        <div class="browser-bar"><span class="browser-dot r"></span><span class="browser-dot y"></span><span class="browser-dot g"></span><div class="browser-url">slotique.com</div></div>
+        <!-- nav -->
+        <div class="desktop-nav">
+          <div id="d-wordmark"></div>
+          <div class="search-bar" style="flex: 1; max-width: 580px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; padding: 0; align-items: stretch;">
+            <div style="padding: 10px 16px; border-right: 1px solid var(--fog); display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg><span style="font-weight: 600; font-size: 13px;">Hair, nails, massage…</span></div>
+            <div style="padding: 10px 16px; border-right: 1px solid var(--fog); font-weight: 600; font-size: 13px;">Brooklyn</div>
+            <div style="padding: 10px 16px; font-weight: 600; font-size: 13px;">Tonight</div>
+            <button class="btn btn-primary btn-sm" style="margin: 4px; height: auto;">Search</button>
+          </div>
+          <button class="btn btn-tertiary">Bookings</button>
+          <button class="btn btn-tertiary">Inbox</button>
+          <div class="avatar" style="background: var(--violet);">RA</div>
+        </div>
+
+        <!-- hero -->
+        <div style="padding: 48px 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end;">
+          <div>
+            <span class="badge badge-fog" style="margin-bottom: 16px;">Brooklyn · 12 spots tonight</span>
+            <h1 class="t-display-xl" style="margin: 0 0 20px; max-width: 640px;">Book the moment.<br/>Own the look.</h1>
+            <p class="t-body-l" style="color: var(--slate); margin: 0 0 24px; max-width: 540px;">Find a stylist, barber, esthetician, or massage therapist near you. Tonight or next week — it's two taps.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="chip">Balayage</span><span class="chip">Gel mani</span><span class="chip">Deep tissue</span><span class="chip">Brow lamination</span><span class="chip">Hot towel shave</span>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <div data-pose="confetti" data-size="280"></div>
+          </div>
+        </div>
+
+        <!-- categories -->
+        <div style="padding: 0 64px 48px;">
+          <h2 class="t-h2" style="margin: 0 0 20px;">By service</h2>
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;">
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div data-pose="scissors" data-size="64"></div><div style="font-weight: 600; font-size: 13px;">Hair</div></div>
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div data-pose="polish" data-size="64"></div><div style="font-weight: 600; font-size: 13px;">Nails</div></div>
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div data-pose="stone" data-size="64"></div><div style="font-weight: 600; font-size: 13px;">Massage</div></div>
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div style="width: 64px; height: 64px; background: var(--electric-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">✦</div><div style="font-weight: 600; font-size: 13px;">Skin</div></div>
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div style="width: 64px; height: 64px; background: var(--violet-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">◐</div><div style="font-weight: 600; font-size: 13px;">Brows</div></div>
+            <div class="card card-hover" style="padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;"><div style="width: 64px; height: 64px; background: var(--lime); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">★</div><div style="font-weight: 600; font-size: 13px;">Wellness</div></div>
+          </div>
+        </div>
+
+        <!-- top rated rail -->
+        <div style="padding: 0 64px 48px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+            <h2 class="t-h2" style="margin: 0;">Top-rated near Brooklyn</h2>
+            <a style="color: var(--electric); font-weight: 600; text-decoration: none;">See all 84 →</a>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+            <div class="card" style="overflow: hidden;"><div class="imgph" style="height: 180px; border-radius: 0;">FORMA STUDIO</div><div style="padding: 14px;"><div style="display: flex; gap: 6px; margin-bottom: 8px;"><span class="badge badge-ink">Top rated</span><span class="badge badge-violet">Quick book</span></div><div style="font-weight: 600;">Forma Studio</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.4 mi · $$$</div><span class="badge badge-lime">Tonight 7:30</span></div></div>
+            <div class="card" style="overflow: hidden;"><div class="imgph" style="height: 180px; border-radius: 0; background: #1F1F23; color: #FFF1DC;">ATLAS BARBER</div><div style="padding: 14px;"><div style="font-weight: 600;">Atlas Barber Co.</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.8 · 0.7 mi · $$</div></div></div>
+            <div class="card" style="overflow: hidden;"><div class="imgph" style="height: 180px; border-radius: 0;">PROVENANCE NAIL</div><div style="padding: 14px;"><div style="display: flex; gap: 6px; margin-bottom: 8px;"><span class="badge badge-lime">Sustainable</span></div><div style="font-weight: 600;">Provenance Nail</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.9 · 0.6 mi · $$</div></div></div>
+            <div class="card" style="overflow: hidden;"><div class="imgph" style="height: 180px; border-radius: 0;">SAUNA & STILL</div><div style="padding: 14px;"><div style="font-weight: 600;">Sauna &amp; Still</div><div style="font-size: 12px; color: var(--slate); margin: 4px 0;">★ 4.7 · 0.9 mi · $$$</div></div></div>
+          </div>
+        </div>
+
+        <!-- editorial -->
+        <div style="padding: 16px 64px 64px;">
+          <h2 class="t-h2" style="margin: 0 0 16px;">NYC's best 30-minute manis</h2>
+          <div style="background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: 48px; display: flex; gap: 48px; align-items: center;">
+            <div style="flex: 1;">
+              <span class="badge" style="background: var(--lime); color: var(--ink);">Editorial</span>
+              <h3 class="t-h1" style="margin: 16px 0; color: #fff;">Half an hour. Whole new vibe.</h3>
+              <p style="color: rgba(255,255,255,0.7); margin: 0 0 24px; max-width: 480px;">Eight studios across Brooklyn and Manhattan that nail the express service — bookable tonight.</p>
+              <button class="btn btn-primary">Read collection</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+              <div class="imgph" style="aspect-ratio: 1; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);">NAIL ART 01</div>
+              <div class="imgph" style="aspect-ratio: 1; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);">NAIL ART 02</div>
+              <div class="imgph" style="aspect-ratio: 1; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);">NAIL ART 03</div>
+              <div class="imgph" style="aspect-ratio: 1; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);">NAIL ART 04</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-label">D.01 · Desktop discover</div>
+    </div>
+
+    <!-- D.02 Search results desktop -->
+    <div data-screen-label="D.02 Desktop search">
+      <div class="browser">
+        <div class="browser-bar"><span class="browser-dot r"></span><span class="browser-dot y"></span><span class="browser-dot g"></span><div class="browser-url">slotique.com/search?q=balayage&loc=brooklyn</div></div>
+        <div class="desktop-nav">
+          <div id="d2-wordmark"></div>
+          <div class="search-bar" style="flex: 1; max-width: 580px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--slate);"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21" stroke-linecap="round"/></svg>
+            <span style="font-weight: 600; font-size: 13px;">Balayage</span><span style="color: var(--slate); font-size: 13px;">· Brooklyn · Tonight</span>
+          </div>
+          <button class="btn btn-tertiary">Bookings</button>
+          <div class="avatar" style="background: var(--violet);">RA</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 280px 1fr 480px; gap: 0; min-height: 800px;">
+          <!-- filters -->
+          <aside style="padding: 32px; border-right: 1px solid var(--fog);">
+            <h3 class="t-h4" style="margin: 0 0 20px;">Filters</h3>
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <div><div class="t-cap" style="margin-bottom: 8px;">Price</div><div style="display: flex; gap: 6px;"><span class="chip">$</span><span class="chip chip-active">$$</span><span class="chip chip-active">$$$</span></div></div>
+              <div><div class="t-cap" style="margin-bottom: 8px;">Rating</div><div style="display: flex; gap: 6px;"><span class="chip">4+</span><span class="chip chip-active">4.5+</span></div></div>
+              <div><div class="t-cap" style="margin-bottom: 8px;">When</div><div style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox on"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6 L5 9 L10 3" stroke-linecap="round"/></svg></span><span style="font-size: 13px;">Tonight</span></div><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox"></span><span style="font-size: 13px; color: var(--slate);">This weekend</span></div><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox"></span><span style="font-size: 13px; color: var(--slate);">Pick a date</span></div></div></div>
+              <div><div class="t-cap" style="margin-bottom: 8px;">Amenities</div><div style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox"></span><span style="font-size: 13px; color: var(--slate);">Walk-ins</span></div><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox"></span><span style="font-size: 13px; color: var(--slate);">Accessible</span></div><div style="display: flex; gap: 8px; align-items: center;"><span class="checkbox"></span><span style="font-size: 13px; color: var(--slate);">Parking</span></div></div></div>
+              <button class="btn btn-tertiary" style="align-self: flex-start; padding-left: 0;">Clear all</button>
+            </div>
+          </aside>
+          <!-- results -->
+          <div style="padding: 32px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;">
+              <h2 class="t-h2" style="margin: 0;">28 results</h2>
+              <div style="display: flex; gap: 8px;">
+                <div style="display: inline-flex; background: var(--fog); padding: 4px; border-radius: 999px;">
+                  <button class="btn btn-sm" style="background: var(--surface); border-color: transparent;">List</button>
+                  <button class="btn btn-sm" style="background: transparent; border-color: transparent; color: var(--slate);">Map</button>
+                </div>
+                <select class="input" style="height: 36px; width: 200px;"><option>Sort: Recommended</option></select>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="card card-hover" style="display: flex; gap: 16px; padding: 16px;">
+                <div class="imgph" style="width: 200px; height: 140px; flex-shrink: 0;">FORMA</div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <div style="display: flex; gap: 6px;"><span class="badge badge-ink">Top rated</span><span class="badge badge-violet">Quick book</span></div>
+                  <div style="font-weight: 700; font-size: 18px;">Forma Studio</div>
+                  <div style="font-size: 13px; color: var(--slate);">Williamsburg · 0.4 mi · ★ 4.9 (312) · $$$</div>
+                  <div style="font-size: 13px;">Balayage from $260 · Cut from $85</div>
+                  <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;"><span class="badge badge-lime">Tonight 7:30 with Marisol</span><button class="btn btn-primary btn-sm">Book</button></div>
+                </div>
+              </div>
+              <div class="card card-hover" style="display: flex; gap: 16px; padding: 16px;">
+                <div class="imgph" style="width: 200px; height: 140px; flex-shrink: 0; background: #1F1F23; color: #FFF1DC;">ATLAS</div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <div style="font-weight: 700; font-size: 18px;">Atlas Barber Co.</div>
+                  <div style="font-size: 13px; color: var(--slate);">SoHo · 0.7 mi · ★ 4.8 (188) · $$</div>
+                  <div style="font-size: 13px;">Cut $45 · Beard $30 · Hot towel $25</div>
+                  <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; color: var(--slate);">Next: Tomorrow 9 AM</span><button class="btn btn-primary btn-sm">Book</button></div>
+                </div>
+              </div>
+              <div class="card card-hover" style="display: flex; gap: 16px; padding: 16px;">
+                <div class="imgph" style="width: 200px; height: 140px; flex-shrink: 0;">PROVENANCE</div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <div style="display: flex; gap: 6px;"><span class="badge badge-lime">Sustainable</span></div>
+                  <div style="font-weight: 700; font-size: 18px;">Provenance Nail</div>
+                  <div style="font-size: 13px; color: var(--slate);">Williamsburg · 0.6 mi · ★ 4.9 (240) · $$</div>
+                  <div style="font-size: 13px;">Gel mani $42 · Pedi $58 · Nail art from $25</div>
+                  <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;"><span class="badge badge-lime">Tonight 6:00</span><button class="btn btn-primary btn-sm">Book</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- map -->
+          <div class="map-bg" style="position: relative; min-height: 800px;">
+            <div class="map-pin" style="left: 30%; top: 25%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 50%; top: 35%;"><div class="pin-bubble electric">$$$</div><div class="pin-tail electric"></div></div>
+            <div class="map-pin" style="left: 70%; top: 30%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 25%; top: 50%;"><div class="pin-bubble">$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 60%; top: 60%;"><div class="pin-bubble">$$</div><div class="pin-tail"></div></div>
+            <div class="map-pin" style="left: 40%; top: 75%;"><div class="pin-bubble">$$$</div><div class="pin-tail"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-label">D.02 · Desktop search results</div>
+    </div>
+
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../bo.jsx"></script>
+<script type="text/babel" src="../slotique-ui.jsx"></script>
+<script type="text/babel">
+  window.BO_ASSET_BASE = '../assets/bo/';
+  window.BRAND_ASSET_BASE = '../assets/brand/';
+  const styleEl = document.createElement('style'); styleEl.textContent = BO_STYLE; document.head.appendChild(styleEl);
+  ReactDOM.createRoot(document.getElementById('wordmark')).render(<Wordmark size={20} />);
+  ReactDOM.createRoot(document.getElementById('t-wordmark')).render(<Wordmark size={22} />);
+  ReactDOM.createRoot(document.getElementById('d-wordmark')).render(<Wordmark size={20} />);
+  ReactDOM.createRoot(document.getElementById('d2-wordmark')).render(<Wordmark size={20} />);
+  ReactDOM.createRoot(document.getElementById('empty-bo-mobile')).render(<Bo pose="binoculars" size={140} />);
+  ReactDOM.createRoot(document.getElementById('confirm-bo')).render(<Bo pose="thumbs-up" size={160} animate />);
+
+  document.querySelectorAll('[data-pose]').forEach(el => {
+    const size = parseInt(el.dataset.size || 100, 10);
+    ReactDOM.createRoot(el).render(<Bo pose={el.dataset.pose} size={size} />);
+  });
+</script>
+</body>
+</html>

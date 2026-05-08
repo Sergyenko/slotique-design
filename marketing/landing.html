@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Booking, with feeling</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { background: var(--cream); overflow-x: hidden; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; color: var(--hot-pink); letter-spacing: .14em; text-transform: uppercase; }
+  .hand { font-family: 'Caveat', cursive; font-weight: 600; }
+
+  /* ====== NAV ====== */
+  .nav-wrap { position: sticky; top: 0; z-index: 50; background: rgba(255,247,251,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(31,15,46,0.06); }
+  .nav { display: flex; align-items: center; gap: 28px; padding: 14px 48px; max-width: 1280px; margin: 0 auto; }
+  .nav .links { display: flex; gap: 24px; font-size: 14px; color: var(--charcoal-700); }
+  .nav .links a { cursor: pointer; }
+  .nav .links a:hover { color: var(--hot-pink); }
+  .nav .actions { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+
+  /* ====== HERO — editorial, sloth dangling from type ====== */
+  .hero { position: relative; padding: 40px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: end; }
+  .hero-eyebrow-row { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime-pop); box-shadow: 0 0 0 0 var(--lime-pop); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(182,255,61,0.6); } 50% { box-shadow: 0 0 0 8px rgba(182,255,61,0); } }
+  h1.hero-h {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(64px, 11vw, 168px);
+    line-height: 0.86; letter-spacing: -0.035em;
+    margin: 0; position: relative;
+  }
+  h1.hero-h .word { display: inline-block; position: relative; }
+  h1.hero-h em {
+    font-style: italic; font-weight: 500;
+    background: var(--grad-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  h1.hero-h .swoop {
+    position: absolute; left: -10px; right: -10px; bottom: 6px; height: 14px;
+    pointer-events: none;
+  }
+  /* Sloth hanging from the 'g' descender */
+  .hero-hanger { position: absolute; right: 8%; top: 0; width: 90px; pointer-events: none; }
+  .hero-hanger svg { display: block; }
+  .hero-hanger .rope { stroke: var(--midnight); stroke-width: 2; stroke-dasharray: 3 4; }
+
+  .hero-lead { font-size: 19px; line-height: 1.5; color: var(--charcoal-700); max-width: 520px; margin: 32px 0 28px; }
+  .hero-cta-row { display: flex; gap: 12px; align-items: center; }
+  .hero-trust { display: flex; gap: 24px; margin-top: 24px; font-size: 13px; color: var(--charcoal-500); flex-wrap: wrap; }
+  .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-trust span::before { content: '✓'; color: var(--electric-violet); font-weight: 700; }
+
+  /* Hero side — receipt + cards */
+  .hero-side { position: relative; height: 600px; }
+  .hero-side > * { position: absolute; }
+
+  .receipt {
+    background: #fff; border-radius: 14px; padding: 20px; width: 320px;
+    box-shadow: var(--sh-lg); top: 20px; right: 0; transform: rotate(3deg);
+    border: 1px solid var(--soft-gray);
+  }
+  .receipt::before, .receipt::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 12px;
+    background: radial-gradient(circle at 6px 0, transparent 5px, #fff 5px) repeat-x;
+    background-size: 12px 12px;
+  }
+  .receipt::before { top: -6px; }
+  .receipt::after { bottom: -6px; transform: scaleY(-1); }
+  .receipt-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px dashed var(--soft-gray-2); }
+  .receipt-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+  .receipt-row.total { padding-top: 12px; border-top: 1px dashed var(--soft-gray-2); font-weight: 700; }
+
+  .calendar-card {
+    background: var(--midnight); color: #fff; border-radius: 18px; padding: 18px;
+    width: 280px; bottom: 90px; left: -20px; transform: rotate(-3deg);
+    box-shadow: var(--sh-lg);
+  }
+  .cal-row { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); margin-bottom: 6px; border-left: 3px solid var(--hot-pink); }
+  .cal-row.violet { border-left-color: var(--electric-violet); }
+  .cal-row.cyan { border-left-color: var(--neon-cyan); }
+  .cal-row.gold { border-left-color: var(--disco-gold); }
+  .cal-time { font-family: var(--font-mono); font-size: 11px; opacity: 0.65; min-width: 42px; }
+  .cal-name { font-size: 13px; }
+
+  .stamp {
+    width: 130px; bottom: 10px; right: 30px;
+    background: var(--lime-pop); color: var(--midnight);
+    border-radius: 50%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+    transform: rotate(-12deg); box-shadow: var(--sh-md);
+    font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.1;
+    padding: 14px;
+  }
+  .sloth-peek { bottom: -10px; right: 200px; }
+
+  /* ====== MARQUEE ====== */
+  .marquee { background: var(--midnight); color: var(--cream); overflow: hidden; padding: 22px 0; border-top: 1px solid var(--midnight-500); border-bottom: 1px solid var(--midnight-500); }
+  .marquee-track { display: inline-flex; gap: 48px; white-space: nowrap; animation: scroll 38s linear infinite; }
+  .marquee-track span { font-family: var(--font-display); font-style: italic; font-size: 36px; font-weight: 500; display: inline-flex; align-items: center; gap: 48px; }
+  .marquee-track span::after { content: '✦'; color: var(--disco-gold); font-style: normal; font-size: 22px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ====== STATS ROW ====== */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 70px 0; border-bottom: 1px solid var(--soft-gray); }
+  .stat { padding: 0 28px; border-right: 1px solid var(--soft-gray); }
+  .stat:last-child { border-right: none; }
+  .stat .num { font-family: var(--font-display); font-size: 64px; font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
+  .stat .num em { font-style: italic; color: var(--hot-pink); }
+  .stat .lbl { font-size: 13px; color: var(--charcoal-700); margin-top: 10px; line-height: 1.4; }
+
+  /* ====== TWO TOOLS section ====== */
+  .two-tools { padding: 100px 0; }
+  .tt-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+  .section-h { font-family: var(--font-display); font-size: clamp(38px, 6vw, 76px); line-height: 0.98; font-weight: 600; letter-spacing: -0.025em; }
+  .section-h em { font-style: italic; color: var(--electric-violet); font-weight: 500; }
+  .section-sub { font-size: 17px; color: var(--charcoal-700); max-width: 480px; line-height: 1.5; }
+
+  .tt-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+  .tt-col { padding: 40px; border-radius: 28px; min-height: 480px; position: relative; }
+  .tt-col.client { background: var(--cream-200); }
+  .tt-col.biz { background: var(--midnight); color: var(--cream); }
+  .tt-divider { width: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .tt-divider::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--soft-gray-2); transform: translateX(-50%); }
+  .tt-divider .badge-mid { background: var(--cream); border-radius: 999px; padding: 14px; box-shadow: var(--sh-md); position: relative; z-index: 2; }
+  .tt-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; }
+  .tt-h { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.05; margin: 14px 0 18px; }
+  .tt-list { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .tt-item { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+  .tt-item .num-pill { font-family: var(--font-mono); font-size: 10px; color: var(--hot-pink); background: rgba(255,46,147,0.12); border-radius: 999px; padding: 4px 8px; flex-shrink: 0; line-height: 1; align-self: flex-start; margin-top: 2px; }
+  .tt-col.biz .tt-item .num-pill { color: var(--neon-cyan); background: rgba(0,229,255,0.12); }
+
+  /* ====== DAY-IN-LIFE ====== */
+  .day { padding: 100px 0; background: var(--midnight); color: var(--cream); position: relative; overflow: hidden; }
+  .day::before { content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,46,147,0.18), transparent 70%); }
+  .day::after { content: ''; position: absolute; bottom: -200px; left: -200px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,255,0.15), transparent 70%); }
+  .day .container { position: relative; z-index: 2; }
+  .day .section-h em { color: var(--neon-cyan); }
+  .day-timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 64px; position: relative; }
+  .day-timeline::before { content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--neon-cyan) 0 8px, transparent 8px 16px); opacity: 0.4; }
+  .day-step { position: relative; }
+  .day-step .dot { width: 56px; height: 56px; border-radius: 50%; background: var(--midnight-500); border: 2px solid var(--neon-cyan); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 600; font-size: 22px; position: relative; z-index: 2; }
+  .day-step .time { font-family: var(--font-mono); font-size: 12px; color: var(--neon-cyan); margin-top: 14px; letter-spacing: .08em; }
+  .day-step h4 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 6px 0 8px; letter-spacing: -0.015em; }
+  .day-step p { font-size: 14px; color: var(--charcoal-300); line-height: 1.5; }
+
+  /* ====== TESTIMONIAL POLAROIDS ====== */
+  .quotes-section { padding: 100px 0; }
+  .quotes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; align-items: start; }
+  .polaroid { background: #fff; padding: 18px 18px 28px; border-radius: 6px; box-shadow: var(--sh-md); position: relative; }
+  .polaroid:nth-child(1) { transform: rotate(-1.5deg); margin-top: 24px; }
+  .polaroid:nth-child(2) { transform: rotate(0.5deg); }
+  .polaroid:nth-child(3) { transform: rotate(1.8deg); margin-top: 36px; }
+  .polaroid .pic { aspect-ratio: 1.1; border-radius: 4px; background: linear-gradient(135deg, var(--cream-200), var(--electric-violet-100)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .polaroid .tape { position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 80px; height: 22px; background: rgba(0,229,255,0.4); border: 1px solid rgba(0,0,0,0.04); }
+  .polaroid blockquote { font-family: var(--font-display); font-size: 17px; line-height: 1.4; letter-spacing: -0.005em; margin: 18px 0 14px; }
+  .polaroid blockquote::before { content: '"'; }
+  .polaroid blockquote::after { content: '"'; }
+  .polaroid .who { display: flex; gap: 10px; align-items: center; padding-top: 12px; border-top: 1px solid var(--soft-gray); }
+  .polaroid .who-name { font-weight: 600; font-size: 13px; }
+  .polaroid .who-shop { font-size: 11px; color: var(--charcoal-500); font-family: var(--font-mono); }
+
+  /* ====== SLOTH SAYS ====== */
+  .sloth-says { padding: 80px 0; }
+  .ss-row { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; padding: 56px; background: var(--cream-200); border-radius: 32px; position: relative; overflow: hidden; }
+  .ss-row::before { content: '"'; position: absolute; top: -40px; right: 40px; font-family: var(--font-display); font-style: italic; font-size: 320px; line-height: 1; color: rgba(255,46,147,0.08); }
+  .ss-quote { font-family: var(--font-display); font-style: italic; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.015em; font-weight: 500; }
+  .ss-quote em { color: var(--hot-pink); font-style: italic; }
+  .ss-attr { font-family: var(--font-mono); font-size: 12px; color: var(--charcoal-500); margin-top: 24px; letter-spacing: .08em; }
+
+  /* ====== PRICING — sloth-pose tiers ====== */
+  .pricing { padding: 100px 0; }
+  .pricing-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .pricing-head .section-h { margin: 12px auto; }
+  .pricing-head .section-sub { margin: 0 auto; }
+  .toggle { display: inline-flex; background: #fff; border-radius: 999px; padding: 4px; gap: 4px; margin-top: 24px; box-shadow: var(--sh-sm); border: 1px solid var(--soft-gray); }
+  .toggle button { padding: 8px 18px; border-radius: 999px; border: none; background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--charcoal-700); font-family: var(--font-body); }
+  .toggle button.active { background: var(--midnight); color: #fff; }
+  .toggle .save { display: inline-block; background: var(--lime-pop); color: var(--midnight); font-family: var(--font-mono); font-size: 9px; padding: 2px 6px; border-radius: 999px; margin-left: 6px; }
+
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .price-card { background: #fff; border: 1px solid var(--soft-gray); border-radius: 24px; padding: 32px 28px; position: relative; display: flex; flex-direction: column; min-height: 580px; }
+  .price-card .sloth-row { height: 80px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
+  .price-card .pose-label { font-family: var(--font-mono); font-size: 10px; color: var(--charcoal-500); letter-spacing: .12em; text-align: center; }
+  .price-card .name { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.015em; text-align: center; margin: 4px 0 14px; }
+  .price-card .amt { font-family: var(--font-display); font-size: 56px; font-weight: 600; letter-spacing: -0.025em; text-align: center; line-height: 1; }
+  .price-card .amt .per { font-size: 14px; font-weight: 400; opacity: 0.5; font-family: var(--font-body); }
+  .price-card .desc { font-size: 13px; color: var(--charcoal-700); text-align: center; margin: 14px 0 24px; line-height: 1.5; min-height: 44px; }
+  .price-card ul { display: flex; flex-direction: column; gap: 10px; font-size: 14px; flex: 1; }
+  .price-card li { display: flex; gap: 10px; }
+  .price-card li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--electric-violet-100); flex-shrink: 0; margin-top: 1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B2FD8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-size: 12px; background-repeat: no-repeat; background-position: center; }
+  .price-card .btn { margin-top: 24px; width: 100%; }
+  .price-card.featured { background: var(--midnight); color: var(--cream); border-color: var(--midnight); transform: scale(1.04); box-shadow: var(--sh-lg); }
+  .price-card.featured .desc { color: var(--charcoal-300); }
+  .price-card.featured li::before { background: rgba(0,229,255,0.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300E5FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); }
+  .price-card .ribbon { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--lime-pop); color: var(--midnight); font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; padding: 6px 14px; border-radius: 999px; box-shadow: var(--sh-md); }
+
+  /* ====== FAQ ====== */
+  .faq-section { padding: 80px 0; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; margin-top: 32px; align-items: start; }
+  .faq-item { padding: 22px 0; border-top: 1px solid var(--soft-gray-2); cursor: pointer; }
+  .faq-item:last-child { border-bottom: 1px solid var(--soft-gray-2); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq-q h4 { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+  .faq-q .plus { width: 28px; height: 28px; border-radius: 50%; background: var(--cream-200); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: var(--hot-pink); transition: transform .2s; flex-shrink: 0; }
+  .faq-item.open .plus { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .25s ease; font-size: 15px; color: var(--charcoal-700); line-height: 1.55; padding-right: 40px; }
+  .faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+
+  /* ====== BIG CTA — sloth holding a sign ====== */
+  .big-cta { padding: 100px 0; }
+  .cta-card {
+    background: var(--grad-disco); color: #fff; border-radius: 36px; padding: 96px 48px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-card::before { content: ''; position: absolute; inset: 4px; border-radius: 32px; background: var(--midnight); }
+  .cta-card > * { position: relative; z-index: 2; }
+  .cta-card h2 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); font-weight: 600; letter-spacing: -0.025em; line-height: 0.95; }
+  .cta-card h2 em { font-style: italic; background: var(--grad-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-card p { font-size: 18px; opacity: 0.85; max-width: 520px; margin: 24px auto 36px; line-height: 1.5; }
+  .cta-sloth-wrap { width: 140px; height: 140px; margin: 0 auto 28px; position: relative; }
+
+  /* ====== FOOTER ====== */
+  footer { background: var(--midnight); color: var(--cream); padding: 80px 48px 32px; }
+  .foot { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px; }
+  .foot h5 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--neon-cyan); margin-bottom: 18px; }
+  .foot a { display: block; font-size: 14px; color: var(--cream); padding: 6px 0; cursor: pointer; opacity: 0.75; transition: opacity .15s, color .15s; }
+  .foot a:hover { opacity: 1; color: var(--hot-pink); }
+  .foot-base { max-width: 1280px; margin: 56px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; font-size: 12px; color: var(--charcoal-300); flex-wrap: wrap; gap: 12px; }
+  .foot-bye { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-style: italic; font-size: 17px; }
+
+  /* ====== Variant switcher ====== */
+  .variant-switch {
+    position: fixed; top: 80px; right: 20px; background: rgba(15,8,36,0.92); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 4px; z-index: 100; display: flex; gap: 2px;
+    box-shadow: var(--sh-lg);
+  }
+  .variant-switch button {
+    padding: 8px 14px; background: transparent; border: none; color: var(--cream); cursor: pointer;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; border-radius: 999px;
+  }
+  .variant-switch button.active { background: var(--hot-pink); }
+
+  /* Hero V2 — big type center */
+  .hero-v2 { text-align: center; padding: 60px 0 40px; }
+  .hero-v2 h1 { font-size: clamp(72px, 14vw, 200px); }
+  .hero-v2 .lead { margin: 36px auto; }
+  .hero-v2-sloth-row { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 56px; }
+
+  /* Hero V3 — sloth playground */
+  .hero-v3 { padding: 40px 0 60px; }
+  .hero-v3-stage { position: relative; height: 640px; background: var(--cream-200); border-radius: 36px; overflow: hidden; padding: 56px; }
+  .hero-v3-stage::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 30%, rgba(0,229,255,0.18), transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255,46,147,0.18), transparent 50%);
+  }
+  .hero-v3-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero-v3 .floating { position: absolute; }
+
+  /* Notebook annotation */
+  .annot { position: absolute; pointer-events: none; }
+  .annot .label { font-family: 'Caveat', cursive; font-weight: 600; font-size: 22px; color: var(--hot-pink); transform: rotate(-4deg); }
+  .annot .arr { stroke: var(--hot-pink); stroke-width: 2; fill: none; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../slotique-ui.jsx"></script>
+<div id="root"></div>
+
+<script type="text/babel">
+const { Ic, ICONS, Wordmark, Avatar, Stars, Badge, Sloth } = window;
+const { useState } = React;
+
+function Nav() {
+  return (
+    <div className="nav-wrap">
+      <nav className="nav">
+        <Wordmark size={26}/>
+        <div className="links">
+          <a>For clients</a>
+          <a>For business</a>
+          <a>Stories</a>
+          <a>Pricing</a>
+        </div>
+        <div className="actions">
+          <a style={{ fontSize: 14 }}>Sign in</a>
+          <button className="btn btn-primary btn-sm">Start free — 30 days</button>
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+/* ---------- HERO V1 — editorial layered ---------- */
+function HeroV1() {
+  return (
+    <section className="hero container">
+      <div className="hero-grid">
+        <div>
+          <div className="hero-eyebrow-row">
+            <span className="pulse-dot"/>
+            <span className="eyebrow">Now booking · 12,400+ studios</span>
+          </div>
+          <h1 className="hero-h">
+            Booking,<br/>
+            with <em>feeling</em>.<span style={{ color: 'var(--hot-pink)' }}>.</span>
+          </h1>
+          <p className="hero-lead">
+            Slotique is the calendar your team will actually use, paired with a booking page your clients fall for. Made — slowly, on purpose — for independent beauty &amp; wellness.
+          </p>
+          <div className="hero-cta-row">
+            <button className="btn btn-primary btn-lg">Try free — no card</button>
+            <button className="btn btn-tertiary btn-lg">Watch the 90-sec tour →</button>
+          </div>
+          <div className="hero-trust">
+            <span>Switch in a day</span>
+            <span>Keep your number</span>
+            <span>Cancel anytime</span>
+          </div>
+        </div>
+
+        <div className="hero-side">
+          {/* Hanging sloth from rope */}
+          <svg style={{ position: 'absolute', top: 0, right: 60, width: 100, height: 200, zIndex: 3 }}>
+            <line x1="50" y1="0" x2="50" y2="80" stroke="var(--midnight)" strokeWidth="1.5" strokeDasharray="3 4"/>
+          </svg>
+          <div style={{ top: 60, right: 30, zIndex: 4 }}>
+            <Sloth size={88} variant="full" tone="pink" mood="happy" extras="sparkle"/>
+          </div>
+
+          <div className="receipt">
+            <div className="receipt-head">
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--hot-pink)', letterSpacing: '.1em' }}>BOOKING #4421</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, marginTop: 4 }}>Driftwood &amp; Co.</div>
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--charcoal-500)' }}>TUE 5/12</div>
+            </div>
+            <div style={{ padding: '10px 0', borderBottom: '1px dashed var(--soft-gray-2)' }}>
+              <div style={{ fontWeight: 600, fontSize: 14 }}>Balayage with Priya</div>
+              <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 2 }}>2:30pm · 3h · chair 2</div>
+            </div>
+            <div className="receipt-row"><span>Service</span><span>$240.00</span></div>
+            <div className="receipt-row"><span>Tip (20%)</span><span>$48.00</span></div>
+            <div className="receipt-row total"><span>Charged Apple Pay</span><span>$288.00</span></div>
+            <div style={{ marginTop: 14, padding: 10, background: 'var(--lime-pop)', borderRadius: 8, fontSize: 12, color: 'var(--midnight)', textAlign: 'center', fontWeight: 600 }}>
+              ✓ Confirmed · See you Tuesday
+            </div>
+          </div>
+
+          <div className="calendar-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--neon-cyan)', letterSpacing: '.1em' }}>YOUR DAY</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 14 }}>May 12</div>
+            </div>
+            <div className="cal-row violet">
+              <span className="cal-time">9:00</span>
+              <Avatar initials="A" color="charcoal" size={20}/>
+              <span className="cal-name">Ada · Cut &amp; blowout</span>
+            </div>
+            <div className="cal-row">
+              <span className="cal-time">11:00</span>
+              <Avatar initials="H" color="charcoal" size={20}/>
+              <span className="cal-name">Hana · Balayage</span>
+            </div>
+            <div className="cal-row cyan">
+              <span className="cal-time">14:30</span>
+              <Avatar initials="L" color="charcoal" size={20}/>
+              <span className="cal-name">Lola · Cut &amp; style</span>
+            </div>
+            <div className="cal-row gold">
+              <span className="cal-time">16:00</span>
+              <Avatar initials="M" color="charcoal" size={20}/>
+              <span className="cal-name">Mei · Toner refresh</span>
+            </div>
+            <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+              <span style={{ opacity: 0.6 }}>Today · 4 booked</span>
+              <span style={{ color: 'var(--lime-pop)', fontWeight: 600 }}>+$1,420</span>
+            </div>
+          </div>
+
+          <div className="stamp">
+            no per-staff<br/>fees ever.
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- HERO V2 — mega type ---------- */
+function HeroV2() {
+  return (
+    <section className="hero container hero-v2">
+      <div className="hero-eyebrow-row" style={{ justifyContent: 'center' }}>
+        <span className="pulse-dot"/>
+        <span className="eyebrow">Booking software, but slow on purpose</span>
+      </div>
+      <h1 className="hero-h">
+        Hours that feel<br/>like <em>yours</em>.
+      </h1>
+      <p className="hero-lead" style={{ margin: '32px auto', textAlign: 'center' }}>
+        The calendar, the booking page, the POS, the client memory — one warm, human-shaped tool.
+      </p>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+        <button className="btn btn-primary btn-lg">Try free — 30 days</button>
+        <button className="btn btn-secondary btn-lg">See the calendar</button>
+      </div>
+      <div className="hero-v2-sloth-row">
+        <Sloth size={64} tone="pink" mood="sleepy"/>
+        <Sloth size={84} tone="cream" mood="happy" variant="full"/>
+        <Sloth size={64} tone="cyan" mood="excited"/>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- HERO V3 — sloth playground ---------- */
+function HeroV3() {
+  return (
+    <section className="hero container hero-v3">
+      <div className="hero-v3-stage">
+        <div className="hero-v3-content">
+          <div className="hero-eyebrow-row">
+            <span className="pulse-dot"/>
+            <span className="eyebrow">For independent beauty &amp; wellness</span>
+          </div>
+          <h1 className="hero-h" style={{ fontSize: 'clamp(56px, 9vw, 124px)' }}>
+            Run your day,<br/><em>not the other way</em>.
+          </h1>
+          <p className="hero-lead">
+            Built with stylists, barbers, brow artists, and tattooers. Slotique replaces 4 tools at once and handles the awkward parts so you don't have to.
+          </p>
+          <div className="hero-cta-row">
+            <button className="btn btn-primary btn-lg">Start free trial</button>
+            <button className="btn btn-tertiary btn-lg">Book a demo →</button>
+          </div>
+        </div>
+
+        {/* Floating UI bits + sloth peeks */}
+        <div className="floating" style={{ top: 56, right: 56, zIndex: 3 }}>
+          <Sloth size={120} variant="full" tone="pink" mood="happy" extras="sparkle"/>
+        </div>
+        <div className="floating" style={{ bottom: 60, right: 200, transform: 'rotate(6deg)', zIndex: 3 }}>
+          <div style={{ background: '#fff', padding: '14px 18px', borderRadius: 14, boxShadow: 'var(--sh-md)', display: 'flex', gap: 12, alignItems: 'center' }}>
+            <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--lime-pop)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--midnight)' }}>
+              <Ic d={ICONS.check} size={18} stroke={2.5}/>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--electric-violet)' }}>3:24 PM</div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>Hana booked Friday</div>
+            </div>
+          </div>
+        </div>
+        <div className="floating" style={{ top: 240, right: 320, transform: 'rotate(-4deg)', zIndex: 3 }}>
+          <div style={{ background: 'var(--midnight)', color: '#fff', padding: 14, borderRadius: 12, boxShadow: 'var(--sh-md)', minWidth: 180 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--neon-cyan)', letterSpacing: '.1em' }}>TODAY</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, marginTop: 4 }}>$1,420</div>
+            <div style={{ fontSize: 11, color: 'var(--charcoal-300)', marginTop: 4 }}>+18% vs. last May</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- MARQUEE ---------- */
+function Marquee() {
+  const items = ['slow software','fast bookings','big claws','no per-staff fees','tap to pay','client memory','booking that feels good','no-show recovery','made by humans'];
+  const row = (
+    <span>
+      {items.map((t,i)=>(<span key={i}>{t}</span>))}
+    </span>
+  );
+  return (
+    <div className="marquee">
+      <div className="marquee-track">{row}{row}{row}</div>
+    </div>
+  );
+}
+
+/* ---------- STATS ---------- */
+function Stats() {
+  return (
+    <section className="container">
+      <div className="stats">
+        <div className="stat"><div className="num">12.4<em>k</em></div><div className="lbl">independent studios on Slotique</div></div>
+        <div className="stat"><div className="num">93<em>%</em></div><div className="lbl">fewer no-shows after deposits enabled</div></div>
+        <div className="stat"><div className="num">4.9<em>★</em></div><div className="lbl">average store rating, 180k reviews</div></div>
+        <div className="stat"><div className="num">Sun<em>day</em></div><div className="lbl">the day owners say they got back</div></div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- TWO TOOLS ---------- */
+function TwoTools() {
+  return (
+    <section className="two-tools container">
+      <div className="tt-head">
+        <div>
+          <div className="eyebrow">Two sides, one critter</div>
+          <h2 className="section-h">Built for the people booking, <em>and</em> the people booked.</h2>
+        </div>
+        <div>
+          <p className="section-sub">Slotique is the rare platform where the consumer app and the business tool are made by the same team — so the seams don't show. One sloth, two sides.</p>
+        </div>
+      </div>
+
+      <div className="tt-grid">
+        <div className="tt-col client">
+          <div className="tt-tag" style={{ color: 'var(--hot-pink)' }}>FOR CLIENTS</div>
+          <div className="tt-h">Find someone you trust. Book in 60&nbsp;seconds.</div>
+          <p style={{ fontSize: 15, color: 'var(--charcoal-700)', lineHeight: 1.5 }}>A directory that doesn't feel like a directory. Real photos. Real stylists. Real prices. No junk filters, no upsell hell.</p>
+          <div className="tt-list">
+            <div className="tt-item"><span className="num-pill">01</span><span>Apple/Google sign-in — no passwords, ever</span></div>
+            <div className="tt-item"><span className="num-pill">02</span><span>See exact stylists, exact slots, exact prices upfront</span></div>
+            <div className="tt-item"><span className="num-pill">03</span><span>Reschedule by tapping. No phone tag.</span></div>
+            <div className="tt-item"><span className="num-pill">04</span><span>Tip in advance. Walk out and go.</span></div>
+          </div>
+          <button className="btn btn-secondary" style={{ marginTop: 28, alignSelf: 'flex-start' }}>Browse studios →</button>
+        </div>
+
+        <div className="tt-divider">
+          <div className="tt-tag" style={{ position: 'absolute', top: 0, color: 'var(--charcoal-500)', writingMode: 'vertical-rl' }}>ONE SLOTH</div>
+          <div className="badge-mid">
+            <Sloth size={64} variant="face" tone="cream" mood="happy" extras="sparkle"/>
+          </div>
+          <div className="tt-tag" style={{ position: 'absolute', bottom: 0, color: 'var(--charcoal-500)', writingMode: 'vertical-rl' }}>TWO SIDES</div>
+        </div>
+
+        <div className="tt-col biz">
+          <div className="tt-tag" style={{ color: 'var(--neon-cyan)' }}>FOR BUSINESS</div>
+          <div className="tt-h">One tool for the <em style={{ fontStyle: 'italic', color: 'var(--neon-cyan)' }}>whole</em> day.</div>
+          <p style={{ fontSize: 15, color: 'var(--charcoal-300)', lineHeight: 1.5 }}>Calendar, POS, client history, marketing — automatically connected. Because it's one product, not five duct-taped together.</p>
+          <div className="tt-list">
+            <div className="tt-item"><span className="num-pill">01</span><span>Drag-resize calendar that works the same on phone, iPad, laptop</span></div>
+            <div className="tt-item"><span className="num-pill">02</span><span>Built-in POS with tap-to-pay; payouts next day</span></div>
+            <div className="tt-item"><span className="num-pill">03</span><span>Client memory — formulas, allergies, "her birthday is in March"</span></div>
+            <div className="tt-item"><span className="num-pill">04</span><span>Auto-deposits, auto-reminders, auto-waitlist fill</span></div>
+          </div>
+          <button className="btn btn-primary" style={{ marginTop: 28, alignSelf: 'flex-start' }}>Try the calendar →</button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- A DAY WITH SLOTIQUE ---------- */
+function DayWith() {
+  const steps = [
+    { t: '7:42 AM', n: '01', h: 'Coffee, calendar', p: 'You open Slotique. Today\'s 6 bookings, 1 waitlist, 0 fires. Sloth waves.' },
+    { t: '10:15 AM', n: '02', h: 'New client books', p: 'Hana books online while you\'re mid-color. Deposit auto-collected. You don\'t look up.' },
+    { t: '1:00 PM', n: '03', h: 'Tap to pay', p: 'Mid-blowout. Card charged in 2 seconds. Tip in advance. No awkward checkout.' },
+    { t: '4:30 PM', n: '04', h: 'Memory saves you', p: 'Lola\'s back. Slotique remembers her formula, allergy, and what she said last time.' },
+    { t: '7:20 PM', n: '05', h: 'Lights off', p: 'Tomorrow is pre-filled. Reminders are out. Sundays — actual Sundays — exist again.' },
+  ];
+  return (
+    <section className="day">
+      <div className="container">
+        <div className="eyebrow" style={{ color: 'var(--neon-cyan)' }}>A day with Slotique</div>
+        <h2 className="section-h" style={{ color: '#fff', marginTop: 16, maxWidth: 760 }}>The boring parts <em>handle themselves</em>.</h2>
+        <div className="day-timeline">
+          {steps.map(s => (
+            <div className="day-step" key={s.n}>
+              <div className="dot">{s.n}</div>
+              <div className="time">{s.t}</div>
+              <h4>{s.h}</h4>
+              <p>{s.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- TESTIMONIAL POLAROIDS ---------- */
+function Quotes() {
+  const quotes = [
+    { q: 'Switched from a tool I\'d used 9 years. Half a day to migrate. My clients called the new booking page "easy" — they\'d never said anything about the old one.', name: 'Mariana Reyes', shop: 'Driftwood & Co. · Brooklyn', avatar: 'MR', color: 'terra' },
+    { q: 'The deposits feature alone paid for the year. We were losing $2k/mo to no-shows. Now we lose almost zero.', name: 'Lena Hartwell', shop: 'Hollow Oak Barber · Austin', avatar: 'LH', color: 'sage' },
+    { q: 'I run a 1-person studio. The fact that the client app and my admin tool are made by the same people shows. Nothing feels duct-taped.', name: 'Jules Kim', shop: 'Wren Studio · Portland', avatar: 'JK', color: 'cyan' },
+  ];
+  const tones = ['pink','cream','cyan'];
+  return (
+    <section className="quotes-section container">
+      <div className="eyebrow">What owners are saying</div>
+      <h2 className="section-h" style={{ marginTop: 12 }}>"I got my <em>Sundays</em> back."</h2>
+      <div className="quotes-grid">
+        {quotes.map((qq,i) => (
+          <div className="polaroid" key={i}>
+            <div className="tape"/>
+            <div className="pic">
+              <Sloth size={120} variant="full" tone={tones[i]} mood={['happy','sleepy','excited'][i]} extras="sparkle"/>
+            </div>
+            <blockquote>{qq.q}</blockquote>
+            <div className="who">
+              <Avatar initials={qq.avatar} color={qq.color} size={36}/>
+              <div>
+                <div className="who-name">{qq.name}</div>
+                <div className="who-shop">{qq.shop}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- SLOTH SAYS ---------- */
+function SlothSays() {
+  return (
+    <section className="sloth-says container">
+      <div className="ss-row">
+        <Sloth size={180} variant="full" tone="pink" mood="happy" extras="sparkle"/>
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <p className="ss-quote">"Make the software <em>slow on purpose</em>, so the people using it don't have to be."</p>
+          <p className="ss-attr">— OUR ONE PRODUCT PRINCIPLE</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- PRICING ---------- */
+function Pricing() {
+  const [annual, setAnnual] = useState(true);
+  const tiers = [
+    { name: 'Solo', tone: 'pink', mood: 'happy', pose: 'NAP MODE', m: 29, y: 24, desc: 'For one chair, one calendar, one human.', feat: ['1 calendar, unlimited bookings','Branded booking page','POS + payments (2.6% + 10¢)','Client memory & SMS reminders','iOS + Android apps'] },
+    { name: 'Studio', tone: 'cream', mood: 'excited', pose: 'CLIMBING', m: 69, y: 56, desc: 'For teams up to 8. Most owners pick this.', feat: ['Up to 8 staff, all calendars','Custom commission & tip-out','Marketing automations','Reports & payroll exports','Priority chat support'], featured: true },
+    { name: 'Shop', tone: 'cyan', mood: 'happy', pose: 'IN CHARGE', m: 149, y: 120, desc: 'Multi-location, 9+ staff, chair rentals.', feat: ['Unlimited staff & locations','Chair-rental billing','Advanced permissions','SSO & audit logs','Dedicated success manager'] },
+  ];
+  return (
+    <section className="pricing container">
+      <div className="pricing-head">
+        <div className="eyebrow">Pricing</div>
+        <h2 className="section-h">Honest pricing. <em>No per-staff games.</em></h2>
+        <p className="section-sub">Pick the sloth that suits the season. Switch any time. No "contact sales" wall.</p>
+        <div className="toggle">
+          <button className={!annual ? 'active' : ''} onClick={()=>setAnnual(false)}>Monthly</button>
+          <button className={annual ? 'active' : ''} onClick={()=>setAnnual(true)}>Annual <span className="save">SAVE 20%</span></button>
+        </div>
+      </div>
+      <div className="price-grid">
+        {tiers.map(t => (
+          <div className={`price-card ${t.featured ? 'featured' : ''}`} key={t.name}>
+            {t.featured && <div className="ribbon">★ MOST POPULAR</div>}
+            <div className="sloth-row"><Sloth size={64} variant="face" tone={t.tone} mood={t.mood} extras={t.featured ? 'sparkle' : null}/></div>
+            <div className="pose-label" style={{ color: t.featured ? 'var(--neon-cyan)' : 'var(--charcoal-500)' }}>{t.pose}</div>
+            <div className="name">{t.name}</div>
+            <div className="amt">${annual ? t.y : t.m}<span className="per">/mo</span></div>
+            <p className="desc">{t.desc}</p>
+            <ul>{t.feat.map((f,i)=>(<li key={i}>{f}</li>))}</ul>
+            <button className={`btn ${t.featured ? '' : 'btn-secondary'}`} style={t.featured ? { background: 'var(--hot-pink)', color: '#fff' } : {}}>
+              {t.name === 'Shop' ? 'Talk to a human' : 'Start free trial'}
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- FAQ ---------- */
+function FAQ() {
+  const [open, setOpen] = useState(0);
+  const items = [
+    { q: 'How long does switching take?', a: 'Most studios switch in under a day. We import clients, history, and gift cards. We\'ll keep your old booking page live during the transition so nothing slips.' },
+    { q: 'Do you charge per staff?', a: 'No. The Solo, Studio, and Shop plans cover all staff in their tier. We don\'t do per-seat pricing — it punishes growth.' },
+    { q: 'How do payments work?', a: 'Built-in payments at 2.6% + 10¢ per tap. Payouts hit your bank next business day. You can also accept cash, gift cards, and store credit.' },
+    { q: 'What about no-shows?', a: 'You can require deposits from first-time clients (default 20%, customizable). Auto-reminders go out at 48h, 24h, and 1h. If a client cancels late, the slot auto-fills from the waitlist.' },
+    { q: 'Is there a contract?', a: 'No. Monthly or annual, cancel anytime. We\'ll export everything if you ever leave (we hope you don\'t).' },
+  ];
+  return (
+    <section className="faq-section container">
+      <div className="faq-grid">
+        <div>
+          <div className="eyebrow">FAQ</div>
+          <h2 className="section-h" style={{ fontSize: 'clamp(32px, 4vw, 48px)', marginTop: 12 }}>Real questions, <em>real humans</em>.</h2>
+          <p className="section-sub" style={{ marginTop: 16 }}>Or just email us. <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--hot-pink)' }}>hi@slotique.app</span></p>
+          <div style={{ marginTop: 32 }}>
+            <Sloth size={120} variant="face" tone="pink" mood="sleepy" extras="sparkle"/>
+          </div>
+        </div>
+        <div>
+          {items.map((it, i) => (
+            <div className={`faq-item ${open === i ? 'open' : ''}`} key={i} onClick={()=>setOpen(open === i ? -1 : i)}>
+              <div className="faq-q">
+                <h4>{it.q}</h4>
+                <span className="plus">+</span>
+              </div>
+              <div className="faq-a">{it.a}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- BIG CTA ---------- */
+function CTA() {
+  return (
+    <section className="big-cta container">
+      <div className="cta-card">
+        <div className="cta-sloth-wrap">
+          <Sloth size={140} variant="full" tone="cream" mood="excited" extras="sparkle"/>
+        </div>
+        <h2>Software you'd actually <em>recommend</em>.</h2>
+        <p>30 days free. Switch in a day. Keep your old page live during transition. We'll help you migrate — a real human, by name.</p>
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button className="btn btn-lg" style={{ background: '#fff', color: 'var(--midnight)' }}>Start free trial — no card</button>
+          <button className="btn btn-lg" style={{ background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}>Book a demo</button>
+        </div>
+        <div style={{ marginTop: 32, fontFamily: 'var(--font-mono)', fontSize: 11, opacity: 0.6, letterSpacing: '.1em' }}>SWITCH IN A DAY · KEEP YOUR NUMBER · CANCEL ANYTIME</div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- FOOTER ---------- */
+function Foot() {
+  return (
+    <footer>
+      <div className="foot">
+        <div>
+          <Wordmark size={26} dark/>
+          <p style={{ fontSize: 14, color: 'var(--charcoal-300)', marginTop: 18, maxWidth: 320, lineHeight: 1.55 }}>
+            Booking software for independent beauty &amp; wellness — designed by people who've worked behind the chair.
+          </p>
+          <div className="foot-bye" style={{ marginTop: 24 }}>
+            <Sloth size={48} tone="cyan" mood="happy"/>
+            <span>"<em>see you soon.</em>"</span>
+          </div>
+        </div>
+        <div>
+          <h5>PRODUCT</h5>
+          <a>For clients</a><a>For business</a><a>POS</a><a>Pricing</a><a>iOS / Android apps</a>
+        </div>
+        <div>
+          <h5>COMPANY</h5>
+          <a>About</a><a>Stories</a><a>Careers</a><a>Press</a><a>Manifesto</a>
+        </div>
+        <div>
+          <h5>SUPPORT</h5>
+          <a>Help center</a><a>Contact a human</a><a>Status</a><a>Migration help</a><a>API</a>
+        </div>
+      </div>
+      <div className="foot-base">
+        <span>© 2026 Slotique, Inc.</span>
+        <span>Brooklyn · Mexico City · Lisbon</span>
+        <span>Privacy · Terms · DPA · Cookies</span>
+      </div>
+    </footer>
+  );
+}
+
+/* ---------- APP ---------- */
+function App() {
+  const [variant, setVariant] = useState('v1');
+  return (
+    <>
+      <div className="variant-switch">
+        {[['v1','LAYERED'],['v2','MEGA TYPE'],['v3','PLAYGROUND']].map(([v, label]) => (
+          <button key={v} className={variant===v?'active':''} onClick={()=>setVariant(v)}>{label}</button>
+        ))}
+      </div>
+
+      <Nav/>
+      {variant === 'v1' && <HeroV1/>}
+      {variant === 'v2' && <HeroV2/>}
+      {variant === 'v3' && <HeroV3/>}
+
+      <Marquee/>
+      <Stats/>
+      <TwoTools/>
+      <DayWith/>
+      <Quotes/>
+      <SlothSays/>
+      <Pricing/>
+      <FAQ/>
+      <CTA/>
+      <Foot/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

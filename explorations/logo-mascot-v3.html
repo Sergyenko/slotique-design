@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Logo & mascot v3 (spa sloth)</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { padding: 56px 64px; background: #FBF7F4; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+
+  .intro h1 { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; margin: 12px 0 16px; max-width: 800px; }
+  .intro p { color: var(--slate); font-size: 16px; line-height: 1.6; max-width: 660px; margin: 0; }
+
+  .hero {
+    background: linear-gradient(135deg, #FCE9E1 0%, #F4DCD2 60%, #E8C7BA 100%);
+    border-radius: 32px; padding: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero h2 { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1.08; letter-spacing: -0.018em; margin: 0 0 16px; color: #3A2418; }
+  .hero p { font-size: 16px; line-height: 1.6; color: #5C3D31; margin: 0; max-width: 440px; }
+  .hero .meta-row { display: flex; gap: 24px; margin-top: 32px; }
+  .hero .meta-row .pill { background: rgba(255,255,255,0.7); padding: 8px 14px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; color: #5C3D31; letter-spacing: 0.04em; }
+
+  .section-head { display: flex; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #E8DDD4; }
+  .section-head .num { font-family: var(--font-mono); font-size: 12px; color: #C97B65; font-weight: 600; }
+  .section-head h3 { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -0.015em; margin: 0; color: #2A1810; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .panel {
+    background: #FFFFFF; border: 1px solid #E8DDD4; border-radius: 20px;
+    padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    min-height: 220px; justify-content: center;
+  }
+  .panel.dark { background: #2A1810; }
+  .panel.cream { background: #F8EDE3; border-color: #EFD9C8; }
+  .panel.coral { background: #E89A85; border-color: transparent; }
+  .panel-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8C7268; }
+  .panel.dark .panel-label { color: #9E847A; }
+  .panel.coral .panel-label { color: #4A2418; }
+
+  .swatch-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .sw { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex: 1; min-width: 120px; }
+  .sw-fill { width: 100%; height: 96px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.04); }
+  .sw-name { font-size: 13px; font-weight: 600; color: #2A1810; }
+  .sw-hex { font-family: var(--font-mono); font-size: 11px; color: #8C7268; }
+
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .icon-cell .meta { font-family: var(--font-mono); font-size: 11px; color: #8C7268; }
+
+  .footer { font-family: var(--font-mono); font-size: 11px; color: #8C7268; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 24px; border-top: 1px solid #E8DDD4; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body data-screen-label="Logo · Spa Sloth">
+
+<div class="wrap">
+
+  <header class="topnav">
+    <span class="t-cap" style="color: #C97B65;">Slotique · Logo &amp; mascot</span>
+    <a href="../index.html">← All surfaces</a>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <span class="t-cap" style="color: #B8765F;">v3 · Spa sloth direction</span>
+    <h1>One logo. Calm, beauty-first, with the manicure right there.</h1>
+    <p>Inspired by your reference: ленивец в спа-полотенце, прикрыл глаза, расслаблен. Длинные когти-ногти крупно покрашены — сразу читается «маникюр + расслабление». Это и есть Slotique: место, где красота и спокойствие приходят без усилий.</p>
+  </section>
+
+  <!-- HERO LOGO -->
+  <section class="hero">
+    <div>
+      <span class="t-cap" style="color: #B8765F; letter-spacing: 0.08em;">Primary mark</span>
+      <h2>Spa Sloth.<br/>Manicure included.</h2>
+      <p>Круглый медальон с ленивцем в розовом полотенце. Глаза прикрыты, блаженная улыбка, лапы сложены — три длинных когтя на каждой видны крупно и покрашены. Olive-branch слева как природный якорь. Композиция читается одним силуэтом и работает как автономный знак.</p>
+      <div class="meta-row">
+        <span class="pill">Badge · 1:1</span>
+        <span class="pill">Min size · 48px</span>
+        <span class="pill">Olive + pink + cream</span>
+      </div>
+    </div>
+    <div id="hero-mark" style="justify-self: center;"></div>
+  </section>
+
+  <!-- LOCKUPS -->
+  <section>
+    <div class="section-head"><span class="num">01</span><h3>Lockups</h3></div>
+    <div class="grid-3" style="margin-top: 24px;">
+      <div class="panel">
+        <div class="panel-label">Horizontal · primary</div>
+        <div id="lockup-h"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Stacked</div>
+        <div id="lockup-v"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Wordmark only</div>
+        <div id="wordmark"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURFACES -->
+  <section>
+    <div class="section-head"><span class="num">02</span><h3>On surfaces</h3></div>
+    <div class="grid-4" style="margin-top: 24px;">
+      <div class="panel cream">
+        <div class="panel-label" style="color: #8C5E4C;">On cream</div>
+        <div id="surf-cream"></div>
+      </div>
+      <div class="panel coral">
+        <div class="panel-label">On coral</div>
+        <div id="surf-coral"></div>
+      </div>
+      <div class="panel dark">
+        <div class="panel-label">On ink</div>
+        <div id="surf-dark"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Monochrome</div>
+        <div id="surf-mono"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP ICON & FAVICON -->
+  <section>
+    <div class="section-head"><span class="num">03</span><h3>App icon &amp; favicon</h3></div>
+    <p style="color: #6B5448; font-size: 14px; max-width: 580px; margin: 16px 0 0;">При уменьшении до иконки и favicon полотенце и мордочка упрощаются: остаётся силуэт головы в полотенце + одна крупная painted-лапа.</p>
+    <div class="panel" style="margin-top: 24px; flex-direction: row; flex-wrap: wrap; gap: 48px; justify-content: flex-start; padding: 48px;">
+      <div class="icon-cell"><div id="app-1024"></div><span class="meta">1024 · App Store</span></div>
+      <div class="icon-cell"><div id="app-180"></div><span class="meta">180 · iOS</span></div>
+      <div class="icon-cell"><div id="app-64"></div><span class="meta">64 · @2× favicon</span></div>
+      <div class="icon-cell"><div id="app-32"></div><span class="meta">32 · favicon</span></div>
+      <div class="icon-cell"><div id="app-16"></div><span class="meta">16 · favicon</span></div>
+    </div>
+  </section>
+
+  <!-- COLOR + RATIONALE -->
+  <section>
+    <div class="section-head"><span class="num">04</span><h3>Palette &amp; rationale</h3></div>
+    <div class="panel" style="margin-top: 24px; align-items: stretch; padding: 36px;">
+      <div class="swatch-row">
+        <div class="sw"><div class="sw-fill" style="background: #E89A85;"></div><span class="sw-name">Petal coral</span><span class="sw-hex">#E89A85 · towel + nails</span></div>
+        <div class="sw"><div class="sw-fill" style="background: #C97B65;"></div><span class="sw-name">Clay</span><span class="sw-hex">#C97B65 · accent + outline</span></div>
+        <div class="sw"><div class="sw-fill" style="background: #8B5E3C;"></div><span class="sw-name">Sloth body</span><span class="sw-hex">#8B5E3C · fur</span></div>
+        <div class="sw"><div class="sw-fill" style="background: #F8EDE3;"></div><span class="sw-name">Cream</span><span class="sw-hex">#F8EDE3 · face / surface</span></div>
+        <div class="sw"><div class="sw-fill" style="background: #9CAF88;"></div><span class="sw-name">Olive</span><span class="sw-hex">#9CAF88 · branch / nature</span></div>
+        <div class="sw"><div class="sw-fill" style="background: #2A1810;"></div><span class="sw-name">Espresso ink</span><span class="sw-hex">#2A1810 · text</span></div>
+      </div>
+      <p style="color: #6B5448; font-size: 14px; line-height: 1.6; margin: 24px 0 0; max-width: 720px;"><strong style="color: #2A1810;">Rationale.</strong> Спокойная тёплая палитра, ассоциация со спа и beauty-салонами. Coral — основной бренд-цвет (полотенце ленивца + покрашенные ногти — одна и та же линия). Olive подаёт «природу/уход». Espresso вместо чёрного держит общее настроение тёплым. Существующие токены — electric / violet / lime — остаются как акцентные слои внутри продукта.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>SLOTIQUE · LOGO v3 · SPA SLOTH</span>
+    <span>Manicure included</span>
+  </footer>
+
+</div>
+
+<script>
+const C = {
+  ink:'#2A1810', body:'#8B5E3C', body2:'#A87148', mask:'#5C3D2A', face:'#F4DDC2',
+  cream:'#F8EDE3', coral:'#E89A85', clay:'#C97B65', petalDeep:'#D67560',
+  olive:'#9CAF88', oliveDeep:'#7B9170', sparkle:'#E8B6A4', white:'#FFFFFF',
+};
+
+// ============= MAIN BADGE MARK =============
+function mark({ size = 480, theme = 'default' } = {}) {
+  // theme: default | mono-dark (on light) | mono-light (on dark) | coral-bg | cream-bg
+  let bodyC = C.body, bodyShade = C.body2, faceC = C.face, maskC = C.mask, towelC = C.coral, towelShade = C.clay, nailC = C.petalDeep, nailLight = '#F4D2C5', oliveC = C.olive, oliveDeep = C.oliveDeep, ringC = C.clay, sparkleC = C.sparkle, lash = C.ink, mouthC = C.ink;
+
+  if (theme === 'mono-dark') { // single ink on light bg — use fill for body, white cutouts for face/towel
+    bodyC = C.ink; bodyShade = '#000'; maskC = C.ink; lash = C.ink; mouthC = C.ink; ringC = C.ink; oliveC = '#fff'; oliveDeep = C.ink;
+    faceC = '#fff'; towelC = '#fff'; towelShade = C.ink; nailC = C.ink; nailLight = '#fff'; sparkleC = C.ink;
+  }
+  if (theme === 'mono-light') { // single white on dark bg — invert: body white, face/towel as ink cutouts
+    bodyC = '#fff'; bodyShade = '#F4E5D8'; maskC = '#fff'; lash = C.ink; mouthC = C.ink; ringC = '#fff'; oliveC = C.ink; oliveDeep = '#fff';
+    faceC = C.ink; towelC = C.ink; towelShade = '#fff'; nailC = '#fff'; nailLight = C.ink; sparkleC = '#fff';
+  }
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- ring -->
+    <circle cx="240" cy="240" r="218" fill="none" stroke="${ringC}" stroke-width="3" opacity="0.7"/>
+
+    <!-- olive branch (left) -->
+    <g transform="translate(60 180)" stroke="${oliveDeep}" stroke-width="2.5" fill="${oliveC}" stroke-linejoin="round">
+      <path d="M 4 0 Q 20 90 40 180" fill="none" stroke="${oliveDeep}" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-6" cy="20" rx="14" ry="7" transform="rotate(-30 -6 20)"/>
+      <ellipse cx="20" cy="40" rx="16" ry="8" transform="rotate(35 20 40)"/>
+      <ellipse cx="-2" cy="64" rx="14" ry="7" transform="rotate(-25 -2 64)"/>
+      <ellipse cx="26" cy="92" rx="16" ry="8" transform="rotate(40 26 92)"/>
+      <ellipse cx="0" cy="118" rx="14" ry="7" transform="rotate(-30 0 118)"/>
+      <ellipse cx="28" cy="148" rx="16" ry="8" transform="rotate(38 28 148)"/>
+      <ellipse cx="4" cy="174" rx="13" ry="6.5" transform="rotate(-28 4 174)"/>
+    </g>
+
+    <!-- sparkles right -->
+    <g fill="${sparkleC}">
+      <path d="M 380 130 L 384 142 L 396 146 L 384 150 L 380 162 L 376 150 L 364 146 L 376 142 Z"/>
+      <path d="M 410 170 L 412 178 L 420 180 L 412 182 L 410 190 L 408 182 L 400 180 L 408 178 Z"/>
+    </g>
+
+    <!-- BODY clump (back arm wrapping right) -->
+    <ellipse cx="320" cy="320" rx="110" ry="90" fill="${bodyC}"/>
+    <ellipse cx="340" cy="310" rx="80" ry="70" fill="${bodyShade}"/>
+
+    <!-- main belly/torso -->
+    <ellipse cx="220" cy="320" rx="130" ry="105" fill="${bodyC}"/>
+
+    <!-- left arm (front, holding paws together) -->
+    <path d="M 180 280 Q 200 340 240 360 Q 270 370 300 360" fill="${bodyShade}" stroke="${maskC}" stroke-width="0" />
+
+    <!-- HEAD -->
+    <ellipse cx="220" cy="200" rx="115" ry="100" fill="${bodyC}"/>
+    <!-- face oval (cream) -->
+    <ellipse cx="220" cy="220" rx="80" ry="68" fill="${faceC}"/>
+    <!-- inner darker face arc -->
+    <path d="M 155 220 Q 220 280 285 220 Q 280 250 220 270 Q 160 250 155 220 Z" fill="${faceC}" opacity="0.6"/>
+
+    <!-- TOWEL TURBAN -->
+    <g>
+      <!-- towel base wrap -->
+      <path d="M 130 160 Q 140 100 220 90 Q 300 100 312 160 Q 312 180 295 188 L 145 188 Q 130 180 130 160 Z" fill="${towelC}"/>
+      <!-- top knot -->
+      <ellipse cx="220" cy="92" rx="58" ry="36" fill="${towelC}"/>
+      <ellipse cx="240" cy="86" rx="34" ry="22" fill="${towelShade}" opacity="0.55" transform="rotate(-12 240 86)"/>
+      <!-- fold lines -->
+      <path d="M 150 175 Q 220 195 290 175" stroke="${towelShade}" stroke-width="3" fill="none" opacity="0.5"/>
+      <path d="M 158 158 Q 220 178 282 158" stroke="${towelShade}" stroke-width="2.5" fill="none" opacity="0.4"/>
+      <path d="M 184 132 Q 220 144 256 132" stroke="${towelShade}" stroke-width="2.5" fill="none" opacity="0.4"/>
+      <!-- knot hilight -->
+      <path d="M 198 80 Q 220 70 244 80" stroke="${towelShade}" stroke-width="2.5" fill="none" opacity="0.5"/>
+    </g>
+
+    <!-- EYES — closed, with lashes -->
+    <g stroke="${lash}" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M 180 218 Q 192 226 204 218"/>
+      <path d="M 236 218 Q 248 226 260 218"/>
+      <!-- lashes -->
+      <path d="M 200 220 L 204 226" stroke-width="2"/>
+      <path d="M 196 222 L 199 228" stroke-width="2"/>
+      <path d="M 256 220 L 260 226" stroke-width="2"/>
+      <path d="M 252 222 L 255 228" stroke-width="2"/>
+    </g>
+
+    <!-- NOSE -->
+    <ellipse cx="220" cy="240" rx="11" ry="8" fill="${C.ink}"/>
+    <ellipse cx="216" cy="237" rx="2" ry="1.5" fill="#fff" opacity="0.8"/>
+
+    <!-- MOUTH — gentle smile -->
+    <path d="M 198 256 Q 210 264 220 260 Q 230 264 242 256" stroke="${mouthC}" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- CHEEKS -->
+    <g opacity="${theme === 'mono-dark' || theme === 'mono-light' ? 0 : 0.5}">
+      <ellipse cx="158" cy="248" rx="14" ry="9" fill="${C.coral}"/>
+      <ellipse cx="282" cy="248" rx="14" ry="9" fill="${C.coral}"/>
+    </g>
+
+    <!-- ============ PAWS WITH LONG PAINTED CLAWS — THE HERO ============ -->
+    <!-- Upper paw, near right shoulder, claws point left -->
+    <g>
+      <ellipse cx="270" cy="320" rx="34" ry="22" fill="${bodyShade}" transform="rotate(-15 270 320)"/>
+      <!-- 3 long claws -->
+      <g stroke="${maskC}" stroke-width="2" stroke-linejoin="round">
+        <path d="M 252 308 Q 232 318 218 332 L 222 340 Q 240 332 256 322 Z" fill="${nailLight}"/>
+        <path d="M 258 320 Q 236 332 220 348 L 226 354 Q 246 344 264 332 Z" fill="${nailLight}"/>
+        <path d="M 264 332 Q 244 348 230 366 L 238 370 Q 256 358 270 344 Z" fill="${nailLight}"/>
+        <!-- painted tips -->
+        <path d="M 218 332 L 230 326 L 226 318 Q 224 326 222 340 Z" fill="${nailC}"/>
+        <path d="M 220 348 L 234 340 L 230 332 Q 228 342 226 354 Z" fill="${nailC}"/>
+        <path d="M 230 366 L 246 356 L 240 348 Q 238 358 238 370 Z" fill="${nailC}"/>
+      </g>
+    </g>
+
+    <!-- Lower paw, more central, claws point right-down — bigger, more visible -->
+    <g>
+      <ellipse cx="200" cy="372" rx="38" ry="24" fill="${bodyShade}" transform="rotate(15 200 372)"/>
+      <g stroke="${maskC}" stroke-width="2" stroke-linejoin="round">
+        <!-- claw 1 -->
+        <path d="M 218 360 Q 240 360 262 372 L 260 382 Q 240 376 220 372 Z" fill="${nailLight}"/>
+        <!-- claw 2 -->
+        <path d="M 220 376 Q 246 380 270 392 L 266 402 Q 244 396 222 388 Z" fill="${nailLight}"/>
+        <!-- claw 3 -->
+        <path d="M 218 392 Q 244 400 264 414 L 258 422 Q 238 414 218 404 Z" fill="${nailLight}"/>
+        <!-- painted tips -->
+        <path d="M 262 372 L 256 382 L 268 386 Q 268 380 260 382 Z" fill="${nailC}"/>
+        <path d="M 270 392 L 264 402 L 276 406 Q 276 400 266 402 Z" fill="${nailC}"/>
+        <path d="M 264 414 L 258 422 L 270 426 Q 272 420 258 422 Z" fill="${nailC}"/>
+      </g>
+    </g>
+
+    <!-- right curled tail/back foot just for balance -->
+    <ellipse cx="400" cy="370" rx="28" ry="40" fill="${bodyShade}" transform="rotate(20 400 370)" opacity="0.85"/>
+  </svg>`;
+}
+
+// ============= WORDMARK =============
+function wordmark({ color = C.ink, size = 56 } = {}) {
+  return `<span style="font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: ${size}px; letter-spacing: -0.022em; color: ${color}; line-height: 1;">slotique</span>`;
+}
+
+// ============= LOCKUPS =============
+function lockupHorizontal() {
+  return `<div style="display: flex; align-items: center; gap: 22px;">
+    ${mark({ size: 110 })}
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      ${wordmark({ size: 44 })}
+      <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: ${C.clay}; text-transform: uppercase;">Beauty · Booked · Calm</span>
+    </div>
+  </div>`;
+}
+function lockupVertical() {
+  return `<div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+    ${mark({ size: 130 })}
+    ${wordmark({ size: 36 })}
+  </div>`;
+}
+
+// ============= APP ICON =============
+// Simplified: just head w/ towel + one big claw poking out, on coral background
+function appIcon({ size = 256, radius = 22 } = {}) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="border-radius: ${radius}%; display: block;">
+    <rect width="200" height="200" rx="44" fill="${C.coral}"/>
+    <!-- head -->
+    <ellipse cx="92" cy="106" rx="68" ry="60" fill="${C.body}"/>
+    <!-- face -->
+    <ellipse cx="92" cy="118" rx="44" ry="38" fill="${C.face}"/>
+    <!-- towel -->
+    <path d="M 30 80 Q 42 36 92 30 Q 142 36 154 80 Q 154 96 142 102 L 42 102 Q 30 96 30 80 Z" fill="${C.cream}"/>
+    <ellipse cx="92" cy="36" rx="38" ry="22" fill="${C.cream}"/>
+    <ellipse cx="108" cy="32" rx="22" ry="13" fill="${C.petalDeep}" opacity="0.35" transform="rotate(-10 108 32)"/>
+    <path d="M 44 92 Q 92 108 140 92" stroke="${C.petalDeep}" stroke-width="2" fill="none" opacity="0.4"/>
+    <!-- closed eyes -->
+    <path d="M 70 116 Q 78 122 86 116" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 100 116 Q 108 122 116 116" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <ellipse cx="92" cy="132" rx="6" ry="4.5" fill="${C.ink}"/>
+    <!-- smile -->
+    <path d="M 80 144 Q 92 152 104 144" stroke="${C.ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- big paw with painted claws poking out bottom-right -->
+    <ellipse cx="160" cy="170" rx="34" ry="22" fill="${C.body2}" transform="rotate(-30 160 170)"/>
+    <g stroke="${C.mask}" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M 138 162 Q 124 174 116 192 L 124 198 Q 138 184 148 174 Z" fill="#F4D2C5"/>
+      <path d="M 152 168 Q 142 188 138 208 L 148 210 Q 158 192 162 178 Z" fill="#F4D2C5"/>
+      <path d="M 168 174 Q 162 198 162 218 L 174 218 Q 178 198 178 184 Z" fill="#F4D2C5"/>
+      <!-- painted tips -->
+      <path d="M 116 192 L 130 188 L 124 198 Z" fill="${C.petalDeep}"/>
+      <path d="M 138 208 L 152 200 L 148 210 Z" fill="${C.petalDeep}"/>
+      <path d="M 162 218 L 174 210 L 174 218 Z" fill="${C.petalDeep}"/>
+    </g>
+  </svg>`;
+}
+
+// ============= MOUNT =============
+const slots = {
+  'hero-mark':   mark({ size: 380 }),
+  'lockup-h':    lockupHorizontal(),
+  'lockup-v':    lockupVertical(),
+  'wordmark':    wordmark({ size: 48 }),
+  'surf-cream':  mark({ size: 160 }),
+  'surf-coral':  mark({ size: 160 }),
+  'surf-dark':   mark({ size: 160, theme: 'mono-light' }),
+  'surf-mono':   mark({ size: 160, theme: 'mono-dark' }),
+  'app-1024':    appIcon({ size: 192 }),
+  'app-180':     appIcon({ size: 120 }),
+  'app-64':      appIcon({ size: 64 }),
+  'app-32':      appIcon({ size: 32 }),
+  'app-16':      appIcon({ size: 16 }),
+};
+Object.entries(slots).forEach(([id, html]) => {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+});
+</script>
+</body>
+</html>

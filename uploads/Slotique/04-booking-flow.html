@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Booking flow</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { padding: 56px 64px; }
+  .wrap { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .layout { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: start; }
+  .phone { width: 390px; height: 844px; position: relative; background: var(--paper); border-radius: 48px; overflow: hidden; border: 10px solid #111; box-shadow: var(--sh-pop); margin: 0 auto; }
+  .phone-notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 124px; height: 32px; background: #000; border-radius: 999px; z-index: 50; }
+  .status-bar { height: 44px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .progress { height: 4px; background: var(--fog); }
+  .progress-fill { height: 100%; background: var(--electric); transition: width 320ms var(--ease-std); }
+  .step-bar { padding: 12px 20px 16px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--slate); }
+  .body-pad { padding: 8px 20px 100px; }
+  .sticky-cta { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--fog); padding: 16px 20px; display: flex; gap: 12px; align-items: center; }
+  .step-list { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background: var(--surface); border-radius: 12px; }
+  .step-row { display: flex; gap: 16px; align-items: stretch; }
+  .step-num { font-family: var(--font-mono); font-size: 11px; color: var(--slate); width: 80px; flex-shrink: 0; padding-top: 2px; }
+  .step-card { flex: 1; background: var(--surface); border: 1px solid var(--fog); border-radius: 14px; padding: 20px; }
+  .slot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slot { padding: 12px 0; border-radius: 999px; border: 1.5px solid var(--fog); text-align: center; font-weight: 600; font-size: 13px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .slot.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .slot.disabled { color: var(--slate); opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+  .day-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+  .day { padding: 10px 0; border: 1.5px solid var(--fog); border-radius: 12px; text-align: center; cursor: pointer; }
+  .day.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .day-label { font-size: 10px; font-weight: 600; color: var(--slate); letter-spacing: 0.04em; }
+  .day.active .day-label { color: rgba(255,255,255,0.6); }
+  .day-num { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stylist-row { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--fog); border-radius: 12px; cursor: pointer; }
+  .stylist-row.active { border-color: var(--ink); background: var(--surface); box-shadow: var(--sh-soft1); }
+  .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+  .summary-row.total { border-top: 1px solid var(--fog); padding-top: 16px; margin-top: 8px; font-weight: 700; font-size: 18px; }
+</style>
+</head>
+<body data-screen-label="04 Booking flow">
+<div class="wrap">
+
+  <header class="topnav">
+    <div style="display: flex; align-items: center; gap: 12px;"><div id="wordmark"></div><span class="badge badge-fog">Booking flow · 6 steps</span></div>
+    <a href="index.html">← All surfaces</a>
+  </header>
+
+  <header>
+    <h1 class="t-h1" style="margin: 0 0 12px;">Booking flow</h1>
+    <p class="t-body-l" style="color: var(--slate); margin: 0; max-width: 720px;">Service → stylist → date → time → details → confirm. Live mobile prototype on the left, step-by-step screens on the right.</p>
+  </header>
+
+  <div class="layout">
+    <!-- Live phone -->
+    <div style="position: sticky; top: 24px;">
+      <div class="phone" id="live-phone">
+        <div class="phone-notch"></div>
+        <div class="status-bar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center;color:var(--ink);"></span></div>
+        <div class="progress"><div class="progress-fill" id="prog-fill" style="width: 16%"></div></div>
+        <div class="step-bar"><button class="btn btn-icon btn-ghost" id="btn-back" style="background: transparent;">←</button><span id="step-label">Step 1 of 6 · Pick a service</span></div>
+        <div id="live-body" class="body-pad"></div>
+        <div class="sticky-cta">
+          <button class="btn btn-primary btn-lg" id="btn-next" style="flex: 1;">Continue</button>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--slate); letter-spacing: 0.04em; text-transform: uppercase;">Live · Tap Continue</div>
+    </div>
+
+    <!-- All steps -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="step-row">
+        <div class="step-num">01 · Service</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Pick a service</h3>
+          <p style="color: var(--slate); font-size: 13px; margin: 0 0 16px;">List of bookable services with duration and price. Selecting one moves you forward.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="border: 1.5px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+              <div><div style="font-weight: 600;">Signature cut + style</div><div style="font-size: 12px; color: var(--slate);">60 min</div></div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">$85</span><span class="radio on"></span></div>
+            </div>
+            <div style="border: 1px solid var(--fog); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+              <div><div style="font-weight: 600;">Balayage</div><div style="font-size: 12px; color: var(--slate);">2.5h</div></div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">$260</span><span class="radio"></span></div>
+            </div>
+            <div style="border: 1px solid var(--fog); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+              <div><div style="font-weight: 600;">Gloss + treatment</div><div style="font-size: 12px; color: var(--slate);">75 min</div></div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">$145</span><span class="radio"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">02 · Stylist</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Pick a stylist</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="stylist-row active"><div class="avatar" style="background: var(--electric);">MR</div><div style="flex: 1;"><div style="font-weight: 600;">Marisol Reyes</div><div style="font-size: 12px; color: var(--slate);">Senior · ★ 5.0 · 6 yrs</div></div><span class="badge badge-lime">Tonight</span></div>
+            <div class="stylist-row"><div class="avatar" style="background: var(--violet);">JK</div><div style="flex: 1;"><div style="font-weight: 600;">Jay Kwon</div><div style="font-size: 12px; color: var(--slate);">Senior · ★ 4.9 · 4 yrs</div></div></div>
+            <div class="stylist-row"><div class="avatar" style="background: var(--ink);">No</div><div style="flex: 1;"><div style="font-weight: 600;">No preference</div><div style="font-size: 12px; color: var(--slate);">Whoever's free first</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">03 · Date</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Pick a date</h3>
+          <div class="day-row">
+            <div class="day"><div class="day-label">MON</div><div class="day-num">10</div></div>
+            <div class="day"><div class="day-label">TUE</div><div class="day-num">11</div></div>
+            <div class="day"><div class="day-label">WED</div><div class="day-num">12</div></div>
+            <div class="day active"><div class="day-label">THU</div><div class="day-num">13</div></div>
+            <div class="day"><div class="day-label">FRI</div><div class="day-num">14</div></div>
+            <div class="day"><div class="day-label">SAT</div><div class="day-num">15</div></div>
+            <div class="day"><div class="day-label">SUN</div><div class="day-num">16</div></div>
+          </div>
+          <button class="btn btn-tertiary" style="padding-left: 0;">Pick another week →</button>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">04 · Time</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Pick a time · Thu, Mar 13</h3>
+          <div style="font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: 0.04em; margin-bottom: 8px;">MORNING</div>
+          <div class="slot-grid">
+            <div class="slot disabled">9:00</div><div class="slot">9:30</div><div class="slot disabled">10:00</div><div class="slot">10:30</div>
+          </div>
+          <div style="font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: 0.04em; margin: 16px 0 8px;">AFTERNOON</div>
+          <div class="slot-grid">
+            <div class="slot">14:00</div><div class="slot">15:30</div><div class="slot active">16:00</div><div class="slot">16:30</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">05 · Details</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Your details</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="field"><label class="field-label">Phone</label><input class="input" value="(347) 555-0142" /></div>
+            <div class="field"><label class="field-label">Notes for stylist <span style="color: var(--slate); font-weight: 400;">(optional)</span></label><textarea class="input" style="min-height: 64px; padding: 12px 14px; resize: none; font-family: inherit;">First time here. Going for a long bob with curtain bangs.</textarea></div>
+            <div style="display: flex; gap: 12px; align-items: center;"><span class="checkbox on"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6 L5 9 L10 3" stroke-linecap="round"/></svg></span><span style="font-size: 13px;">Text me reminders 24h + 1h before</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">06 · Confirm</div>
+        <div class="step-card">
+          <h3 class="t-h4" style="margin: 0 0 12px;">Review & pay</h3>
+          <div class="summary-row"><span>Signature cut + style</span><span>$85.00</span></div>
+          <div class="summary-row"><span>With Marisol Reyes</span><span style="color: var(--slate);">—</span></div>
+          <div class="summary-row"><span>Thu, Mar 13 · 4:00 PM</span><span style="color: var(--slate);">60 min</span></div>
+          <div class="summary-row" style="color: var(--slate);"><span>Service fee</span><span>$2.50</span></div>
+          <div class="summary-row total"><span>Total</span><span>$87.50</span></div>
+          <div style="background: var(--ink); color: #fff; padding: 14px; border-radius: 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div><div style="font-size: 11px; color: rgba(255,255,255,0.6);">Charged at salon</div><div style="font-family: var(--font-mono); letter-spacing: 0.1em; margin-top: 2px;">VISA •••• 4279</div></div>
+            <button class="btn btn-tertiary" style="color: var(--lime);">Change</button>
+          </div>
+          <p style="font-size: 11px; color: var(--slate); margin: 12px 0 0;">Free cancellation up to 24h before. Within 24h, 50% fee applies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="bo.jsx"></script>
+<script type="text/babel" src="slotique-ui.jsx"></script>
+<script type="text/babel">
+  const styleEl = document.createElement('style'); styleEl.textContent = BO_STYLE; document.head.appendChild(styleEl);
+  ReactDOM.createRoot(document.getElementById('wordmark')).render(<Wordmark size={20} />);
+
+  const STEPS = [
+    { label: 'Step 1 of 6 · Pick a service', cta: 'Continue', view: 'svc' },
+    { label: 'Step 2 of 6 · Pick a stylist', cta: 'Continue', view: 'stylist' },
+    { label: 'Step 3 of 6 · Pick a date',    cta: 'Continue', view: 'date' },
+    { label: 'Step 4 of 6 · Pick a time',    cta: 'Continue', view: 'time' },
+    { label: 'Step 5 of 6 · Your details',   cta: 'Continue', view: 'details' },
+    { label: 'Step 6 of 6 · Review & pay',   cta: 'Confirm booking — $87.50', view: 'review' },
+    { label: 'Done',                         cta: 'View booking', view: 'done' },
+  ];
+
+  function App() {
+    const [s, setS] = React.useState(0);
+    const step = STEPS[s];
+    React.useEffect(() => {
+      document.getElementById('prog-fill').style.width = `${((s+1) / STEPS.length) * 100}%`;
+      document.getElementById('step-label').textContent = step.label;
+      document.getElementById('btn-next').textContent = step.cta;
+      document.getElementById('btn-back').style.opacity = s === 0 ? '0.3' : '1';
+    }, [s]);
+    React.useEffect(() => {
+      document.getElementById('btn-next').onclick = () => setS(x => Math.min(STEPS.length - 1, x + 1));
+      document.getElementById('btn-back').onclick = () => setS(x => Math.max(0, x - 1));
+    }, []);
+
+    if (step.view === 'svc') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Pick a service</h2>
+          {[
+            ['Signature cut + style', '60 min', '$85', true],
+            ['Balayage', '2.5h', '$260', false],
+            ['Gloss + treatment', '75 min', '$145', false],
+            ['Trim', '30 min', '$45', false],
+          ].map(([name, dur, price, sel]) => (
+            <div key={name} style={{ border: `1.5px solid ${sel ? 'var(--ink)' : 'var(--fog)'}`, borderRadius: 10, padding: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--surface)' }}>
+              <div><div style={{ fontWeight: 600 }}>{name}</div><div style={{ fontSize: 12, color: 'var(--slate)' }}>{dur}</div></div>
+              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>{price}</span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+    if (step.view === 'stylist') {
+      return (
+        <div>
+          <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Pick a stylist</h2>
+          <p style={{ color: 'var(--slate)', fontSize: 13, margin: '0 0 16px' }}>Marisol has the next opening. Or pick another.</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ border: '1.5px solid var(--ink)', background: 'var(--surface)', borderRadius: 14, padding: 14, display: 'flex', alignItems: 'center', gap: 12, boxShadow: 'var(--sh-soft1)' }}>
+              <div className="avatar" style={{ background: 'var(--electric)', width: 44, height: 44 }}>MR</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 600 }}>Marisol Reyes</div>
+                <div style={{ fontSize: 12, color: 'var(--slate)' }}>Senior · ★ 5.0 · 6 yrs</div>
+              </div>
+              <span className="badge badge-lime">Tonight 7:30</span>
+            </div>
+            <div style={{ border: '1px solid var(--fog)', borderRadius: 14, padding: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div className="avatar" style={{ background: 'var(--violet)', width: 44, height: 44 }}>JK</div>
+              <div><div style={{ fontWeight: 600 }}>Jay Kwon</div><div style={{ fontSize: 12, color: 'var(--slate)' }}>Senior · ★ 4.9 · 4 yrs</div></div>
+            </div>
+            <div style={{ border: '1px solid var(--fog)', borderRadius: 14, padding: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div className="avatar" style={{ background: 'var(--ink)', width: 44, height: 44 }}>—</div>
+              <div><div style={{ fontWeight: 600 }}>No preference</div><div style={{ fontSize: 12, color: 'var(--slate)' }}>Whoever's free first</div></div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    if (step.view === 'date') {
+      const days = [['MON',10],['TUE',11],['WED',12],['THU',13],['FRI',14],['SAT',15],['SUN',16]];
+      return (
+        <div>
+          <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Pick a date</h2>
+          <p style={{ color: 'var(--slate)', fontSize: 13, margin: '0 0 16px' }}>Marisol is in Thu / Fri / Sat this week.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+            {days.map(([lbl, n]) => {
+              const active = n === 13;
+              return <div key={n} style={{ padding: '12px 0', border: `1.5px solid ${active ? 'var(--ink)' : 'var(--fog)'}`, borderRadius: 12, textAlign: 'center', background: active ? 'var(--ink)' : 'var(--surface)', color: active ? '#fff' : 'var(--ink)' }}>
+                <div style={{ fontSize: 10, fontWeight: 600, color: active ? 'rgba(255,255,255,0.6)' : 'var(--slate)', letterSpacing: '0.04em' }}>{lbl}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>{n}</div>
+              </div>;
+            })}
+          </div>
+          <button className="btn btn-tertiary" style={{ paddingLeft: 0, marginTop: 12 }}>Next week →</button>
+        </div>
+      );
+    }
+    if (step.view === 'time') {
+      const slots = [['9:00',true],['9:30',false],['10:00',true],['10:30',false],['14:00',false],['15:30',false],['16:00','active'],['16:30',false]];
+      return (
+        <div>
+          <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Pick a time</h2>
+          <p style={{ color: 'var(--slate)', fontSize: 13, margin: '0 0 16px' }}>Thu, Mar 13 · with Marisol</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+            {slots.map(([t, st]) => (
+              <div key={t} className={`slot ${st === 'active' ? 'active' : st === true ? 'disabled' : ''}`}>{t}</div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (step.view === 'details') {
+      return (
+        <div>
+          <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Your details</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="field"><label className="field-label">Phone</label><input className="input" defaultValue="(347) 555-0142" /></div>
+            <div className="field"><label className="field-label">Notes <span style={{ color: 'var(--slate)', fontWeight: 400 }}>(optional)</span></label><textarea className="input" style={{ minHeight: 80, padding: '12px 14px', resize: 'none', fontFamily: 'inherit' }} defaultValue="First time here. Long bob, curtain bangs." /></div>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="checkbox on"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M2 6 L5 9 L10 3" strokeLinecap="round"/></svg></span><span style={{ fontSize: 13 }}>Text me reminders 24h + 1h before</span></div>
+          </div>
+        </div>
+      );
+    }
+    if (step.view === 'review') {
+      return (
+        <div>
+          <h2 className="t-h2" style={{ margin: '0 0 16px', fontSize: 26 }}>Review</h2>
+          <div style={{ background: 'var(--surface)', border: '1px solid var(--fog)', borderRadius: 14, padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="summary-row"><span>Signature cut + style</span><span>$85.00</span></div>
+            <div className="summary-row"><span style={{ color: 'var(--slate)' }}>With Marisol Reyes</span><span style={{ color: 'var(--slate)' }}>—</span></div>
+            <div className="summary-row"><span style={{ color: 'var(--slate)' }}>Thu, Mar 13 · 4:00 PM</span><span style={{ color: 'var(--slate)' }}>60 min</span></div>
+            <div className="summary-row" style={{ color: 'var(--slate)' }}><span>Service fee</span><span>$2.50</span></div>
+            <div className="summary-row total"><span>Total</span><span>$87.50</span></div>
+          </div>
+          <div style={{ background: 'var(--ink)', color: '#fff', padding: 14, borderRadius: 10, marginTop: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div><div style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)' }}>Charged at salon</div><div style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', marginTop: 2 }}>VISA •••• 4279</div></div>
+            <span style={{ color: 'var(--lime)', fontSize: 13, fontWeight: 600 }}>Change</span>
+          </div>
+          <p style={{ fontSize: 11, color: 'var(--slate)', margin: '12px 0 0' }}>Free cancellation up to 24h before. Within 24h, 50% fee applies.</p>
+        </div>
+      );
+    }
+    if (step.view === 'done') {
+      return (
+        <div style={{ textAlign: 'center', padding: '20px 0' }}>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><Bo pose="thumbs-up" size={160} animate /></div>
+          <h1 className="t-h1" style={{ margin: '16px 0 4px', fontSize: 32 }}>Booked.</h1>
+          <p style={{ color: 'var(--slate)', margin: 0 }}>See you Thursday at 4.</p>
+          <div style={{ background: 'var(--surface)', border: '1px solid var(--fog)', borderRadius: 14, padding: 16, marginTop: 20, textAlign: 'left' }}>
+            <div style={{ fontWeight: 600 }}>Forma Studio · Marisol</div>
+            <div style={{ fontSize: 13, color: 'var(--slate)', marginTop: 4 }}>Thu, Mar 13 · 4:00 PM · Signature cut</div>
+          </div>
+        </div>
+      );
+    }
+  }
+
+  ReactDOM.createRoot(document.getElementById('live-body')).render(<App />);
+</script>
+</body>
+</html>

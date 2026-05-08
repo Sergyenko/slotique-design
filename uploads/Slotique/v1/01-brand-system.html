@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Brand System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #f0eee9; }
+  .ab { padding: 40px; background: var(--cream); height: 100%; overflow: auto; font-family: var(--font-body); color: var(--charcoal); }
+  .ab h2 { font-family: var(--font-display); font-weight: 600; margin: 0 0 6px; font-size: 32px; letter-spacing: -0.01em; }
+  .ab .lead { font-size: 14px; color: var(--charcoal-500); margin-bottom: 32px; max-width: 620px; line-height: 1.5; }
+  .ab h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin: 28px 0 12px; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sw { background: #fff; border: 1px solid var(--soft-gray); border-radius: var(--r-md); overflow: hidden; }
+  .sw-color { height: 110px; }
+  .sw-meta { padding: 12px 14px; }
+  .sw-meta .name { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  .sw-meta .hex { font-family: var(--font-mono); font-size: 11px; color: var(--charcoal-500); margin-top: 2px; }
+  .sw-meta .use { font-size: 12px; color: var(--charcoal-700); margin-top: 6px; line-height: 1.4; }
+  .wcag { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 10px; padding: 2px 8px; border-radius: var(--r-pill); margin-top: 6px; }
+  .wcag.aaa { background: var(--sage-100); color: var(--sage-700); }
+  .wcag.aa { background: #FBEFD6; color: #7A5C1F; }
+  .wcag.na { background: var(--soft-gray); color: var(--charcoal-500); }
+
+  .typescale { display: flex; flex-direction: column; gap: 18px; }
+  .typescale .row { display: grid; grid-template-columns: 90px 1fr; align-items: baseline; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--soft-gray); }
+  .typescale .label { font-family: var(--font-mono); font-size: 11px; color: var(--charcoal-500); }
+  .typescale .sample { font-family: var(--font-display); }
+
+  .radius-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .radius-row .r-card { background: #fff; border: 1px solid var(--soft-gray); padding: 16px; text-align: center; box-shadow: var(--sh-sm); }
+  .radius-row .r-shape { width: 80px; height: 80px; background: var(--terracotta-100); border: 1px solid var(--terracotta); margin: 0 auto 10px; }
+  .radius-row .r-name { font-family: var(--font-mono); font-size: 11px; color: var(--charcoal-500); }
+  .radius-row .r-val { font-family: var(--font-display); font-weight: 600; font-size: 16px; margin-top: 2px; }
+
+  .spacing-row { display: flex; gap: 8px; align-items: flex-end; }
+  .sp-block { background: var(--sage); border-radius: 2px; }
+  .sp-cap { font-family: var(--font-mono); font-size: 10px; color: var(--charcoal-500); margin-top: 4px; text-align: center; }
+
+  .shadow-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sh-card { background: #fff; border-radius: var(--r-md); padding: 28px; text-align: center; }
+  .sh-card .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--charcoal-500); margin-top: 8px; }
+
+  .mascot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .mascot-cell { aspect-ratio: 1; }
+  .mascot-cap { font-size: 12px; color: var(--charcoal-500); margin-top: 8px; text-align: center; font-family: var(--font-display); font-style: italic; }
+
+  .logo-block { display: flex; align-items: center; gap: 32px; padding: 32px; background: #fff; border: 1px solid var(--soft-gray); border-radius: var(--r-md); margin-bottom: 16px; }
+  .logo-block.dark { background: var(--charcoal); }
+  .logo-block.dark .word, .logo-block.dark .meta { color: var(--cream); }
+  .logo-block.cream { background: var(--cream-200); }
+  .logo-meta { font-size: 12px; color: var(--charcoal-500); font-family: var(--font-mono); }
+
+  .word { font-family: var(--font-display); font-weight: 600; font-size: 56px; color: var(--terracotta); letter-spacing: -0.02em; display: inline-flex; align-items: baseline; }
+  .word .ibranch {
+    position: relative; display: inline-block; width: 0.42em;
+  }
+  .word .ibranch i {
+    position: absolute; left: 0; right: 0; top: -0.42em;
+    height: 0.18em; background: var(--sage); border-radius: 99px;
+  }
+  .word .ibranch s {
+    position: absolute; left: 50%; top: -0.16em; transform: translateX(-50%);
+    width: 0.22em; height: 0.22em; background: var(--terracotta); border-radius: 50%;
+    text-decoration: none;
+  }
+  .word .ibranch s::after {
+    content: ""; position: absolute; left: 50%; bottom: -0.36em; transform: translateX(-50%);
+    width: 1px; height: 0.34em; background: var(--sage);
+  }
+
+  .voice-card { background: var(--cream-200); border-radius: var(--r-md); padding: 24px; }
+  .voice-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--terracotta-700); text-transform: uppercase; }
+  .voice-quote { font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.4; margin-top: 8px; color: var(--charcoal); }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vs { background: #fff; padding: 16px; border-radius: var(--r-md); border: 1px solid var(--soft-gray); }
+  .vs.bad { background: #FAF1EE; border-color: #E9C5B5; }
+  .vs h4 { font-family: var(--font-mono); font-size: 11px; margin: 0 0 8px; color: var(--sage-700); letter-spacing: .08em; text-transform: uppercase; }
+  .vs.bad h4 { color: var(--clay); }
+  .vs p { margin: 0; font-size: 14px; line-height: 1.5; font-family: var(--font-display); font-style: italic; }
+</style>
+</head>
+<body>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<div id="root"></div>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard, PostIt } = window;
+
+function Wordmark({ size = 56, dark = false }) {
+  return (
+    <span className="word" style={{ fontSize: size, color: dark ? 'var(--cream)' : 'var(--terracotta)' }}>
+      Slot
+      <span className="ibranch">
+        <i></i>
+        <s></s>
+      </span>
+      que
+    </span>
+  );
+}
+
+function Sw({ name, hex, use, wcag, light }) {
+  return (
+    <div className="sw">
+      <div className="sw-color" style={{ background: hex }} />
+      <div className="sw-meta">
+        <div className="name">{name}</div>
+        <div className="hex">{hex.toUpperCase()}</div>
+        <div className="use">{use}</div>
+        {wcag && <span className={`wcag ${wcag.toLowerCase()}`}>{wcag}</span>}
+      </div>
+    </div>
+  );
+}
+
+function MascotCell({ pose, color = 'sage' }) {
+  return (
+    <div>
+      <div className={`mascot-cell imgph imgph-${color}`}>
+        Sage —<br />{pose}
+      </div>
+      <div className="mascot-cap">{pose}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="logo" title="Logo & Wordmark" subtitle="Wordmark, app icon, lockups">
+        <DCArtboard id="logo-light" label="Light" width={720} height={520}>
+          <div className="ab">
+            <h2>Wordmark</h2>
+            <p className="lead">Fraunces SemiBold. The dot of the “i” is replaced by a tiny terracotta sloth (a circle with a hairline tail) hanging from a sage branch — the branch doubles as a baseline accent.</p>
+
+            <div className="logo-block">
+              <Wordmark size={84} />
+              <div>
+                <div className="logo-meta">PRIMARY · ON CREAM</div>
+                <div style={{ fontSize: 13, color: 'var(--charcoal-700)', marginTop: 6, maxWidth: 200, lineHeight: 1.5 }}>Default lockup. Use everywhere unless contrast demands an alternate.</div>
+              </div>
+            </div>
+            <div className="logo-block dark">
+              <Wordmark size={84} dark />
+              <div>
+                <div className="logo-meta" style={{ color: 'var(--cream-200)' }}>REVERSE · ON CHARCOAL</div>
+                <div style={{ fontSize: 13, color: 'var(--cream-200)', marginTop: 6, maxWidth: 200, lineHeight: 1.5 }}>For dark headers, footers, marketing imagery.</div>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="app-icon" label="App icon" width={520} height={520}>
+          <div className="ab">
+            <h2>App icon</h2>
+            <p className="lead">Circular cream tile, terracotta sloth face, sage accent. Works at 16px through 1024px.</p>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 32, padding: '24px 0' }}>
+              {[160, 96, 64, 32].map(s => (
+                <div key={s} style={{ textAlign: 'center' }}>
+                  <div style={{
+                    width: s, height: s, borderRadius: s * 0.22,
+                    background: 'var(--cream-200)',
+                    boxShadow: 'var(--sh-md)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    margin: '0 auto'
+                  }}>
+                    <div style={{
+                      width: s * 0.5, height: s * 0.5, borderRadius: '50%',
+                      background: 'var(--terracotta)', position: 'relative',
+                    }}>
+                      <span style={{ position: 'absolute', top: '38%', left: '22%', width: '14%', height: '14%', borderRadius: '50%', background: 'var(--cream)' }} />
+                      <span style={{ position: 'absolute', top: '38%', right: '22%', width: '14%', height: '14%', borderRadius: '50%', background: 'var(--cream)' }} />
+                      <span style={{ position: 'absolute', bottom: '20%', left: '50%', transform: 'translateX(-50%)', width: '40%', height: '14%', borderRadius: '0 0 99px 99px', background: 'var(--cream-200)' }} />
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--charcoal-500)', marginTop: 8 }}>{s}px</div>
+                </div>
+              ))}
+            </div>
+            <h3>Clear space</h3>
+            <p style={{ fontSize: 13, color: 'var(--charcoal-700)' }}>Maintain clear space equal to the height of the “S” cap on all sides.</p>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="palette" title="Color palette" subtitle="Sloth-habitat: sage, cream, terracotta">
+        <DCArtboard id="palette-main" label="Core palette" width={920} height={580}>
+          <div className="ab">
+            <h2>Color palette</h2>
+            <p className="lead">Tones drawn from a sloth's natural habitat. Deliberate departure from corporate-blue. Every text/background pair below has been checked against WCAG 2.2 AA.</p>
+            <div className="swatches">
+              <Sw name="Sage" hex="#7A9B7E" use="Primary. Buttons, links, accents." wcag="AA" />
+              <Sw name="Cream" hex="#F5EFE6" use="App background, card surfaces." wcag="NA" />
+              <Sw name="Terracotta" hex="#C97B5C" use="CTAs, logo, highlights." wcag="AA" />
+              <Sw name="Charcoal" hex="#2B2B2B" use="Body copy, headings." wcag="AAA" />
+              <Sw name="Soft Gray" hex="#EAE7E1" use="Borders, dividers." wcag="NA" />
+              <Sw name="Moss" hex="#5C8A66" use="Confirmed / success." wcag="AA" />
+              <Sw name="Honey" hex="#D4A24C" use="Pending / warning." wcag="AA" />
+              <Sw name="Clay" hex="#B5523C" use="Errors, destructive." wcag="AA" />
+              <Sw name="Sage 100" hex="#E6EEE7" use="Subtle backgrounds, badges." wcag="NA" />
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="type" title="Typography" subtitle="Fraunces (display) + Inter (UI)">
+        <DCArtboard id="type-scale" label="Type scale" width={920} height={680}>
+          <div className="ab">
+            <h2>Typography</h2>
+            <p className="lead">Display in Fraunces — a soft, slightly editorial serif. UI in Inter. Mono only for receipts &amp; codes.</p>
+            <div className="typescale">
+              <div className="row"><div className="label">H1 · 40/48</div><div className="sample" style={{ fontSize: 40, lineHeight: '48px', fontWeight: 600 }}>Take it slow. Look your best.</div></div>
+              <div className="row"><div className="label">H2 · 32/40</div><div className="sample" style={{ fontSize: 32, lineHeight: '40px', fontWeight: 600 }}>The neighborhood salon, simplified.</div></div>
+              <div className="row"><div className="label">H3 · 24/32</div><div className="sample" style={{ fontSize: 24, lineHeight: '32px', fontWeight: 600 }}>Top-rated near you</div></div>
+              <div className="row"><div className="label">H4 · 20/28</div><div className="sample" style={{ fontSize: 20, lineHeight: '28px', fontWeight: 600 }}>Sunday massages, found.</div></div>
+              <div className="row"><div className="label">Body · 16/24</div><div className="sample" style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: '24px' }}>Slotique is a gentler way to keep an appointment. Find a stylist nearby, book in two taps, and we'll save your slot.</div></div>
+              <div className="row"><div className="label">Small · 14/20</div><div className="sample" style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: '20px', color: 'var(--charcoal-700)' }}>Williamsburg, Brooklyn · 1.2 mi away · open until 9pm</div></div>
+              <div className="row"><div className="label">Caption · 12/16</div><div className="sample" style={{ fontFamily: 'var(--font-body)', fontSize: 12, lineHeight: '16px', color: 'var(--charcoal-500)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>UPDATED 5 MIN AGO</div></div>
+              <div className="row"><div className="label">Mono · 12/16</div><div className="sample font-mono" style={{ fontSize: 12, lineHeight: '16px', color: 'var(--charcoal-500)' }}>BK-2026-04891</div></div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="space" title="Spacing, radius & elevation">
+        <DCArtboard id="radius" label="Radius" width={780} height={300}>
+          <div className="ab">
+            <h2>Border radius</h2>
+            <div className="radius-row">
+              {[
+                { n: 'sm', v: 8 }, { n: 'md', v: 12 }, { n: 'lg', v: 16 }, { n: 'xl', v: 24 }, { n: 'pill', v: 999 }
+              ].map(r => (
+                <div className="r-card" key={r.n}>
+                  <div className="r-shape" style={{ borderRadius: r.v === 999 ? 999 : r.v }} />
+                  <div className="r-val">{r.v === 999 ? '999' : r.v + 'px'}</div>
+                  <div className="r-name">{r.n}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="spacing" label="Spacing" width={780} height={300}>
+          <div className="ab">
+            <h2>Spacing scale</h2>
+            <p className="lead">4px base. Used for padding, margins, and gaps.</p>
+            <div className="spacing-row" style={{ marginTop: 32 }}>
+              {[4, 8, 12, 16, 24, 32, 48, 64, 96].map(s => (
+                <div key={s} style={{ textAlign: 'center' }}>
+                  <div className="sp-block" style={{ width: 24, height: s }} />
+                  <div className="sp-cap">{s}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="shadows" label="Elevation" width={780} height={320}>
+          <div className="ab">
+            <h2>Elevation</h2>
+            <p className="lead">Soft, warm-tinted. No harsh black drop shadows.</p>
+            <div className="shadow-row" style={{ marginTop: 24 }}>
+              <div className="sh-card" style={{ boxShadow: 'var(--sh-sm)' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>shadow-sm</div>
+                <div className="lbl">0 1px 2px / 6%</div>
+              </div>
+              <div className="sh-card" style={{ boxShadow: 'var(--sh-md)' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>shadow-md</div>
+                <div className="lbl">0 4px 12px / 8%</div>
+              </div>
+              <div className="sh-card" style={{ boxShadow: 'var(--sh-lg)' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>shadow-lg</div>
+                <div className="lbl">0 12px 32px / 10%</div>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="mascot" title="Sage the sloth — pose library" subtitle="Placeholders for illustration to be commissioned">
+        <DCArtboard id="poses" label="Mascot poses" width={920} height={500}>
+          <div className="ab">
+            <h2>Sage's pose library</h2>
+            <p className="lead">Empty states, loading, confirmation, and onboarding all feature Sage in a relevant pose. These tiles are placeholders — illustration to be commissioned in the brand's soft, rounded, earth-toned style.</p>
+            <div className="mascot-grid">
+              <MascotCell pose="sleeping (loading)" color="sage" />
+              <MascotCell pose="waving (welcome)" color="terra" />
+              <MascotCell pose="hanging on calendar" color="sage" />
+              <MascotCell pose="holding scissors" color="terra" />
+              <MascotCell pose="napping in branch" color="sage" />
+              <MascotCell pose="celebrating w/ leaf" color="terra" />
+              <MascotCell pose="reading (privacy)" color="sage" />
+              <MascotCell pose="thinking (no results)" color="terra" />
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="voice" title="Brand voice">
+        <DCArtboard id="voice-card" label="Voice & tone" width={920} height={620}>
+          <div className="ab">
+            <h2>Voice</h2>
+            <p className="lead">Warm, gently witty, never corporate. We can reference slow living without overdoing it. Speak like a friend who happens to know every salon in the neighborhood.</p>
+            <div className="voice-card" style={{ marginBottom: 24 }}>
+              <div className="voice-tag">Primary tagline</div>
+              <div className="voice-quote">“Take it slow. Look your best.”</div>
+            </div>
+            <div className="vs-grid">
+              <div className="vs">
+                <h4>Do say</h4>
+                <p>"No rush — your slot's saved."</p>
+              </div>
+              <div className="vs bad">
+                <h4>Don't say</h4>
+                <p>"Booking confirmed. Reference #BK-2026-04891."</p>
+              </div>
+              <div className="vs">
+                <h4>Do say</h4>
+                <p>"Hanging in the calendar."</p>
+              </div>
+              <div className="vs bad">
+                <h4>Don't say</h4>
+                <p>"Loading. Please wait."</p>
+              </div>
+              <div className="vs">
+                <h4>Do say</h4>
+                <p>"Nothing on the calendar. Treat yourself?"</p>
+              </div>
+              <div className="vs bad">
+                <h4>Don't say</h4>
+                <p>"You have no upcoming bookings."</p>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

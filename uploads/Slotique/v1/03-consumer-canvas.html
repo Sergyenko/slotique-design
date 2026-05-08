@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Consumer screens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #f0eee9; }
+  .frame { background: var(--cream); width: 100%; height: 100%; overflow: hidden; position: relative; font-family: var(--font-body); color: var(--charcoal); }
+  .frame.scrolling { overflow-y: auto; }
+  .mobile-statusbar { height: 44px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .nav-mobile { display: flex; justify-content: space-around; padding: 8px 0 24px; border-top: 1px solid var(--soft-gray); background: rgba(245,239,230,0.95); backdrop-filter: blur(10px); position: sticky; bottom: 0; }
+  .nav-mobile .item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; color: var(--charcoal-500); }
+  .nav-mobile .item.active { color: var(--terracotta); }
+  .desktop-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--soft-gray); background: rgba(245,239,230,0.95); backdrop-filter: blur(10px); }
+  .desktop-nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+  .desktop-nav-links a { color: var(--charcoal-700); text-decoration: none; }
+  .desktop-nav-links a.active { color: var(--terracotta); }
+  .h-row { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 4px; scrollbar-width: none; }
+  .h-row::-webkit-scrollbar { display: none; }
+  .scroll-x { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; padding: 0 16px 8px; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .ah { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+  .ah-sm { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+  .biz-card { background: #fff; border: 1px solid var(--soft-gray); border-radius: var(--r-md); overflow: hidden; min-width: 240px; flex-shrink: 0; }
+  .biz-card-photo { height: 130px; }
+  .biz-card .body { padding: 12px; }
+  .price-glyph { font-family: var(--font-mono); font-size: 13px; color: var(--charcoal-700); }
+  .price-glyph .muted { color: var(--charcoal-300); }
+  .pinmap {
+    background:
+      radial-gradient(circle at 30% 40%, var(--sage-100) 0 4px, transparent 4px),
+      radial-gradient(circle at 65% 25%, var(--terracotta-100) 0 4px, transparent 4px),
+      radial-gradient(circle at 70% 70%, var(--sage-100) 0 4px, transparent 4px),
+      repeating-linear-gradient(45deg, var(--cream-200) 0 1px, transparent 1px 18px),
+      repeating-linear-gradient(-45deg, var(--cream-200) 0 1px, transparent 1px 18px),
+      var(--cream);
+    border: 1px solid var(--soft-gray);
+  }
+  .map-pin { position: absolute; transform: translate(-50%, -100%); }
+  .map-pin .dot { width: 14px; height: 14px; background: var(--terracotta); border-radius: 50%; border: 3px solid #fff; box-shadow: var(--sh-md); }
+  .map-pin.featured .dot { background: var(--charcoal); transform: scale(1.2); }
+  .map-bubble { background: #fff; padding: 4px 8px; border-radius: var(--r-pill); box-shadow: var(--sh-sm); font-size: 11px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="slotique-ui.jsx"></script>
+<div id="root"></div>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { Ic, ICONS, Wordmark, Avatar, ImgPh, MascotPh, Stars, Badge } = window;
+
+const BUSINESSES = [
+  { name: 'Driftwood & Co.', neighborhood: 'Williamsburg', dist: '0.6 mi', rating: 4.9, reviews: 214, price: 2, services: 'Hair · Color · Treatments', from: 45, badge: 'Available today' },
+  { name: 'The Slow Comb', neighborhood: 'Cobble Hill', dist: '1.3 mi', rating: 4.8, reviews: 187, price: 2, services: 'Hair · Barber', from: 35, badge: 'Top rated' },
+  { name: 'Olla Studio', neighborhood: 'Greenpoint', dist: '0.9 mi', rating: 4.9, reviews: 92, price: 3, services: 'Color specialists', from: 110 },
+  { name: 'Maven Nails', neighborhood: 'Park Slope', dist: '2.1 mi', rating: 4.7, reviews: 421, price: 1, services: 'Manicure · Pedicure', from: 28 },
+  { name: 'Quiet Hands', neighborhood: 'Boerum Hill', dist: '1.5 mi', rating: 4.9, reviews: 156, price: 3, services: 'Massage · Reiki', from: 95 },
+  { name: 'Banyan Brow Bar', neighborhood: 'Fort Greene', dist: '1.8 mi', rating: 4.8, reviews: 73, price: 2, services: 'Brows · Lashes', from: 32 },
+];
+
+const Price = ({ n }) => (
+  <span className="price-glyph">{Array.from({length:3}).map((_,i)=> <span key={i} className={i<n?'':'muted'}>$</span>)}</span>
+);
+
+function MobileStatusBar() {
+  return (
+    <div className="mobile-statusbar">
+      <span>9:41</span>
+      <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', fontSize: 12 }}>
+        <span>●●●●</span><span>5G</span><span>▮</span>
+      </span>
+    </div>
+  );
+}
+
+function MobileNav({ active = 'home' }) {
+  const items = [
+    { id: 'home', label: 'Discover', d: ICONS.search },
+    { id: 'fav', label: 'Favorites', d: ICONS.heart },
+    { id: 'book', label: 'Bookings', d: ICONS.cal },
+    { id: 'me', label: 'Profile', d: ICONS.user },
+  ];
+  return (
+    <div className="nav-mobile">
+      {items.map(i => (
+        <div className={`item ${active===i.id?'active':''}`} key={i.id}>
+          <Ic d={i.d} size={22} stroke={i.id===active?2:1.6} />
+          <span>{i.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DesktopNav({ active = 'home' }) {
+  return (
+    <div className="desktop-nav">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+        <Wordmark size={26} />
+        <div className="desktop-nav-links">
+          <a className={active==='home'?'active':''}>Discover</a>
+          <a>Categories</a>
+          <a>Map</a>
+          <a>Slow Edits</a>
+          <a>For Business</a>
+        </div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <span style={{ fontSize: 13, color: 'var(--charcoal-700)' }}>Brooklyn, NY</span>
+        <button className="btn btn-tertiary btn-sm">Sign in</button>
+        <button className="btn btn-primary btn-sm">For business</button>
+      </div>
+    </div>
+  );
+}
+
+function CategoryRow({ size = 'md' }) {
+  const cats = ['Hair','Nails','Skin','Massage','Brows','Barber','Wellness'];
+  return (
+    <div className="h-row" style={{ marginBottom: 16 }}>
+      {cats.map((c,i) => (
+        <div key={c} className="chip" style={{ flexShrink: 0, padding: size==='lg' ? '10px 16px' : '8px 14px' }}>
+          <span style={{ width: 18, height: 18, borderRadius: '50%', background: i%2===0?'var(--sage-100)':'var(--terracotta-100)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 9 }}>●</span>
+          {c}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BizCardSm({ b, w = 220 }) {
+  return (
+    <div className="biz-card" style={{ minWidth: w, maxWidth: w }}>
+      <ImgPh label={`${b.name.toLowerCase().replace(/[^a-z]/g,'')} hero`} h={130} radius="0" style={{ borderLeft: 'none', borderRight: 'none', borderTop: 'none' }} />
+      <div className="body">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15, lineHeight: 1.2 }}>{b.name}</div>
+            <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 2 }}>{b.neighborhood} · {b.dist}</div>
+          </div>
+          <Stars rating={b.rating} />
+        </div>
+        <div style={{ marginTop: 8, display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: 12, color: 'var(--charcoal-700)' }}>From ${b.from}</span>
+          <Price n={b.price} />
+        </div>
+        {b.badge && <div style={{ marginTop: 8 }}><Badge tone={b.badge==='Top rated'?'terra':'sage'}>{b.badge}</Badge></div>}
+      </div>
+    </div>
+  );
+}
+
+// ─── HOMES (3 mobile variations) ──────────────────────────────
+
+// Variation A — Editorial / mascot-prominent
+function MobileHome_A() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '8px 20px 0' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <Wordmark size={22}/>
+          <Avatar initials="AD" color="terra" size={32}/>
+        </div>
+      </div>
+      <div style={{ padding: '8px 20px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <MascotPh pose="waving · hello" size={68}/>
+        <div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.01em' }}>Hey Ada,<br/>how slow shall we go?</div>
+        </div>
+      </div>
+      <div style={{ padding: '0 20px 16px' }}>
+        <div style={{ background: '#fff', borderRadius: 'var(--r-lg)', boxShadow: 'var(--sh-md)', padding: 8, display: 'flex', flexDirection: 'column', gap: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderBottom: '1px solid var(--soft-gray)' }}>
+            <Ic d={ICONS.search} size={18}/><span style={{ fontSize: 14, color: 'var(--charcoal-500)' }}>Service or business</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderBottom: '1px solid var(--soft-gray)' }}>
+            <Ic d={ICONS.pin} size={18}/><span style={{ fontSize: 14 }}>Brooklyn, NY</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 4px 4px 14px' }}>
+            <div style={{ display:'flex', alignItems: 'center', gap: 10 }}>
+              <Ic d={ICONS.cal} size={18}/><span style={{ fontSize: 14, color: 'var(--charcoal-500)' }}>Anytime this week</span>
+            </div>
+            <button className="btn btn-primary btn-sm">Find slot</button>
+          </div>
+        </div>
+      </div>
+      <CategoryRow/>
+      <div style={{ padding: '4px 20px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div className="ah">Available today</div>
+        <span style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>See all ›</span>
+      </div>
+      <div className="scroll-x" style={{ paddingBottom: 16 }}>
+        {BUSINESSES.slice(0,4).map((b,i)=> <BizCardSm key={i} b={b}/>)}
+      </div>
+      <div style={{ padding: '4px 20px 8px' }}>
+        <div className="ah">Slow Edits</div>
+        <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 2 }}>Hand-picked by humans, not algorithms.</div>
+      </div>
+      <div style={{ padding: '0 20px 16px' }}>
+        <div style={{ background: '#fff', borderRadius: 'var(--r-md)', overflow: 'hidden', border: '1px solid var(--soft-gray)' }}>
+          <ImgPh label="editorial hero · brooklyn" h={130} radius="0"/>
+          <div style={{ padding: 14 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em' }}>EDITION 04</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18, marginTop: 4 }}>Sunday massages, found.</div>
+            <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 4 }}>Six neighborhoods, six places to disappear.</div>
+          </div>
+        </div>
+      </div>
+      <MobileNav active="home"/>
+    </div>
+  );
+}
+
+// Variation B — Compact / utility-forward
+function MobileHome_B() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '4px 16px 12px', position: 'sticky', top: 0, background: 'var(--cream)', zIndex: 2 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ flex: 1, background: '#fff', border: '1px solid var(--soft-gray-2)', borderRadius: 999, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Ic d={ICONS.search} size={16}/>
+            <span style={{ fontSize: 14, color: 'var(--charcoal-500)' }}>Search Slotique</span>
+          </div>
+          <div style={{ width: 40, height: 40, background: '#fff', border: '1px solid var(--soft-gray-2)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Ic d={ICONS.filter} size={16}/>
+          </div>
+        </div>
+        <CategoryRow/>
+      </div>
+      <div style={{ padding: '8px 16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
+          <div className="ah-sm">Top rated near you</div>
+          <span style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>See all</span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {BUSINESSES.slice(0,3).map((b,i)=>(
+            <div key={i} style={{ display: 'flex', gap: 12, padding: 10, background: '#fff', border: '1px solid var(--soft-gray)', borderRadius: 'var(--r-md)' }}>
+              <ImgPh label="" h={64} style={{ width: 64, flexShrink: 0 }}/>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 14 }}>{b.name}</div>
+                  <Stars rating={b.rating}/>
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 2 }}>{b.neighborhood} · {b.dist} · From ${b.from}</div>
+                <div style={{ marginTop: 6 }}><Badge tone="sage">Next slot 2:30pm</Badge></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ padding: '12px 16px 8px' }}>
+        <div className="ah-sm">Available today</div>
+      </div>
+      <div className="scroll-x">
+        {BUSINESSES.slice(2,6).map((b,i)=> <BizCardSm key={i} b={b} w={180}/>)}
+      </div>
+      <div style={{ height: 16 }}/>
+      <MobileNav active="home"/>
+    </div>
+  );
+}
+
+// Variation C — Magazine / large imagery
+function MobileHome_C() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '8px 20px 12px', display: 'flex', justifyContent: 'space-between' }}>
+        <Wordmark size={22}/>
+        <Ic d={ICONS.menu} size={22}/>
+      </div>
+      <div style={{ position: 'relative', margin: '0 20px', borderRadius: 'var(--r-lg)', overflow: 'hidden' }}>
+        <ImgPh label="full-bleed editorial · golden hour salon" h={300} radius="var(--r-lg)" tone="terra"/>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, rgba(43,43,43,0.7))', borderRadius: 'var(--r-lg)' }}/>
+        <div style={{ position: 'absolute', bottom: 16, left: 16, right: 16, color: 'var(--cream)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.08em' }}>SLOW EDITS · ISSUE 04</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, lineHeight: 1.1, letterSpacing: '-0.01em', marginTop: 6 }}>Sunday massages, found in Brooklyn.</div>
+        </div>
+      </div>
+      <div style={{ padding: '20px', position: 'relative' }}>
+        <div style={{ background: '#fff', borderRadius: 999, boxShadow: 'var(--sh-md)', padding: '8px 8px 8px 18px', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Ic d={ICONS.search} size={18}/>
+          <span style={{ flex: 1, fontSize: 14, color: 'var(--charcoal-500)' }}>What are you in the mood for?</span>
+          <button className="btn btn-primary btn-sm" style={{ padding: '8px 14px' }}>Search</button>
+        </div>
+      </div>
+      <CategoryRow/>
+      <div style={{ padding: '0 20px' }}>
+        <div className="ah">Top rated near you</div>
+      </div>
+      <div className="scroll-x" style={{ marginTop: 12, paddingBottom: 16 }}>
+        {BUSINESSES.slice(0,4).map((b,i)=> <BizCardSm key={i} b={b}/>)}
+      </div>
+      <MobileNav active="home"/>
+    </div>
+  );
+}
+
+function MobileSearch() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '4px 16px 12px', position: 'sticky', top: 0, background: 'var(--cream)', zIndex: 2, borderBottom: '1px solid var(--soft-gray)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Ic d={ICONS.arrowL} size={20}/>
+          <div style={{ flex: 1, background: '#fff', border: '1px solid var(--soft-gray-2)', borderRadius: 999, padding: '10px 14px', fontSize: 14 }}>
+            <strong>Hair</strong> · Brooklyn · Today
+          </div>
+          <Ic d={ICONS.filter} size={20}/>
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginTop: 12, overflow: 'auto' }}>
+          <span className="chip chip-active">Recommended</span>
+          <span className="chip">Soonest</span>
+          <span className="chip">Top rated</span>
+          <span className="chip">Nearest</span>
+          <span className="chip">$$</span>
+        </div>
+      </div>
+      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--charcoal-500)' }}>34 results · sorted by recommended</div>
+      <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {BUSINESSES.map((b,i)=>(
+          <div key={i} style={{ background: '#fff', border: '1px solid var(--soft-gray)', borderRadius: 'var(--r-md)', overflow: 'hidden' }}>
+            <div style={{ display: 'flex' }}>
+              <ImgPh label="" h={120} style={{ width: 120, flexShrink: 0, borderRight: '1px solid var(--soft-gray-2)' }} radius="0"/>
+              <div style={{ flex: 1, padding: 12, minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15 }}>{b.name}</div>
+                  <Stars rating={b.rating} count={b.reviews}/>
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 2 }}>{b.neighborhood} · {b.dist}</div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-700)', marginTop: 6 }}>{b.services}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+                  <span style={{ fontSize: 12 }}><Badge tone="sage">Next: 2:30pm</Badge></span>
+                  <Price n={b.price}/>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ height: 16 }}/>
+      <MobileNav active="home"/>
+    </div>
+  );
+}
+
+function MobileBusiness() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ position: 'relative' }}>
+        <ImgPh label="hero · golden hour interior" h={280} radius="0" tone="terra"/>
+        <div style={{ position: 'absolute', top: 12, left: 16, right: 16, display: 'flex', justifyContent: 'space-between' }}>
+          <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Ic d={ICONS.arrowL} size={18}/></div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Ic d={ICONS.heart} size={18}/></div>
+          </div>
+        </div>
+      </div>
+      <div style={{ padding: '20px 20px 100px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 600, letterSpacing: '-0.01em' }}>Driftwood &amp; Co.</div>
+            <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 4 }}>Williamsburg, Brooklyn · 0.6 mi</div>
+            <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+              <Badge tone="terra">Top rated</Badge>
+              <Badge tone="sage">Sustainability</Badge>
+            </div>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <Stars rating={4.9} count={214}/>
+            <div style={{ fontSize: 12, color: 'var(--sage-700)', marginTop: 4, fontWeight: 600 }}>● Open · 9pm</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 20, display: 'flex', gap: 0, padding: 0, borderBottom: '1px solid var(--soft-gray)' }}>
+          {['Services','Team','Reviews','About'].map((t,i)=>(
+            <div key={t} style={{ flex: 1, padding: '10px 0', textAlign: 'center', fontSize: 13, fontWeight: 600, color: i===0?'var(--charcoal)':'var(--charcoal-500)', borderBottom: i===0?'2px solid var(--terracotta)':'2px solid transparent', marginBottom: -1 }}>{t}</div>
+          ))}
+        </div>
+        <div style={{ marginTop: 16 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em', marginBottom: 8 }}>HAIR</div>
+          {[
+            { n: 'Haircut & blowout', dur: '75 min', p: 85 },
+            { n: 'Single-process color', dur: '120 min', p: 140 },
+            { n: 'Balayage', dur: '180 min', p: 240, deposit: true },
+          ].map((s,i)=>(
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderTop: i>0?'1px solid var(--soft-gray)':'none' }}>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 15 }}>{s.n}</div>
+                <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginTop: 2 }}>{s.dur} · ${s.p}{s.deposit && <span style={{ marginLeft: 6, color: 'var(--honey)' }}>· Deposit</span>}</div>
+              </div>
+              <button className="btn btn-secondary btn-sm">Book</button>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ position: 'sticky', bottom: 0, padding: 16, background: '#fff', borderTop: '1px solid var(--soft-gray)', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Next available</div>
+          <div style={{ fontWeight: 600, fontSize: 14 }}>Today, 2:30pm</div>
+        </div>
+        <button className="btn btn-primary">Book now <Ic d={ICONS.arrowR} size={16}/></button>
+      </div>
+    </div>
+  );
+}
+
+function MobileBookings() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '8px 20px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 600, letterSpacing: '-0.01em' }}>My bookings</div>
+        <Avatar initials="AD" color="terra"/>
+      </div>
+      <div style={{ padding: '0 20px 16px' }}>
+        <div className="tabs" style={{ display: 'flex' }}>
+          <span className="tab active" style={{ flex: 1, textAlign: 'center', padding: '8px 16px', borderRadius: 999, background: '#fff', color: 'var(--charcoal)', fontSize: 13, fontWeight: 600, boxShadow: 'var(--sh-sm)' }}>Upcoming</span>
+          <span className="tab" style={{ flex: 1, textAlign: 'center', padding: '8px 16px', fontSize: 13, fontWeight: 600, color: 'var(--charcoal-500)' }}>Past</span>
+          <span className="tab" style={{ flex: 1, textAlign: 'center', padding: '8px 16px', fontSize: 13, fontWeight: 600, color: 'var(--charcoal-500)' }}>Cancelled</span>
+        </div>
+      </div>
+      <div style={{ padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {[
+          { biz: 'Driftwood & Co.', svc: 'Haircut & blowout', staff: 'Mariana R.', when: 'Tue, May 12 · 2:30pm', dur: '75 min', status: 'Confirmed', tone: 'sage' },
+          { biz: 'Quiet Hands', svc: 'Deep tissue (60 min)', staff: 'Ron K.', when: 'Sun, May 17 · 11:00am', dur: '60 min', status: 'Pending deposit', tone: 'honey' },
+        ].map((a,i)=>(
+          <div key={i} className="card" style={{ padding: 14, borderLeft: `4px solid var(--${a.tone === 'honey' ? 'honey' : 'sage'})` }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Badge tone={a.tone}>● {a.status}</Badge>
+              <span style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>{a.when}</span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 17, marginTop: 8 }}>{a.svc}</div>
+            <div style={{ fontSize: 13, color: 'var(--charcoal-700)', marginTop: 2 }}>with {a.staff} · {a.biz}</div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+              <button className="btn btn-secondary btn-sm">Reschedule</button>
+              <button className="btn btn-tertiary btn-sm"><Ic d={ICONS.pin} size={14}/> Directions</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ padding: '24px 20px', textAlign: 'center' }}>
+        <MascotPh pose="hanging on branch" size={120}/>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 600, marginTop: 12 }}>That's it for now.</div>
+        <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 4 }}>Two slots ahead — leaving room for spontaneity.</div>
+      </div>
+      <MobileNav active="book"/>
+    </div>
+  );
+}
+
+function MobileProfile() {
+  return (
+    <div className="frame scrolling">
+      <MobileStatusBar/>
+      <div style={{ padding: '12px 20px 20px', textAlign: 'center' }}>
+        <Avatar initials="AD" color="terra" size={84}/>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 600, marginTop: 12 }}>Ada Delacroix</div>
+        <div style={{ fontSize: 13, color: 'var(--charcoal-500)' }}>Member since April 2025</div>
+      </div>
+      <div style={{ padding: '0 20px 16px' }}>
+        <div style={{ background: 'linear-gradient(135deg, var(--sage-100), var(--cream-200))', borderRadius: 'var(--r-md)', padding: 16, border: '1px solid var(--sage-200)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.08em', color: 'var(--sage-700)' }}>LOYALTY</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 600, marginTop: 4 }}>Moss tier</div>
+              <div style={{ fontSize: 12, color: 'var(--charcoal-700)', marginTop: 2 }}>240 pts · 60 to Canopy</div>
+            </div>
+            <div style={{ width: 60, height: 60, borderRadius: '50%', background: 'rgba(255,255,255,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ fontSize: 24 }}>🌿</span>
+            </div>
+          </div>
+          <div style={{ height: 6, background: 'rgba(255,255,255,0.6)', borderRadius: 999, marginTop: 14 }}>
+            <div style={{ height: '100%', width: '80%', background: 'var(--sage)', borderRadius: 999 }}/>
+          </div>
+        </div>
+      </div>
+      {[
+        { sec: 'Account', items: ['Personal info','Email & phone','Saved payment methods','Addresses'] },
+        { sec: 'Preferences', items: ['Notifications','Language · English','Currency · USD'] },
+        { sec: 'More', items: ['Refer a friend · earn $10','Help & support','Sign out'] },
+      ].map(s => (
+        <div key={s.sec} style={{ padding: '0 20px 8px' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.08em', color: 'var(--charcoal-500)', padding: '12px 0' }}>{s.sec.toUpperCase()}</div>
+          <div className="card">
+            {s.items.map((it,i) => (
+              <div key={i} style={{ padding: '14px 16px', borderTop: i>0?'1px solid var(--soft-gray)':'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 14 }}>{it}</span>
+                <Ic d={ICONS.chevR} size={16}/>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div style={{ height: 16 }}/>
+      <MobileNav active="me"/>
+    </div>
+  );
+}
+
+// ─── DESKTOP ──────────────────────────────────────────────
+
+function DesktopHome() {
+  return (
+    <div className="frame scrolling">
+      <DesktopNav active="home"/>
+      <div style={{ position: 'relative', height: 360, margin: '24px 32px 0', borderRadius: 'var(--r-lg)', overflow: 'hidden' }}>
+        <ImgPh label="hero · golden hour studio" h={360} radius="var(--r-lg)" tone="terra"/>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(110deg, rgba(43,43,43,0.6) 0%, rgba(43,43,43,0.1) 60%)' }}/>
+        <div style={{ position: 'absolute', top: 60, left: 60, color: 'var(--cream)', maxWidth: 540 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 56, fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.02em' }}>Take it slow.<br/>Look your best.</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 17, marginTop: 12, opacity: 0.9 }}>Booking should feel like a small act of self-care, not a transaction.</div>
+        </div>
+        <div style={{ position: 'absolute', bottom: 24, left: 60, right: 60, background: '#fff', borderRadius: 'var(--r-lg)', boxShadow: 'var(--sh-lg)', padding: 8, display: 'flex', alignItems: 'center', gap: 0 }}>
+          <div style={{ flex: 2, padding: '14px 18px', borderRight: '1px solid var(--soft-gray)' }}>
+            <div style={{ fontSize: 11, color: 'var(--charcoal-500)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 2 }}>Service</div>
+            <div style={{ fontSize: 14, fontWeight: 500 }}>Haircut</div>
+          </div>
+          <div style={{ flex: 2, padding: '14px 18px', borderRight: '1px solid var(--soft-gray)' }}>
+            <div style={{ fontSize: 11, color: 'var(--charcoal-500)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 2 }}>Where</div>
+            <div style={{ fontSize: 14, fontWeight: 500 }}>Brooklyn, NY</div>
+          </div>
+          <div style={{ flex: 2, padding: '14px 18px' }}>
+            <div style={{ fontSize: 11, color: 'var(--charcoal-500)', textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: 2 }}>When</div>
+            <div style={{ fontSize: 14, fontWeight: 500 }}>This week</div>
+          </div>
+          <button className="btn btn-primary btn-lg" style={{ margin: 4 }}>Find slot</button>
+        </div>
+      </div>
+
+      <div style={{ padding: '40px 32px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div>
+          <div className="ah" style={{ fontSize: 28 }}>Top rated near you</div>
+          <div style={{ fontSize: 14, color: 'var(--charcoal-500)' }}>The neighborhood favorites in Brooklyn.</div>
+        </div>
+        <button className="btn btn-tertiary">See all <Ic d={ICONS.arrowR} size={16}/></button>
+      </div>
+      <div style={{ padding: '0 32px 24px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
+        {BUSINESSES.slice(0,4).map((b,i)=>(
+          <div key={i} className="biz-card" style={{ minWidth: 0 }}>
+            <ImgPh label="" h={170} radius="0"/>
+            <div className="body" style={{ padding: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 17 }}>{b.name}</div>
+                <Stars rating={b.rating}/>
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 2 }}>{b.neighborhood} · {b.dist}</div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-700)', marginTop: 8 }}>{b.services}</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+                <Badge tone="sage">Today, 2:30pm</Badge>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>From ${b.from}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ padding: '24px 32px', background: 'var(--cream-200)', margin: '16px 32px', borderRadius: 'var(--r-lg)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+          <MascotPh pose="reading the editorial" size={120}/>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--terracotta)', letterSpacing: '.08em' }}>SLOW EDITS · ISSUE 04</div>
+            <div className="ah" style={{ marginTop: 8 }}>Sunday massages, found in Brooklyn.</div>
+            <div style={{ fontSize: 14, color: 'var(--charcoal-700)', marginTop: 8, maxWidth: 480 }}>Six neighborhoods, six places to disappear for an hour. Curated by humans, not algorithms.</div>
+            <button className="btn btn-secondary btn-sm" style={{ marginTop: 16 }}>Read the edit</button>
+          </div>
+          <div style={{ display: 'flex', gap: 12 }}>
+            {[1,2,3].map(i=> <ImgPh key={i} label="" h={140} style={{ width: 120 }} tone={i%2===0?'sage':'cream'}/>)}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ padding: '40px 32px', textAlign: 'center', color: 'var(--charcoal-500)', fontSize: 12 }}>
+        Slotique · Brooklyn · Take it slow.
+      </div>
+    </div>
+  );
+}
+
+function DesktopSearch() {
+  return (
+    <div className="frame scrolling">
+      <DesktopNav active="home"/>
+      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 380px', gap: 0, height: 'calc(100% - 67px)' }}>
+        {/* Filters */}
+        <div style={{ padding: 24, borderRight: '1px solid var(--soft-gray)', overflow: 'auto' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, marginBottom: 16 }}>Filters</div>
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--charcoal-700)' }}>PRICE</div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {['$','$$','$$$'].map(p => <span key={p} className="chip" style={{ flex: 1, justifyContent: 'center', fontFamily: 'var(--font-mono)' }}>{p}</span>)}
+            </div>
+          </div>
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--charcoal-700)' }}>RATING</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
+              <label><input type="checkbox" defaultChecked/> 4.8 &amp; up</label>
+              <label><input type="checkbox"/> 4.5 &amp; up</label>
+              <label><input type="checkbox"/> Any</label>
+            </div>
+          </div>
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--charcoal-700)' }}>DISTANCE</div>
+            <input type="range" defaultValue="3" min="0" max="10" style={{ width: '100%', accentColor: 'var(--sage)' }}/>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--charcoal-500)' }}><span>0</span><span>10 mi</span></div>
+          </div>
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--charcoal-700)' }}>AVAILABILITY</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
+              <label><input type="checkbox" defaultChecked/> Today</label>
+              <label><input type="checkbox"/> This weekend</label>
+              <label><input type="checkbox"/> Anytime</label>
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--charcoal-700)' }}>SERVICES</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {['Cut','Color','Balayage','Blowout','Treatment'].map(s => <span key={s} className="chip">{s}</span>)}
+            </div>
+          </div>
+        </div>
+        {/* Results */}
+        <div style={{ padding: 24, overflow: 'auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 16 }}>
+            <div>
+              <div className="ah">Hair near Brooklyn</div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-500)' }}>34 results</div>
+            </div>
+            <div className="input" style={{ width: 200, padding: '8px 14px', fontSize: 13 }}>Sort: Recommended</div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {BUSINESSES.map((b,i)=>(
+              <div key={i} className="card" style={{ display: 'flex', overflow: 'hidden' }}>
+                <ImgPh label="" h={160} style={{ width: 220, flexShrink: 0 }} radius="0"/>
+                <div style={{ padding: 16, flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>{b.name}</div>
+                      <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 2 }}>{b.neighborhood} · {b.dist}</div>
+                    </div>
+                    <Stars rating={b.rating} count={b.reviews}/>
+                  </div>
+                  <div style={{ marginTop: 8, fontSize: 13, color: 'var(--charcoal-700)' }}>{b.services} · From ${b.from}</div>
+                  <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                    {[1,2,3].map(t => <span key={t} className="chip" style={{ background: '#fff', border: '1px solid var(--soft-gray)' }}>{['2:30pm','3:15pm','4:45pm'][t-1]}</span>)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* Map */}
+        <div style={{ position: 'relative' }}>
+          <div className="pinmap" style={{ height: '100%', position: 'relative' }}>
+            {[
+              { left: '30%', top: '25%', name: '$45' },
+              { left: '55%', top: '40%', name: '$140', featured: true },
+              { left: '20%', top: '60%', name: '$28' },
+              { left: '70%', top: '70%', name: '$95' },
+              { left: '45%', top: '20%', name: '$32' },
+              { left: '60%', top: '55%', name: '$35' },
+            ].map((p,i)=>(
+              <div className={`map-pin ${p.featured?'featured':''}`} key={i} style={{ left: p.left, top: p.top }}>
+                {p.featured && <div className="map-bubble">Olla Studio · {p.name}</div>}
+                <div className="dot"/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="hero-variations" title="Home / Discover · 3 mobile variations" subtitle="A — editorial / mascot-prominent  ·  B — compact / utility  ·  C — magazine / large imagery">
+        <DCArtboard id="home-a" label="A · Editorial" width={390} height={844}>
+          <MobileHome_A/>
+        </DCArtboard>
+        <DCArtboard id="home-b" label="B · Compact" width={390} height={844}>
+          <MobileHome_B/>
+        </DCArtboard>
+        <DCArtboard id="home-c" label="C · Magazine" width={390} height={844}>
+          <MobileHome_C/>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile-screens" title="Mobile screens" subtitle="390px iPhone breakpoint">
+        <DCArtboard id="search" label="Search results" width={390} height={844}>
+          <MobileSearch/>
+        </DCArtboard>
+        <DCArtboard id="business" label="Business detail" width={390} height={844}>
+          <MobileBusiness/>
+        </DCArtboard>
+        <DCArtboard id="bookings" label="My bookings" width={390} height={844}>
+          <MobileBookings/>
+        </DCArtboard>
+        <DCArtboard id="profile" label="Profile" width={390} height={844}>
+          <MobileProfile/>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="desktop-screens" title="Desktop screens" subtitle="1440px breakpoint">
+        <DCArtboard id="d-home" label="Home" width={1440} height={1100}>
+          <DesktopHome/>
+        </DCArtboard>
+        <DCArtboard id="d-search" label="Search results with map" width={1440} height={900}>
+          <DesktopSearch/>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

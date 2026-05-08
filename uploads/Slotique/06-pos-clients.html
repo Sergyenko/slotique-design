@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique for Business — POS & Clients</title>
+<meta name="viewport" content="width=1440">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #efece6; padding: 32px 12px; }
+  .group-h { font-family: var(--font-display); font-size: 28px; font-weight: 600; padding: 0 24px 12px; max-width: 1400px; margin: 0 auto; }
+  .group-sub { font-size: 14px; color: var(--charcoal-500); padding: 0 24px 24px; max-width: 1400px; margin: 0 auto; }
+
+  .frame { background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(43,43,43,0.10); margin: 0 auto 48px; max-width: 1400px; overflow: hidden; }
+  .frame-bar { padding: 12px 16px; background: var(--cream-200); border-bottom: 1px solid var(--soft-gray); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--charcoal-500); }
+  .frame-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .frame-meta { font-family: var(--font-mono); font-size: 10px; color: var(--terracotta); letter-spacing: .08em; padding: 16px 24px 4px; max-width: 1400px; margin: 0 auto; }
+
+  /* shared business chrome */
+  .biz-app { display: grid; grid-template-columns: 200px 1fr; min-height: 720px; }
+  .sidebar { background: var(--charcoal); color: var(--cream); padding: 18px 14px; display: flex; flex-direction: column; gap: 3px; }
+  .sb-brand { display: flex; align-items: center; gap: 8px; padding: 6px 8px 18px; }
+  .sb-brand .name { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--cream); }
+  .sb-brand .biz { font-size: 10px; color: var(--charcoal-300); margin-top: 1px; }
+  .sb-link { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: var(--r-md); font-size: 12px; color: var(--charcoal-300); cursor: pointer; }
+  .sb-link.active { background: rgba(255,255,255,0.08); color: var(--cream); }
+  .sb-link.active::before { content: ''; width: 3px; height: 14px; background: var(--terracotta); border-radius: 2px; margin-left: -10px; margin-right: 7px; }
+  .sb-section { font-family: var(--font-mono); font-size: 9px; color: var(--charcoal-300); letter-spacing: .12em; padding: 14px 10px 4px; }
+
+  .topbar { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--soft-gray); background: #fff; }
+  .crumb { font-size: 13px; color: var(--charcoal-500); }
+  .crumb strong { color: var(--charcoal); }
+
+  /* POS */
+  .pos { display: grid; grid-template-columns: 1fr 380px; height: calc(100% - 53px); }
+  .pos-left { padding: 20px; overflow-y: auto; background: var(--cream); }
+  .pos-right { background: #fff; border-left: 1px solid var(--soft-gray); display: flex; flex-direction: column; }
+  .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cat-tab { padding: 7px 14px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--soft-gray-2); }
+  .cat-tab.active { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+  .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .item-tile { background: #fff; border: 1px solid var(--soft-gray); border-radius: var(--r-md); padding: 14px; cursor: pointer; transition: all .12s ease; }
+  .item-tile:hover { border-color: var(--terracotta); box-shadow: var(--sh-sm); }
+  .item-tile .nm { font-weight: 600; font-size: 13px; line-height: 1.25; }
+  .item-tile .meta { font-size: 11px; color: var(--charcoal-500); margin-top: 4px; }
+  .item-tile .pr { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-top: 8px; }
+
+  .cart-head { padding: 16px 20px; border-bottom: 1px solid var(--soft-gray); }
+  .cart-list { flex: 1; overflow-y: auto; padding: 4px 16px; }
+  .cart-row { display: flex; gap: 8px; padding: 12px 4px; border-bottom: 1px dashed var(--soft-gray-2); align-items: flex-start; }
+  .cart-row .nm { font-weight: 600; font-size: 13px; }
+  .cart-row .meta { font-size: 11px; color: var(--charcoal-500); margin-top: 2px; }
+  .cart-row .pr { font-weight: 600; font-size: 13px; }
+  .cart-totals { padding: 16px 20px; background: var(--cream); border-top: 1px solid var(--soft-gray); }
+  .cart-totals .row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+  .cart-totals .row.total { font-family: var(--font-display); font-size: 22px; font-weight: 600; padding-top: 10px; border-top: 1px solid var(--soft-gray); margin-top: 6px; }
+  .cart-actions { padding: 12px 20px 20px; }
+
+  /* Clients */
+  .clients-app { display: grid; grid-template-columns: 360px 1fr; height: calc(100% - 53px); }
+  .clients-list { border-right: 1px solid var(--soft-gray); overflow-y: auto; }
+  .search-bar { padding: 12px 16px; border-bottom: 1px solid var(--soft-gray); display: flex; gap: 8px; align-items: center; }
+  .search-bar .input { flex: 1; padding: 8px 12px; border-radius: 999px; background: var(--cream); border: 1px solid var(--soft-gray-2); font-size: 13px; }
+  .client-row { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--soft-gray); cursor: pointer; align-items: center; }
+  .client-row:hover { background: var(--cream); }
+  .client-row.active { background: var(--terracotta-100); }
+  .client-detail { padding: 28px 32px; overflow-y: auto; background: var(--cream); }
+  .stat-card { background: #fff; border-radius: var(--r-md); padding: 16px; border: 1px solid var(--soft-gray); }
+  .stat-card .v { font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+  .stat-card .l { font-size: 11px; color: var(--charcoal-500); font-family: var(--font-mono); letter-spacing: .06em; margin-top: 4px; }
+
+  .tl-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--soft-gray); }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); margin-top: 6px; flex-shrink: 0; box-shadow: 0 0 0 4px rgba(122,155,126,0.15); }
+  .tl-dot.terra { background: var(--terracotta); box-shadow: 0 0 0 4px rgba(201,123,92,0.15); }
+  .tl-dot.honey { background: var(--honey); box-shadow: 0 0 0 4px rgba(212,166,87,0.15); }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="slotique-ui.jsx"></script>
+<div id="root"></div>
+
+<script type="text/babel">
+const { Ic, ICONS, Avatar, Stars, Badge } = window;
+const { useState } = React;
+
+function Sidebar({ active }) {
+  const items = [
+    { id: 'cal', icon: ICONS.cal, label: 'Calendar' },
+    { id: 'pos', icon: ICONS.card, label: 'Sales / POS' },
+    { id: 'clients', icon: ICONS.user, label: 'Clients' },
+    { id: 'cat', icon: ICONS.scissors, label: 'Catalog' },
+    { id: 'mkt', icon: ICONS.bell, label: 'Marketing' },
+    { id: 'team', icon: ICONS.user, label: 'Team' },
+  ];
+  return (
+    <aside className="sidebar">
+      <div className="sb-brand">
+        <span style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--terracotta)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ width: 14, height: 14, borderRadius: '50%', background: 'var(--cream)' }}/>
+        </span>
+        <div>
+          <div className="name">Slotique</div>
+          <div className="biz">Driftwood &amp; Co.</div>
+        </div>
+      </div>
+      <div className="sb-section">WORKSPACE</div>
+      {items.map(i => (
+        <div key={i.id} className={`sb-link ${active===i.id?'active':''}`}>
+          <Ic d={i.icon} size={14}/> {i.label}
+        </div>
+      ))}
+      <div className="sb-section">INSIGHTS</div>
+      <div className="sb-link"><Ic d={ICONS.star} size={14}/> Reports</div>
+    </aside>
+  );
+}
+
+// =================== POS ===================
+const POS_CATALOG = {
+  'Services': [
+    { id: 'svc1', name: 'Haircut & blowout', dur: 75, price: 85 },
+    { id: 'svc2', name: 'Wash & style', dur: 45, price: 55 },
+    { id: 'svc3', name: 'Single-process color', dur: 120, price: 140 },
+    { id: 'svc4', name: 'Balayage', dur: 180, price: 240 },
+    { id: 'svc5', name: 'Beard trim', dur: 30, price: 35 },
+    { id: 'svc6', name: 'Hot towel shave', dur: 45, price: 50 },
+  ],
+  'Add-ons': [
+    { id: 'ad1', name: 'Olaplex bond', dur: 30, price: 45 },
+    { id: 'ad2', name: 'Deep conditioning', dur: 20, price: 28 },
+    { id: 'ad3', name: 'Toner', dur: 30, price: 45 },
+  ],
+  'Retail': [
+    { id: 'r1', name: 'Olaplex No. 3', meta: '100ml', price: 32 },
+    { id: 'r2', name: 'K18 leave-in', meta: '50ml', price: 75 },
+    { id: 'r3', name: 'Driftwood pomade', meta: 'House brand · 60g', price: 22 },
+    { id: 'r4', name: 'Boar bristle brush', meta: 'Mason Pearson', price: 195 },
+    { id: 'r5', name: 'Travel kit', meta: '4-piece', price: 48 },
+    { id: 'r6', name: 'Gift card', meta: 'Custom amount', price: 50 },
+  ],
+};
+
+function PosScreen() {
+  const [cat, setCat] = useState('Services');
+  const [cart, setCart] = useState([
+    { id: 'svc1', name: 'Haircut & blowout', meta: '75 min · Mariana', price: 85, qty: 1 },
+    { id: 'ad1', name: 'Olaplex bond', meta: 'add-on · 30 min', price: 45, qty: 1 },
+    { id: 'r3', name: 'Driftwood pomade', meta: 'House · 60g', price: 22, qty: 1 },
+  ]);
+  const [tip, setTip] = useState(20);
+
+  function addItem(item) {
+    const existing = cart.find(c => c.id === item.id);
+    if (existing) {
+      setCart(cart.map(c => c.id === item.id ? { ...c, qty: c.qty+1 } : c));
+    } else {
+      setCart([...cart, { ...item, meta: item.meta || `${item.dur} min`, qty: 1 }]);
+    }
+  }
+  function removeItem(id) { setCart(cart.filter(c => c.id !== id)); }
+
+  const subtotal = cart.reduce((a,c)=>a+c.price*c.qty, 0);
+  const tipAmt = subtotal * tip / 100;
+  const tax = subtotal * 0.08875;
+  const total = subtotal + tipAmt + tax;
+
+  return (
+    <div className="biz-app">
+      <Sidebar active="pos"/>
+      <main>
+        <div className="topbar">
+          <div className="crumb">Sales · <strong>New ticket</strong></div>
+          <div style={{ flex: 1 }}/>
+          <Badge tone="sage">● Drawer open · 2:14pm</Badge>
+          <button className="btn btn-tertiary btn-sm">Recent tickets</button>
+        </div>
+        <div className="pos">
+          <div className="pos-left">
+            <div className="cat-tabs">
+              {Object.keys(POS_CATALOG).map(c => (
+                <div key={c} className={`cat-tab ${cat===c?'active':''}`} onClick={()=>setCat(c)}>{c}</div>
+              ))}
+              <div className="cat-tab"><Ic d={ICONS.search} size={12}/> Search</div>
+            </div>
+            <div className="item-grid">
+              {POS_CATALOG[cat].map(item => (
+                <div key={item.id} className="item-tile" onClick={()=>addItem(item)}>
+                  <div className="nm">{item.name}</div>
+                  <div className="meta">{item.meta || `${item.dur} min`}</div>
+                  <div className="pr">${item.price}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <aside className="pos-right">
+            <div className="cart-head">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--charcoal-500)', letterSpacing: '.08em' }}>TICKET · #00482</div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, marginTop: 2 }}>Ada Delacroix</div>
+                </div>
+                <Avatar initials="AD" color="terra" size={36}/>
+              </div>
+            </div>
+            <div className="cart-list">
+              {cart.length === 0 ? (
+                <div style={{ padding: 40, textAlign: 'center', color: 'var(--charcoal-500)', fontSize: 13 }}>No items yet. Tap to add.</div>
+              ) : cart.map(c => (
+                <div key={c.id} className="cart-row">
+                  <div style={{ flex: 1 }}>
+                    <div className="nm">{c.qty > 1 ? `${c.qty}× ` : ''}{c.name}</div>
+                    <div className="meta">{c.meta}</div>
+                  </div>
+                  <div className="pr">${(c.price*c.qty).toFixed(2)}</div>
+                  <button className="btn btn-tertiary btn-sm" onClick={()=>removeItem(c.id)} style={{ padding: 4 }}>×</button>
+                </div>
+              ))}
+            </div>
+            <div className="cart-totals">
+              <div className="row"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
+              <div className="row" style={{ display: 'flex', alignItems: 'center' }}>
+                <span>Tip</span>
+                <span style={{ display: 'flex', gap: 4, marginLeft: 'auto', alignItems: 'center' }}>
+                  {[15,20,25].map(t => (
+                    <span key={t} onClick={()=>setTip(t)} style={{ padding: '3px 8px', borderRadius: 999, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: tip===t?'var(--charcoal)':'var(--cream)', color: tip===t?'var(--cream)':'var(--charcoal-700)' }}>{t}%</span>
+                  ))}
+                  <span style={{ marginLeft: 6 }}>${tipAmt.toFixed(2)}</span>
+                </span>
+              </div>
+              <div className="row"><span>Tax</span><span>${tax.toFixed(2)}</span></div>
+              <div className="row total"><span>Total</span><span>${total.toFixed(2)}</span></div>
+            </div>
+            <div className="cart-actions" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <button className="btn btn-primary btn-lg">Charge ${total.toFixed(2)}</button>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button className="btn btn-secondary" style={{ flex: 1 }}><Ic d={ICONS.card} size={14}/> Card on file</button>
+                <button className="btn btn-secondary" style={{ flex: 1 }}>Cash</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+// =================== CLIENTS ===================
+const CLIENTS_LIST = [
+  { id: 'ada', name: 'Ada Delacroix', initials: 'AD', email: 'ada@…', last: 'Tue, May 12', visits: 8, ltv: 920, tags: ['VIP'], color: 'terra' },
+  { id: 'mari', name: 'Marisol Pena', initials: 'MP', email: 'marisol@…', last: 'Apr 28', visits: 4, ltv: 480, tags: [], color: 'sage' },
+  { id: 'hana', name: 'Hana Tanaka', initials: 'HT', email: 'hana@…', last: 'May 11', visits: 12, ltv: 2480, tags: ['VIP', 'Color'], color: 'cream' },
+  { id: 'sam', name: 'Sam Reyes', initials: 'SR', email: 'sam@…', last: 'Mar 14', visits: 2, ltv: 130, tags: ['No-show'], color: 'charcoal' },
+  { id: 'jordan', name: 'Jordan Bryce', initials: 'JB', email: 'jordan@…', last: 'May 10', visits: 6, ltv: 540, tags: [], color: 'terra' },
+  { id: 'eleanor', name: 'Eleanor Walsh', initials: 'EW', email: 'el@…', last: 'May 12', visits: 22, ltv: 4960, tags: ['VIP', 'Allergies'], color: 'sage' },
+  { id: 'theo', name: 'Theo Hardy', initials: 'TH', email: 'theo@…', last: 'May 12', visits: 9, ltv: 410, tags: [], color: 'cream' },
+  { id: 'lola', name: 'Lola Vincent', initials: 'LV', email: 'lola@…', last: 'May 12', visits: 3, ltv: 285, tags: [], color: 'terra' },
+];
+
+function ClientsScreen() {
+  const [active, setActive] = useState('ada');
+  const c = CLIENTS_LIST.find(x => x.id === active);
+
+  return (
+    <div className="biz-app">
+      <Sidebar active="clients"/>
+      <main>
+        <div className="topbar">
+          <div className="crumb"><strong>Clients</strong></div>
+          <div style={{ flex: 1 }}/>
+          <button className="btn btn-secondary btn-sm"><Ic d={ICONS.filter} size={14}/> Segment</button>
+          <button className="btn btn-primary btn-sm"><Ic d={ICONS.plus} size={14}/> Add client</button>
+        </div>
+        <div className="clients-app">
+          <div className="clients-list">
+            <div className="search-bar">
+              <Ic d={ICONS.search} size={14} stroke={1.5}/>
+              <input className="input" placeholder="Search clients" style={{ border: 'none', background: 'transparent', flex: 1, outline: 'none' }}/>
+            </div>
+            {CLIENTS_LIST.map(cl => (
+              <div key={cl.id} className={`client-row ${active===cl.id?'active':''}`} onClick={()=>setActive(cl.id)}>
+                <Avatar initials={cl.initials} color={cl.color} size={40}/>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, fontSize: 14, display: 'flex', justifyContent: 'space-between' }}>
+                    <span>{cl.name}</span>
+                    {cl.tags.includes('VIP') && <span style={{ fontSize: 10, color: 'var(--terracotta)' }}>★ VIP</span>}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--charcoal-500)', marginTop: 2 }}>Last: {cl.last} · {cl.visits} visits · ${cl.ltv}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {c && (
+            <div className="client-detail">
+              <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start', marginBottom: 24 }}>
+                <Avatar initials={c.initials} color={c.color} size={72}/>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 600, letterSpacing: '-0.01em' }}>{c.name}</div>
+                  <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
+                    {c.tags.map(t => <Badge key={t} tone={t==='VIP'?'sage':t==='No-show'?'clay':'gray'}>{t}</Badge>)}
+                    {c.tags.length === 0 && <span style={{ fontSize: 13, color: 'var(--charcoal-500)' }}>No tags</span>}
+                  </div>
+                  <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 8 }}>
+                    {c.email}email.com · (347) 555-0182 · Brooklyn, NY · Client since Feb 2024
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button className="btn btn-secondary btn-sm">Message</button>
+                  <button className="btn btn-secondary btn-sm">Email</button>
+                  <button className="btn btn-primary btn-sm"><Ic d={ICONS.cal} size={14}/> Book</button>
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 28 }}>
+                <div className="stat-card"><div className="v">{c.visits}</div><div className="l">VISITS</div></div>
+                <div className="stat-card"><div className="v">${c.ltv}</div><div className="l">LIFETIME VALUE</div></div>
+                <div className="stat-card"><div className="v">${Math.round(c.ltv/c.visits)}</div><div className="l">AVG TICKET</div></div>
+                <div className="stat-card"><div className="v">22%</div><div className="l">TIP AVG</div></div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 24 }}>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em', marginBottom: 12 }}>HISTORY</div>
+                  <div className="card" style={{ padding: '4px 20px' }}>
+                    <div className="tl-item">
+                      <div className="tl-dot"></div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>Haircut & blowout · with Mariana</div>
+                        <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Tue, May 12 · 75 min · ★★★★★ "Same as last time, perfect"</div>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>$102</div>
+                    </div>
+                    <div className="tl-item">
+                      <div className="tl-dot terra"></div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>Olaplex No. 3 (retail)</div>
+                        <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>May 12 · POS sale</div>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>$32</div>
+                    </div>
+                    <div className="tl-item">
+                      <div className="tl-dot"></div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>Wash & style · with Jules</div>
+                        <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Apr 18 · 45 min · ★★★★★</div>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>$66</div>
+                    </div>
+                    <div className="tl-item">
+                      <div className="tl-dot honey"></div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>Birthday note sent</div>
+                        <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Mar 4 · automated · 20% off opened</div>
+                      </div>
+                    </div>
+                    <div className="tl-item" style={{ borderBottom: 'none' }}>
+                      <div className="tl-dot"></div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>Single-process color · with Priya</div>
+                        <div style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Feb 21 · 120 min · ★★★★☆</div>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>$168</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--terracotta)', letterSpacing: '.08em', marginBottom: 12 }}>NOTES & PREFERENCES</div>
+                  <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+                    <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginBottom: 4 }}>Allergies</div>
+                    <div style={{ fontSize: 14, marginBottom: 12 }}>Sulfates, fragrance-sensitive</div>
+                    <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginBottom: 4 }}>Stylist note</div>
+                    <div style={{ fontSize: 14, fontStyle: 'italic', color: 'var(--charcoal-700)' }}>"Hates blunt ends. Likes a long invisible layer. Always books day-of-week visits."</div>
+                  </div>
+                  <div className="card" style={{ padding: 16 }}>
+                    <div style={{ fontSize: 12, color: 'var(--charcoal-500)', marginBottom: 8 }}>Color formula (last)</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, background: 'var(--cream-200)', padding: 10, borderRadius: 8 }}>
+                      Wella 7N · 6N (1:1)<br/>20vol · 35min<br/>Toner: T18 · 10min
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <h1 className="group-h">Phase 3 · Business platform — POS + Clients</h1>
+      <p className="group-sub">Two more screens for the operator side. Both share the calendar's chrome (sidebar, top bar) and the same brand tokens.</p>
+
+      <div className="frame-meta">SCREEN 02 · POS / SALES</div>
+      <div className="frame">
+        <div className="frame-bar"><span className="dot" style={{background:'#FF5F57'}}/><span className="dot" style={{background:'#FEBC2E'}}/><span className="dot" style={{background:'#28C840'}}/><span style={{ marginLeft: 12 }}>app.slotique.com/pos</span></div>
+        <PosScreen/>
+      </div>
+
+      <div className="frame-meta">SCREEN 03 · CLIENTS</div>
+      <div className="frame">
+        <div className="frame-bar"><span className="dot" style={{background:'#FF5F57'}}/><span className="dot" style={{background:'#FEBC2E'}}/><span className="dot" style={{background:'#28C840'}}/><span style={{ marginLeft: 12 }}>app.slotique.com/clients</span></div>
+        <ClientsScreen/>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

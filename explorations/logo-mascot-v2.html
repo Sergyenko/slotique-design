@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Logo & mascot v2 (sloth-forward)</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { padding: 56px 64px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .topnav a:hover { color: var(--electric); }
+
+  .intro h1 { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; margin: 12px 0 16px; }
+  .intro p { color: var(--slate); font-size: 16px; line-height: 1.55; max-width: 640px; margin: 0; }
+
+  .variant {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-lg);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .variant-head {
+    padding: 24px 28px; border-bottom: 1px solid var(--fog);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  }
+  .variant-head .num { font-family: var(--font-mono); font-size: 12px; color: var(--electric); font-weight: 600; letter-spacing: 0.06em; }
+  .variant-head h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.015em; margin: 4px 0 6px; }
+  .variant-head .tagline { font-size: 13px; color: var(--slate); max-width: 520px; line-height: 1.5; }
+
+  .variant-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 0.7fr; gap: 0; }
+  .cell {
+    padding: 32px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; min-height: 240px; border-right: 1px solid var(--fog);
+  }
+  .cell:last-child { border-right: none; }
+  .cell.ink { background: var(--ink); }
+  .cell.ink .cell-label { color: rgba(255,255,255,0.5); }
+  .cell-label { font-family: var(--font-mono); font-size: 10px; color: var(--slate); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .notes {
+    background: var(--paper); padding: 20px 28px; border-top: 1px solid var(--fog);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .notes .note h4 { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .notes .note p { margin: 0; font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  .compare {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md);
+    padding: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; align-items: center;
+  }
+  .compare-cell { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .compare-cell .meta { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .compare-cell .name { font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body data-screen-label="Logo · Mascot v2">
+
+<div class="wrap">
+
+  <header class="topnav">
+    <span class="t-cap" style="color: var(--electric);">Slotique · Logo &amp; mascot exploration</span>
+    <a href="../index.html">← All surfaces</a>
+  </header>
+
+  <section class="intro">
+    <span class="t-cap" style="color: var(--violet);">v2 · Sloth-forward</span>
+    <h1>Four directions, four different sloths.</h1>
+    <p>Каждое направление трактует ленивца по-своему: от чистого знака к иллюстративному стикеру. Длинные когти-ногти — общая сигнатура: всегда видны, кончики покрашены акцентным цветом. Сравните в первичном виде, на тёмном фоне, как app-icon и favicon 32px — выберите одно или комбинируйте.</p>
+  </section>
+
+  <!-- VARIANT 01 — SLOTH HOOK -->
+  <article class="variant">
+    <div class="variant-head">
+      <div>
+        <span class="num">01 · GEOMETRIC MARK</span>
+        <h2>Sloth Hook</h2>
+        <p class="tagline">Литера S превращается в висящего ленивца. Голова сверху, тело — изгиб буквы, три длинных когтя цепляются за нижний завиток. Самый «логотипный» вариант — лаконичный, отлично работает в favicon.</p>
+      </div>
+      <span class="badge badge-ink">Recommended</span>
+    </div>
+    <div class="variant-grid">
+      <div class="cell"><div class="cell-label">Primary lockup</div><div id="v1-primary"></div></div>
+      <div class="cell ink"><div class="cell-label">On dark</div><div id="v1-dark"></div></div>
+      <div class="cell"><div class="cell-label">App icon · 180</div><div id="v1-icon"></div></div>
+      <div class="cell"><div class="cell-label">Favicon · 32</div><div id="v1-fav"></div></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Mark</h4><p>Кастомная S с морфингом в силуэт. Глаза = негативное пространство, маска ленивца — естественная диагональ S.</p></div>
+      <div class="note"><h4>Когти</h4><p>3 изогнутых когтя свисают с нижней петли. Кончики окрашены: coral / violet / lime.</p></div>
+      <div class="note"><h4>Wordmark</h4><p>Geist 700, чуть зауженный трекинг. Мнемоника читается без поддержки иллюстрации.</p></div>
+    </div>
+  </article>
+
+  <!-- VARIANT 02 — BRANCH BADGE -->
+  <article class="variant">
+    <div class="variant-head">
+      <div>
+        <span class="num">02 · BADGE LOCKUP</span>
+        <h2>Branch Bo</h2>
+        <p class="tagline">Круглый медальон с ленивцем, обнимающим горизонтальную ветку. Три длинных когтя свисают вниз. Wordmark справа. Тёплый, бренд-сильный — хорошо для упаковки маркетинга.</p>
+      </div>
+    </div>
+    <div class="variant-grid">
+      <div class="cell"><div class="cell-label">Primary lockup</div><div id="v2-primary"></div></div>
+      <div class="cell ink"><div class="cell-label">On dark</div><div id="v2-dark"></div></div>
+      <div class="cell"><div class="cell-label">App icon · 180</div><div id="v2-icon"></div></div>
+      <div class="cell"><div class="cell-label">Favicon · 32</div><div id="v2-fav"></div></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Mark</h4><p>Круглый badge диаметром 1× высота wordmark. Внутри — ленивец-силуэт на ветке.</p></div>
+      <div class="note"><h4>Когти</h4><p>3 серповидных когтя обхватывают ветку сверху + 3 свисают снизу — итого 6 акцентов.</p></div>
+      <div class="note"><h4>Wordmark</h4><p>Geist 600, расстояние от badge = 0.5× его диаметра. Может стоять самостоятельно.</p></div>
+    </div>
+  </article>
+
+  <!-- VARIANT 03 — CLAW Q -->
+  <article class="variant">
+    <div class="variant-head">
+      <div>
+        <span class="num">03 · MONOGRAM</span>
+        <h2>Claw Monogram</h2>
+        <p class="tagline">Буква Q становится подушечкой лапы ленивца — круг + длинный изогнутый коготь вместо хвостика Q. Морда читается через две точки-глаза в верхней дуге. Самый минималистичный знак.</p>
+      </div>
+    </div>
+    <div class="variant-grid">
+      <div class="cell"><div class="cell-label">Primary lockup</div><div id="v3-primary"></div></div>
+      <div class="cell ink"><div class="cell-label">On dark</div><div id="v3-dark"></div></div>
+      <div class="cell"><div class="cell-label">App icon · 180</div><div id="v3-icon"></div></div>
+      <div class="cell"><div class="cell-label">Favicon · 32</div><div id="v3-fav"></div></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Mark</h4><p>Круг-подушечка с двумя точками-глазами + один доминирующий коготь как «хвост» Q.</p></div>
+      <div class="note"><h4>Когти</h4><p>Главный коготь покрашен в coral; в анимации можно «полировать» от подушечки к кончику.</p></div>
+      <div class="note"><h4>Wordmark</h4><p>Q изначально кастомный — встаёт в конец «slotique.», точка после Q закрывает композицию.</p></div>
+    </div>
+  </article>
+
+  <!-- VARIANT 04 — PEEK-A-BO -->
+  <article class="variant">
+    <div class="variant-head">
+      <div>
+        <span class="num">04 · ILLUSTRATIVE</span>
+        <h2>Peek-a-Bo</h2>
+        <p class="tagline">Иллюстративный стикер: мордочка ленивца с тёмной маской выглядывает снизу из-за wordmark, три длинных когтя перекрывают линию текста как «когтистый подчерк». Самый эмоциональный — для нейлс-бизнеса заходит сильнее всего.</p>
+      </div>
+    </div>
+    <div class="variant-grid">
+      <div class="cell"><div class="cell-label">Primary lockup</div><div id="v4-primary"></div></div>
+      <div class="cell ink"><div class="cell-label">On dark</div><div id="v4-dark"></div></div>
+      <div class="cell"><div class="cell-label">App icon · 180</div><div id="v4-icon"></div></div>
+      <div class="cell"><div class="cell-label">Favicon · 32</div><div id="v4-fav"></div></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Mark</h4><p>Полная мордочка с маской и носиком, заходит за wordmark на 30% высоты.</p></div>
+      <div class="note"><h4>Когти</h4><p>3 длинных когтя ложатся поверх wordmark как подпись. Каждый — свой акцент: coral / violet / lime.</p></div>
+      <div class="note"><h4>Wordmark</h4><p>Inter 700, расширенный baseline-spacing чтобы освободить место для перекрытия когтями.</p></div>
+    </div>
+  </article>
+
+  <!-- COMPARE -->
+  <section>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px;">
+      <h2 class="t-h2" style="margin: 0;">Side-by-side</h2>
+      <span class="t-small">Все четыре в одном размере, тот же фон</span>
+    </div>
+    <div class="compare">
+      <div class="compare-cell"><div id="c1"></div><div class="name">Sloth Hook</div><div class="meta">01 · geometric</div></div>
+      <div class="compare-cell"><div id="c2"></div><div class="name">Branch Bo</div><div class="meta">02 · badge</div></div>
+      <div class="compare-cell"><div id="c3"></div><div class="name">Claw Q</div><div class="meta">03 · monogram</div></div>
+      <div class="compare-cell"><div id="c4"></div><div class="name">Peek-a-Bo</div><div class="meta">04 · illustrative</div></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const C = {
+  ink:'#0A0A0A', body:'#8B5E3C', body2:'#A87148', mask:'#3D2817', face:'#F2D9B8',
+  electric:'#FF5A1F', violet:'#6C4BFF', lime:'#C6F432', white:'#FFFFFF', paper:'#FAFAF7'
+};
+
+// -------- Variant 01: Sloth Hook --------
+function v1(opts={}) {
+  const { mode='primary', size=180 } = opts;
+  const onDark = mode === 'dark';
+  const wordColor = onDark ? '#fff' : C.ink;
+  const bodyColor = onDark ? '#fff' : C.ink;
+  if (mode === 'fav') {
+    // 32px — pure mark
+    return `<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="${C.ink}"/>
+      <!-- S body -->
+      <path d="M 28 11 Q 20 11 20 16 Q 20 21 26 21 Q 31 21 28 27 Q 24 30 14 28" stroke="${C.electric}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <!-- 3 claws -->
+      <path d="M 14 28 L 11 32" stroke="${C.electric}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 17 29 L 16 33" stroke="${C.violet}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 20 29 L 21 33" stroke="${C.lime}" stroke-width="2" stroke-linecap="round"/>
+      <!-- eye -->
+      <circle cx="26" cy="14" r="1.4" fill="${C.ink}"/>
+    </svg>`;
+  }
+  if (mode === 'icon') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" rx="44" fill="${C.ink}"/>
+      <!-- big S sloth -->
+      <path d="M 138 50 Q 78 50 78 88 Q 78 116 116 116 Q 148 116 124 144 Q 100 160 56 152"
+        stroke="${C.electric}" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <!-- head -->
+      <circle cx="138" cy="62" r="22" fill="${C.electric}"/>
+      <ellipse cx="138" cy="62" rx="14" ry="9" fill="${C.ink}" opacity="0.85"/>
+      <circle cx="132" cy="60" r="2.6" fill="${C.electric}"/>
+      <circle cx="144" cy="60" r="2.6" fill="${C.electric}"/>
+      <!-- claws hanging from bottom hook -->
+      <g stroke-linecap="round" stroke-width="6">
+        <path d="M 56 152 L 42 174" stroke="${C.electric}"/>
+        <path d="M 72 156 L 66 180" stroke="${C.violet}"/>
+        <path d="M 88 156 L 92 180" stroke="${C.lime}"/>
+      </g>
+    </svg>`;
+  }
+  // primary lockup — mark + wordmark
+  return `<div style="display:flex; align-items:center; gap:18px;">
+    <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- S body -->
+      <path d="M 70 18 Q 30 18 30 40 Q 30 56 60 56 Q 80 56 64 76 Q 50 86 22 80"
+        stroke="${bodyColor}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- head bump -->
+      <circle cx="70" cy="22" r="13" fill="${bodyColor}"/>
+      <ellipse cx="70" cy="22" rx="8" ry="5" fill="${onDark? C.ink : C.paper}" opacity="0.9"/>
+      <circle cx="66" cy="21" r="1.6" fill="${bodyColor}"/>
+      <circle cx="74" cy="21" r="1.6" fill="${bodyColor}"/>
+      <!-- 3 claws hooked over -->
+      <g stroke-linecap="round" stroke-width="3.5" fill="none">
+        <path d="M 22 80 L 14 92" stroke="${C.electric}"/>
+        <path d="M 32 84 L 28 96" stroke="${C.violet}"/>
+        <path d="M 42 84 L 46 96" stroke="${C.lime}"/>
+      </g>
+    </svg>
+    <span style="font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -0.025em; color: ${wordColor};">lotique</span>
+  </div>`;
+}
+
+// -------- Variant 02: Branch Bo (badge) --------
+function v2(opts={}) {
+  const { mode='primary' } = opts;
+  const onDark = mode === 'dark';
+  const wordColor = onDark ? '#fff' : C.ink;
+  const ringBg = onDark ? '#fff' : C.ink;
+  const ringFg = onDark ? C.ink : '#fff';
+
+  if (mode === 'fav') {
+    return `<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" fill="${C.ink}"/>
+      <!-- branch -->
+      <rect x="6" y="22" width="28" height="3.2" rx="1.6" fill="${C.body}"/>
+      <!-- sloth body curled over -->
+      <ellipse cx="20" cy="18" rx="9" ry="6" fill="${C.body2}"/>
+      <ellipse cx="22" cy="14" rx="6" ry="5" fill="${C.body2}"/>
+      <!-- mask -->
+      <ellipse cx="22" cy="14" rx="4.5" ry="2.5" fill="${C.mask}"/>
+      <circle cx="20" cy="14" r="0.9" fill="${C.face}"/>
+      <circle cx="24" cy="14" r="0.9" fill="${C.face}"/>
+      <!-- claws hooking branch -->
+      <path d="M 13 22 L 12 28" stroke="${C.electric}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 17 22 L 17 28" stroke="${C.violet}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 21 22 L 22 28" stroke="${C.lime}" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (mode === 'icon') {
+    return `<svg width="180" height="180" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" rx="44" fill="${C.ink}"/>
+      <circle cx="100" cy="100" r="76" fill="${C.body2}"/>
+      <!-- branch across -->
+      <rect x="20" y="118" width="160" height="14" rx="6" fill="${C.mask}"/>
+      <!-- sloth -->
+      <ellipse cx="100" cy="108" rx="48" ry="32" fill="${C.body}"/>
+      <circle cx="116" cy="80" r="34" fill="${C.body}"/>
+      <!-- mask -->
+      <ellipse cx="116" cy="80" rx="24" ry="14" fill="${C.mask}"/>
+      <circle cx="108" cy="78" r="4.5" fill="${C.face}"/>
+      <circle cx="124" cy="78" r="4.5" fill="${C.face}"/>
+      <ellipse cx="116" cy="92" rx="3" ry="2" fill="${C.ink}"/>
+      <!-- claws gripping branch from above -->
+      <g stroke-linecap="round" stroke-width="6" fill="none">
+        <path d="M 64 116 Q 60 124 56 134" stroke="${C.electric}"/>
+        <path d="M 80 116 Q 78 126 76 138" stroke="${C.violet}"/>
+        <path d="M 96 116 Q 96 128 96 140" stroke="${C.lime}"/>
+      </g>
+      <!-- claws hanging below branch -->
+      <g stroke-linecap="round" stroke-width="5" fill="none">
+        <path d="M 130 132 Q 128 146 124 158" stroke="${C.electric}"/>
+        <path d="M 146 132 Q 146 146 146 160" stroke="${C.violet}"/>
+        <path d="M 162 132 Q 164 146 168 158" stroke="${C.lime}"/>
+      </g>
+    </svg>`;
+  }
+  // primary
+  return `<div style="display:flex; align-items:center; gap:20px;">
+    <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="${ringBg}"/>
+      <!-- branch -->
+      <rect x="6" y="58" width="88" height="6" rx="3" fill="${ringFg}" opacity="0.55"/>
+      <!-- sloth body+head -->
+      <ellipse cx="50" cy="52" rx="22" ry="14" fill="${ringFg}"/>
+      <circle cx="58" cy="38" r="16" fill="${ringFg}"/>
+      <!-- mask -->
+      <ellipse cx="58" cy="38" rx="11" ry="6" fill="${ringBg}"/>
+      <circle cx="54" cy="37" r="2" fill="${ringFg}"/>
+      <circle cx="62" cy="37" r="2" fill="${ringFg}"/>
+      <ellipse cx="58" cy="44" rx="1.6" ry="1.2" fill="${ringBg}"/>
+      <!-- claws on branch -->
+      <g stroke-linecap="round" stroke-width="2.6" fill="none">
+        <path d="M 32 58 L 30 70" stroke="${C.electric}"/>
+        <path d="M 40 58 L 40 71" stroke="${C.violet}"/>
+        <path d="M 48 58 L 49 71" stroke="${C.lime}"/>
+      </g>
+      <!-- hanging claws -->
+      <g stroke-linecap="round" stroke-width="2.4" fill="none">
+        <path d="M 66 64 L 64 76" stroke="${C.electric}"/>
+        <path d="M 76 64 L 76 78" stroke="${C.violet}"/>
+        <path d="M 86 64 L 88 76" stroke="${C.lime}"/>
+      </g>
+    </svg>
+    <span style="font-family: Geist, Inter, sans-serif; font-weight: 600; font-size: 42px; letter-spacing: -0.022em; color: ${wordColor};">slotique</span>
+  </div>`;
+}
+
+// -------- Variant 03: Claw Q monogram --------
+function v3(opts={}) {
+  const { mode='primary' } = opts;
+  const onDark = mode === 'dark';
+  const wordColor = onDark ? '#fff' : C.ink;
+  const ink = onDark ? '#fff' : C.ink;
+
+  if (mode === 'fav') {
+    return `<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="${C.ink}"/>
+      <circle cx="18" cy="18" r="11" fill="none" stroke="${C.electric}" stroke-width="3"/>
+      <!-- two eyes -->
+      <circle cx="14" cy="15" r="1.6" fill="${C.electric}"/>
+      <circle cx="22" cy="15" r="1.6" fill="${C.electric}"/>
+      <!-- claw tail -->
+      <path d="M 25 25 Q 30 30 32 34" stroke="${C.electric}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="33" cy="35" r="1.8" fill="${C.lime}"/>
+    </svg>`;
+  }
+  if (mode === 'icon') {
+    return `<svg width="180" height="180" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" rx="44" fill="${C.ink}"/>
+      <!-- pad ring -->
+      <circle cx="86" cy="92" r="56" fill="none" stroke="${C.electric}" stroke-width="14"/>
+      <!-- eyes -->
+      <circle cx="68" cy="80" r="7" fill="${C.electric}"/>
+      <circle cx="104" cy="80" r="7" fill="${C.electric}"/>
+      <!-- nose -->
+      <ellipse cx="86" cy="100" rx="4" ry="3" fill="${C.electric}"/>
+      <!-- mouth -->
+      <path d="M 80 110 Q 86 116 92 110" stroke="${C.electric}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- claw tail -->
+      <path d="M 124 130 Q 144 152 160 168" stroke="${C.electric}" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <!-- painted tip -->
+      <circle cx="160" cy="168" r="10" fill="${C.lime}"/>
+    </svg>`;
+  }
+  return `<div style="display:flex; align-items:center; gap:0;">
+    <span style="font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: 52px; letter-spacing: -0.03em; color: ${wordColor};">slotique</span>
+    <!-- custom Q -->
+    <svg width="62" height="62" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" style="margin-left:-10px; margin-top:14px;">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="${ink}" stroke-width="7"/>
+      <circle cx="25" cy="28" r="2.4" fill="${ink}"/>
+      <circle cx="39" cy="28" r="2.4" fill="${ink}"/>
+      <path d="M 48 48 Q 60 60 68 70" stroke="${ink}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="68" cy="70" r="5" fill="${C.electric}"/>
+    </svg>
+  </div>`;
+}
+
+// -------- Variant 04: Peek-a-Bo --------
+function v4(opts={}) {
+  const { mode='primary' } = opts;
+  const onDark = mode === 'dark';
+  const wordColor = onDark ? '#fff' : C.ink;
+  const bodyCol = onDark ? '#E8C29B' : C.body2;
+  const maskCol = onDark ? C.mask : C.mask;
+  const faceCol = C.face;
+
+  if (mode === 'fav') {
+    return `<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="${C.ink}"/>
+      <!-- face peeking -->
+      <circle cx="20" cy="22" r="11" fill="${C.body2}"/>
+      <ellipse cx="20" cy="20" rx="8" ry="4" fill="${C.mask}"/>
+      <circle cx="16" cy="20" r="1.5" fill="${C.face}"/>
+      <circle cx="24" cy="20" r="1.5" fill="${C.face}"/>
+      <ellipse cx="20" cy="25" rx="1.4" ry="1" fill="${C.ink}"/>
+      <!-- 3 claws hanging from top -->
+      <path d="M 12 0 Q 12 6 14 10" stroke="${C.electric}" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 20 0 Q 20 6 20 10" stroke="${C.violet}" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 28 0 Q 28 6 26 10" stroke="${C.lime}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (mode === 'icon') {
+    return `<svg width="180" height="180" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" rx="44" fill="${C.body2}"/>
+      <!-- face -->
+      <circle cx="100" cy="120" r="62" fill="${C.body}"/>
+      <!-- mask -->
+      <ellipse cx="100" cy="108" rx="46" ry="22" fill="${C.mask}"/>
+      <circle cx="80" cy="108" r="8" fill="${C.face}"/>
+      <circle cx="120" cy="108" r="8" fill="${C.face}"/>
+      <circle cx="80" cy="106" r="3" fill="${C.ink}"/>
+      <circle cx="120" cy="106" r="3" fill="${C.ink}"/>
+      <ellipse cx="100" cy="128" rx="6" ry="4.5" fill="${C.ink}"/>
+      <path d="M 90 140 Q 100 148 110 140" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- big curved claws coming over the top -->
+      <g fill="none" stroke-linecap="round" stroke-width="10">
+        <path d="M 40 20 Q 48 50 64 70" stroke="${C.electric}"/>
+        <path d="M 100 12 Q 100 44 100 68" stroke="${C.violet}"/>
+        <path d="M 160 20 Q 152 50 136 70" stroke="${C.lime}"/>
+      </g>
+    </svg>`;
+  }
+  return `<div style="position: relative; display:inline-flex; align-items:flex-end; padding-bottom: 16px;">
+    <!-- face peeking from below -->
+    <svg width="78" height="64" viewBox="0 0 78 64" xmlns="http://www.w3.org/2000/svg" style="position:absolute; left: 0; bottom: -8px; z-index: 0;">
+      <ellipse cx="39" cy="44" rx="34" ry="22" fill="${bodyCol}"/>
+      <ellipse cx="39" cy="36" rx="24" ry="11" fill="${maskCol}"/>
+      <circle cx="29" cy="36" r="4" fill="${faceCol}"/>
+      <circle cx="49" cy="36" r="4" fill="${faceCol}"/>
+      <circle cx="29" cy="35" r="1.6" fill="${C.ink}"/>
+      <circle cx="49" cy="35" r="1.6" fill="${C.ink}"/>
+      <ellipse cx="39" cy="46" rx="2.6" ry="2" fill="${C.ink}"/>
+    </svg>
+    <span style="font-family: Inter, sans-serif; font-weight: 700; font-size: 50px; letter-spacing: -0.025em; color: ${wordColor}; padding-left: 70px; position: relative; z-index: 1;">slotique</span>
+    <!-- 3 long claws as underline strokes -->
+    <svg width="280" height="22" viewBox="0 0 280 22" xmlns="http://www.w3.org/2000/svg" style="position:absolute; left: 60px; bottom: -6px; z-index: 2;">
+      <path d="M 20 4 Q 60 18 90 16" stroke="${C.electric}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 120 4 Q 150 18 180 14" stroke="${C.violet}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 200 4 Q 230 18 260 12" stroke="${C.lime}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+
+// ---- mount all
+const slots = {
+  'v1-primary': v1({mode:'primary'}),
+  'v1-dark':    v1({mode:'dark'}),
+  'v1-icon':    v1({mode:'icon'}),
+  'v1-fav':     v1({mode:'fav'}),
+  'v2-primary': v2({mode:'primary'}),
+  'v2-dark':    v2({mode:'dark'}),
+  'v2-icon':    v2({mode:'icon'}),
+  'v2-fav':     v2({mode:'fav'}),
+  'v3-primary': v3({mode:'primary'}),
+  'v3-dark':    v3({mode:'dark'}),
+  'v3-icon':    v3({mode:'icon'}),
+  'v3-fav':     v3({mode:'fav'}),
+  'v4-primary': v4({mode:'primary'}),
+  'v4-dark':    v4({mode:'dark'}),
+  'v4-icon':    v4({mode:'icon'}),
+  'v4-fav':     v4({mode:'fav'}),
+  'c1': v1({mode:'primary'}),
+  'c2': v2({mode:'primary'}),
+  'c3': v3({mode:'primary'}),
+  'c4': v4({mode:'primary'}),
+};
+Object.entries(slots).forEach(([id, html]) => {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+});
+</script>
+</body>
+</html>

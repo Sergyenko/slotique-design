@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Brand System</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { padding: 64px 80px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px; }
+  section { display: flex; flex-direction: column; gap: 24px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fog); padding-bottom: 16px; }
+  .section-head .num { font-family: var(--font-mono); font-size: 13px; color: var(--slate); }
+  .grid { display: grid; gap: 24px; }
+  .swatch {
+    display: flex; flex-direction: column; gap: 8px;
+    border-radius: var(--r-md); overflow: hidden;
+    border: 1px solid var(--fog); background: var(--surface);
+  }
+  .swatch-fill { height: 120px; }
+  .swatch-meta { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .swatch-name { font-weight: 600; font-size: 14px; }
+  .swatch-hex { font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+  .swatch-use { font-size: 12px; color: var(--slate); margin-top: 4px; }
+  .pose-card {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md);
+    padding: 24px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .pose-name { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--slate); }
+  .pose-use { font-size: 11px; color: var(--slate); text-align: center; }
+  .type-row { display: grid; grid-template-columns: 160px 1fr; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--fog); }
+  .type-meta { font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+  .logo-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 40px; display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 160px; }
+  .voice-table { width: 100%; border-collapse: collapse; }
+  .voice-table th, .voice-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fog); font-size: 14px; }
+  .voice-table th { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
+  .voice-do { color: var(--ink); font-weight: 500; }
+  .voice-dont { color: var(--slate); text-decoration: line-through; text-decoration-color: var(--fog-dark); }
+  .principle-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .principle-card h3 { margin: 0; }
+  .principle-card p { margin: 0; color: var(--slate); font-size: 14px; line-height: 1.5; }
+  .principle-num { font-family: var(--font-mono); font-size: 12px; color: var(--electric); font-weight: 500; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .topnav a:hover { color: var(--electric); }
+</style>
+</head>
+<body data-screen-label="01 Brand">
+<div class="wrap">
+
+  <header class="topnav">
+    <div style="display: flex; align-items: center; gap: 12px;"><div id="wordmark"></div><span class="badge badge-fog">Brand System v2.0</span></div>
+    <a href="index.html">← All surfaces</a>
+  </header>
+
+  <!-- Hero -->
+  <section>
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end;">
+      <div>
+        <div class="t-cap" style="color: var(--electric);">Slotique · Brand identity</div>
+        <h1 class="t-display-l" style="margin: 16px 0 24px; max-width: 560px;">Book the moment.<br/>Own the look.</h1>
+        <p class="t-body-l" style="color: var(--slate); max-width: 520px; margin: 0;">Slotique is modern, driven, and confident — built for people who run busy lives and busy businesses. Speed, clarity, and momentum define every interaction. The mascot adds warmth without diluting the drive.</p>
+      </div>
+      <div id="hero-bo" style="justify-self: end;"></div>
+    </div>
+  </section>
+
+  <!-- 01 Logo -->
+  <section>
+    <div class="section-head"><span class="num">01</span><h2 class="t-h2" style="margin: 0;">Logo system</h2></div>
+    <div class="grid" style="grid-template-columns: 1.4fr 1fr 1fr;">
+      <div class="logo-card"><div id="logo-primary"></div></div>
+      <div class="logo-card" style="background: var(--ink);"><div id="logo-icon"></div></div>
+      <div class="logo-card"><div id="logo-mono"></div></div>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div><div class="t-cap">Primary wordmark</div><p style="color: var(--slate); font-size: 13px; margin: 6px 0 0;">Display 700 with custom hooked-Q. Use at 24px height minimum.</p></div>
+      <div><div class="t-cap">App icon</div><p style="color: var(--slate); font-size: 13px; margin: 6px 0 0;">Solid Ink tile, Bo silhouette in Electric. Mobile-platform corner radius.</p></div>
+      <div><div class="t-cap">Monogram</div><p style="color: var(--slate); font-size: 13px; margin: 6px 0 0;">"S." for tight spaces — favicons, avatars, sidebar collapsed state.</p></div>
+    </div>
+  </section>
+
+  <!-- 02 Color -->
+  <section>
+    <div class="section-head"><span class="num">02</span><h2 class="t-h2" style="margin: 0;">Color</h2></div>
+    <p class="t-body-l" style="color: var(--slate); max-width: 720px; margin: 0;">High-contrast modern palette — near-black ink on warm off-white paper, with electric coral as the primary action color and violet as the brand accent. Lime is reserved for success and high-attention moments.</p>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="swatch"><div class="swatch-fill" style="background: var(--ink);"></div><div class="swatch-meta"><span class="swatch-name">Ink</span><span class="swatch-hex">#0A0A0A</span><span class="swatch-use">Primary text · Dark surfaces · App icon</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--paper); border-bottom: 1px solid var(--fog);"></div><div class="swatch-meta"><span class="swatch-name">Paper</span><span class="swatch-hex">#FAFAF7</span><span class="swatch-use">App background</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--electric);"></div><div class="swatch-meta"><span class="swatch-name">Electric</span><span class="swatch-hex">#FF5A1F</span><span class="swatch-use">Primary CTA · Brand highlights · Key links</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--violet);"></div><div class="swatch-meta"><span class="swatch-name">Violet</span><span class="swatch-hex">#6C4BFF</span><span class="swatch-use">Headings accent · Focus · Secondary brand</span></div></div>
+
+      <div class="swatch"><div class="swatch-fill" style="background: var(--lime);"></div><div class="swatch-meta"><span class="swatch-name">Lime</span><span class="swatch-hex">#C6F432</span><span class="swatch-use">Success · Milestones · Attention pings</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--graphite);"></div><div class="swatch-meta"><span class="swatch-name">Graphite</span><span class="swatch-hex">#1F1F23</span><span class="swatch-use">Dark surfaces · Calendar headers</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--slate);"></div><div class="swatch-meta"><span class="swatch-name">Slate</span><span class="swatch-hex">#5A5A66</span><span class="swatch-use">Secondary text · Helper labels</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--fog); border-bottom: 1px solid var(--fog-dark);"></div><div class="swatch-meta"><span class="swatch-name">Fog</span><span class="swatch-hex">#EFEFEC</span><span class="swatch-use">Borders · Dividers · Hover bg</span></div></div>
+
+      <div class="swatch"><div class="swatch-fill" style="background: var(--warning);"></div><div class="swatch-meta"><span class="swatch-name">Warning</span><span class="swatch-hex">#F5A524</span><span class="swatch-use">Pending · Attention</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--danger);"></div><div class="swatch-meta"><span class="swatch-name">Danger</span><span class="swatch-hex">#E5484D</span><span class="swatch-use">Errors · Destructive actions</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--surface); border-bottom: 1px solid var(--fog);"></div><div class="swatch-meta"><span class="swatch-name">Surface</span><span class="swatch-hex">#FFFFFF</span><span class="swatch-use">Cards · Modals · Sheets</span></div></div>
+      <div class="swatch"><div class="swatch-fill" style="background: var(--electric-50); border-bottom: 1px solid var(--fog);"></div><div class="swatch-meta"><span class="swatch-name">Electric 50</span><span class="swatch-hex">#FFF1EB</span><span class="swatch-use">Tinted backgrounds · Badges</span></div></div>
+    </div>
+  </section>
+
+  <!-- 03 Type -->
+  <section>
+    <div class="section-head"><span class="num">03</span><h2 class="t-h2" style="margin: 0;">Typography</h2></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px;">
+      <div>
+        <div class="t-cap">Display — Geist</div>
+        <p style="color: var(--slate); font-size: 14px; margin: 8px 0 24px;">Modern geometric sans, weights 500 / 600 / 700. Used for all headings and the wordmark.</p>
+        <div style="font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.03em;">Aa Bo Q.</div>
+      </div>
+      <div>
+        <div class="t-cap">Body — Inter</div>
+        <p style="color: var(--slate); font-size: 14px; margin: 8px 0 24px;">Inter, weights 400 / 500 / 600. Tabular figures enabled in tables, calendar, prices, and reports.</p>
+        <div style="font-family: var(--font-body); font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums;">Aa 1234</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 8px 32px;">
+      <div class="type-row"><div class="type-meta">Display XL · 64/68 · 700</div><div class="t-display-xl">Book the moment.</div></div>
+      <div class="type-row"><div class="type-meta">Display L · 48/56 · 700</div><div class="t-display-l">Tonight's the night.</div></div>
+      <div class="type-row"><div class="type-meta">H1 · 36/44 · 600</div><div class="t-h1">Run your day.</div></div>
+      <div class="type-row"><div class="type-meta">H2 · 28/36 · 600</div><div class="t-h2">12 stylists open now.</div></div>
+      <div class="type-row"><div class="type-meta">H3 · 22/30 · 600</div><div class="t-h3">Forma Studio · Williamsburg</div></div>
+      <div class="type-row"><div class="type-meta">H4 · 18/26 · 600</div><div class="t-h4">Cut, color, and treatments</div></div>
+      <div class="type-row"><div class="type-meta">Body L · 17/26 · 400</div><div class="t-body-l">Pick a stylist. Pick a slot. Done.</div></div>
+      <div class="type-row"><div class="type-meta">Body · 15/22 · 400</div><div class="t-body">Service prices include tax. Cancellation up to 24h before.</div></div>
+      <div class="type-row"><div class="type-meta">Caption · 12/16 · 500 · +0.04em</div><div class="t-cap">Tonight only · 4 spots</div></div>
+    </div>
+  </section>
+
+  <!-- 04 Voice -->
+  <section>
+    <div class="section-head"><span class="num">04</span><h2 class="t-h2" style="margin: 0;">Voice & tone</h2></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <p class="t-body-l" style="margin: 0;">Direct. Energetic. Never corporate. Sentences are short. Verbs lead.</p>
+        <p style="color: var(--slate); margin: 0;">Avoid filler ("simply", "easily", "just"). Avoid wellness clichés ("unwind", "pamper", "escape"). The mascot is for visuals — not for copy.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;">
+          <span class="badge badge-electric">Modern</span>
+          <span class="badge badge-violet">Driven</span>
+          <span class="badge badge-ink">Confident</span>
+          <span class="badge badge-fog">Warm</span>
+        </div>
+      </div>
+      <table class="voice-table">
+        <thead><tr><th>Do</th><th>Don't</th></tr></thead>
+        <tbody>
+          <tr><td class="voice-do">"Booked. See you Thursday at 4."</td><td class="voice-dont">"Take your time, we'll be ready when you are 🌿"</td></tr>
+          <tr><td class="voice-do">"Tonight's the night. 12 spots open."</td><td class="voice-dont">"Hang out and find your perfect moment"</td></tr>
+          <tr><td class="voice-do">"Run your day. Pay your team. Grow."</td><td class="voice-dont">"Slow down and let us simplify your salon"</td></tr>
+          <tr><td class="voice-do">"Pick a stylist."</td><td class="voice-dont">"Please select a stylist when you're ready"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 Mascot -->
+  <section>
+    <div class="section-head"><span class="num">05</span><h2 class="t-h2" style="margin: 0;">Mascot — Bo</h2></div>
+    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start;">
+      <div>
+        <div id="bo-hero" style="background: var(--violet-50); border-radius: var(--r-lg); padding: 40px; display: flex; align-items: center; justify-content: center;"></div>
+        <p style="color: var(--slate); font-size: 13px; margin-top: 16px;">A baby sloth — flat geometric, two- to three-color. Internal name <strong style="color: var(--ink);">Bo</strong>, never used in product copy. Alert, curious, slightly cheeky. Eyes always open and bright.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="principle-card">
+          <span class="principle-num">USE</span>
+          <h3 class="t-h4">App icon · onboarding · empty states · confirmations · errors · marketing</h3>
+          <p>Bo is the warmth in a sharp product. He shows up at the moments where a person needs reassurance, celebration, or a guide.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-num" style="color: var(--danger);">DON'T USE</span>
+          <h3 class="t-h4">Inside calendar, POS, reports, tables, or settings</h3>
+          <p>Never decorative inside core workflows. Never as a watermark behind text. The contrast between the soft mascot and the sharp tools is deliberate.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: repeat(5, 1fr); margin-top: 16px;">
+      <div class="pose-card"><div data-pose="wave"></div><span class="pose-name">Wave</span><span class="pose-use">Onboarding · Sign-up</span></div>
+      <div class="pose-card"><div data-pose="thumbs-up"></div><span class="pose-name">Thumbs-up</span><span class="pose-use">Booking confirmed</span></div>
+      <div class="pose-card"><div data-pose="scissors"></div><span class="pose-name">Scissors</span><span class="pose-use">Hair category</span></div>
+      <div class="pose-card"><div data-pose="polish"></div><span class="pose-name">Polish</span><span class="pose-use">Nails category</span></div>
+      <div class="pose-card"><div data-pose="stone"></div><span class="pose-name">Spa stone</span><span class="pose-use">Massage / spa</span></div>
+      <div class="pose-card"><div data-pose="binoculars"></div><span class="pose-name">Binoculars</span><span class="pose-use">Empty search results</span></div>
+      <div class="pose-card"><div data-pose="clipboard"></div><span class="pose-name">Clipboard</span><span class="pose-use">Empty calendar</span></div>
+      <div class="pose-card"><div data-pose="shrug"></div><span class="pose-name">Shrug</span><span class="pose-use">404 / generic error</span></div>
+      <div class="pose-card"><div data-pose="confetti"></div><span class="pose-name">Confetti</span><span class="pose-use">Milestones</span></div>
+      <div class="pose-card"><div data-pose="dj"></div><span class="pose-name">DJ</span><span class="pose-use">Marketing campaigns</span></div>
+    </div>
+  </section>
+
+  <!-- 06 Principles -->
+  <section>
+    <div class="section-head"><span class="num">06</span><h2 class="t-h2" style="margin: 0;">Design principles</h2></div>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="principle-card"><span class="principle-num">01</span><h3 class="t-h3">Sharp, not sterile.</h3><p>High contrast, bold type, generous space. Never decorative for its own sake.</p></div>
+      <div class="principle-card"><span class="principle-num">02</span><h3 class="t-h3">Two taps to value.</h3><p>The next slot is one tap away. The next client is one tap away.</p></div>
+      <div class="principle-card"><span class="principle-num">03</span><h3 class="t-h3">Verbs lead.</h3><p>"Book." "Pay." "Run." Confidence, not hedging.</p></div>
+      <div class="principle-card"><span class="principle-num">04</span><h3 class="t-h3">Warmth on purpose.</h3><p>Bo softens the moments humans need it. Tools stay tools.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="bo.jsx"></script>
+<script type="text/babel" src="slotique-ui.jsx"></script>
+<script type="text/babel">
+  // Inject Bo bounce keyframes
+  const styleEl = document.createElement('style'); styleEl.textContent = BO_STYLE; document.head.appendChild(styleEl);
+
+  ReactDOM.createRoot(document.getElementById('wordmark')).render(<Wordmark size={20} />);
+  ReactDOM.createRoot(document.getElementById('hero-bo')).render(<Bo pose="wave" size={260} animate />);
+  ReactDOM.createRoot(document.getElementById('logo-primary')).render(<Wordmark size={56} />);
+  ReactDOM.createRoot(document.getElementById('logo-icon')).render(<AppIcon size={120} />);
+  ReactDOM.createRoot(document.getElementById('logo-mono')).render(<Monogram size={72} />);
+  ReactDOM.createRoot(document.getElementById('bo-hero')).render(<Bo pose="confetti" size={280} />);
+
+  document.querySelectorAll('[data-pose]').forEach(el => {
+    ReactDOM.createRoot(el).render(<Bo pose={el.dataset.pose} size={120} />);
+  });
+</script>
+</body>
+</html>

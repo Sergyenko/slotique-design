@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Component Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #f0eee9; }
+  .ab { padding: 32px; background: var(--cream); height: 100%; overflow: auto; font-family: var(--font-body); color: var(--charcoal); }
+  .ab h2 { font-family: var(--font-display); font-weight: 600; margin: 0 0 4px; font-size: 28px; letter-spacing: -0.01em; }
+  .ab .lead { font-size: 13px; color: var(--charcoal-500); margin-bottom: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--soft-gray-2); }
+  .row:last-child { border-bottom: 0; }
+  .row-label { font-family: var(--font-mono); font-size: 11px; color: var(--charcoal-500); width: 110px; flex-shrink: 0; text-transform: uppercase; letter-spacing: .06em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .toast { display: flex; gap: 10px; align-items: center; background: var(--charcoal); color: var(--cream); padding: 12px 16px; border-radius: var(--r-md); box-shadow: var(--sh-md); font-size: 14px; }
+  .toast .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid; }
+  .banner.sage { background: var(--sage-100); border-color: var(--sage-200); color: var(--sage-700); }
+  .banner.honey { background: #FBEFD6; border-color: #ECD9A8; color: #7A5C1F; }
+  .banner.clay { background: #F4DAD2; border-color: #E9C5B5; color: var(--clay); }
+  .ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--sage-100); color: var(--sage-700); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; border: 1px solid var(--sage-200); }
+  .avatar.terra { background: var(--terracotta-100); color: var(--terracotta-700); border-color: #E9C5B5; }
+  .avatar.charcoal { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal-700); }
+  .avatar-lg { width: 48px; height: 48px; font-size: 16px; }
+  .avatar-group .avatar { margin-left: -10px; box-shadow: 0 0 0 2px var(--cream); }
+  .avatar-group .avatar:first-child { margin-left: 0; }
+  .tabs { display: inline-flex; gap: 0; padding: 4px; background: var(--cream-200); border-radius: var(--r-pill); }
+  .tab { padding: 8px 16px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; color: var(--charcoal-500); cursor: pointer; }
+  .tab.active { background: #fff; color: var(--charcoal); box-shadow: var(--sh-sm); }
+  .accordion { border: 1px solid var(--soft-gray); border-radius: var(--r-md); background: #fff; }
+  .acc-row { padding: 14px 16px; border-bottom: 1px solid var(--soft-gray); display: flex; justify-content: space-between; align-items: center; }
+  .acc-row:last-child { border-bottom: 0; }
+  .acc-row .ttl { font-weight: 600; font-size: 14px; }
+  .modal { background: #fff; border-radius: var(--r-lg); box-shadow: var(--sh-lg); padding: 24px; max-width: 380px; }
+  .empty { display: flex; flex-direction: column; align-items: center; padding: 32px; text-align: center; gap: 12px; }
+  .empty .imgph { width: 120px; height: 120px; border-radius: 50%; }
+  .empty h4 { font-family: var(--font-display); font-size: 18px; margin: 0; }
+  .empty p { font-size: 13px; color: var(--charcoal-500); margin: 0; max-width: 240px; line-height: 1.5; }
+  .skeleton { background: linear-gradient(90deg, var(--soft-gray) 0%, #F2EFE9 50%, var(--soft-gray) 100%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--r-sm); }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .sloth-spin { width: 32px; height: 32px; border-radius: 50%; background: var(--terracotta); position: relative; animation: spin 2.6s linear infinite; }
+  .sloth-spin::before, .sloth-spin::after { content:""; position:absolute; width:5px; height:5px; border-radius:50%; background: var(--cream); top: 11px; }
+  .sloth-spin::before { left: 8px; } .sloth-spin::after { right: 8px; }
+  @keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+  .stepper { display: flex; align-items: center; gap: 0; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .step-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--soft-gray); color: var(--charcoal-500); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  .step.done .step-dot { background: var(--sage); color: #fff; }
+  .step.active .step-dot { background: var(--terracotta); color: #fff; box-shadow: 0 0 0 4px var(--terracotta-100); }
+  .step-label { font-size: 11px; color: var(--charcoal-500); }
+  .step.active .step-label, .step.done .step-label { color: var(--charcoal); font-weight: 600; }
+  .step-line { flex: 1; height: 2px; background: var(--soft-gray); margin: 0 4px; }
+  .step.done + .step-line { background: var(--sage); }
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--soft-gray); }
+  .table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--charcoal-500); padding: 12px 16px; background: var(--cream-200); font-weight: 600; border-bottom: 1px solid var(--soft-gray); }
+  .table td { padding: 14px 16px; border-bottom: 1px solid var(--soft-gray); font-size: 14px; }
+  .table tr:last-child td { border-bottom: 0; }
+  .toggle { width: 40px; height: 22px; border-radius: 999px; background: var(--soft-gray-2); position: relative; cursor: pointer; }
+  .toggle.on { background: var(--sage); }
+  .toggle::after { content:""; position:absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s ease; box-shadow: var(--sh-sm); }
+  .toggle.on::after { left: 20px; }
+  .check { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--soft-gray-2); background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .check.on { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--soft-gray-2); background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+  .radio.on { border-color: var(--sage); }
+  .radio.on::after { content:""; width: 10px; height: 10px; border-radius: 50%; background: var(--sage); }
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<div id="root"></div>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const Ic = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="18" height="18"><path d={d}/></svg>;
+const ICONS = {
+  search: "M11 19a8 8 0 1 1 5.3-14M21 21l-4.3-4.3",
+  cal: "M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 3v4m8-4v4",
+  pin: "M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  star: "M12 2l3 7 7 .8-5.3 4.8 1.6 7.4L12 18.3l-6.3 3.7 1.6-7.4L2 9.8 9 9z",
+  arrowR: "M5 12h14M13 5l7 7-7 7",
+  check: "M5 12l5 5L20 7",
+  x: "M6 6l12 12M18 6l-12 12",
+  bell: "M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9zM10 21a2 2 0 0 0 4 0",
+  heart: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z",
+};
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="buttons" title="Buttons" subtitle="Primary terracotta · Secondary sage · Tertiary text · Destructive">
+        <DCArtboard id="btn" label="Buttons" width={780} height={460}>
+          <div className="ab">
+            <h2>Buttons</h2>
+            <p className="lead">Pill radius. Sizes sm/md/lg. Default, hover, focus, active, disabled, loading.</p>
+            <div className="row"><div className="row-label">Primary</div>
+              <button className="btn btn-primary btn-sm">Find slot</button>
+              <button className="btn btn-primary">Find slot</button>
+              <button className="btn btn-primary btn-lg">Find slot <Ic d={ICONS.arrowR}/></button>
+              <button className="btn btn-primary" disabled>Disabled</button>
+              <button className="btn btn-primary"><span className="sloth-spin" style={{ width: 14, height: 14 }}></span> Booking…</button>
+            </div>
+            <div className="row"><div className="row-label">Secondary</div>
+              <button className="btn btn-secondary btn-sm">View menu</button>
+              <button className="btn btn-secondary">View menu</button>
+              <button className="btn btn-secondary btn-lg">View menu</button>
+              <button className="btn btn-secondary" disabled>Disabled</button>
+            </div>
+            <div className="row"><div className="row-label">Tertiary</div>
+              <button className="btn btn-tertiary btn-sm">Cancel</button>
+              <button className="btn btn-tertiary">Cancel</button>
+              <button className="btn btn-tertiary btn-lg">See all</button>
+            </div>
+            <div className="row"><div className="row-label">Destructive</div>
+              <button className="btn btn-destructive btn-sm">Cancel booking</button>
+              <button className="btn btn-destructive">Cancel booking</button>
+            </div>
+            <div className="row"><div className="row-label">Icon-only</div>
+              <button className="btn btn-tertiary" style={{ width: 40, height: 40, padding: 0 }}><Ic d={ICONS.heart}/></button>
+              <button className="btn btn-secondary" style={{ width: 40, height: 40, padding: 0 }}><Ic d={ICONS.bell}/></button>
+              <button className="btn btn-primary" style={{ width: 44, height: 44, padding: 0 }}><Ic d={ICONS.search}/></button>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="forms" title="Inputs & form fields">
+        <DCArtboard id="inputs" label="Inputs" width={780} height={620}>
+          <div className="ab">
+            <h2>Inputs</h2>
+            <p className="lead">Text, email, phone, search. With label, helper, error.</p>
+            <div className="grid2">
+              <div>
+                <label className="field-label">Email</label>
+                <input className="input" defaultValue="ada@neighborhood.coop" />
+                <div className="field-help">We send booking confirmations here.</div>
+              </div>
+              <div>
+                <label className="field-label">Phone</label>
+                <input className="input" defaultValue="(347) 555-0182" />
+                <div className="field-help">For day-of reminders only.</div>
+              </div>
+              <div>
+                <label className="field-label">Search</label>
+                <div style={{ position: 'relative' }}>
+                  <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--charcoal-500)' }}><Ic d={ICONS.search}/></span>
+                  <input className="input" placeholder="Service, business, or neighborhood" style={{ paddingLeft: 40 }} />
+                </div>
+              </div>
+              <div>
+                <label className="field-label">Card number</label>
+                <input className="input" defaultValue="4242 4242 4242 4242" style={{ borderColor: 'var(--clay)', boxShadow: '0 0 0 3px #F4DAD2' }} />
+                <div className="field-error">This card was declined. Try another?</div>
+              </div>
+              <div>
+                <label className="field-label">Notes for stylist</label>
+                <textarea className="input" rows="3" defaultValue="Same as last time — a little shorter on the sides, no fade."></textarea>
+              </div>
+              <div>
+                <label className="field-label">Service category</label>
+                <div className="input" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}>
+                  <span>Hair · Color</span>
+                  <span style={{ color: 'var(--charcoal-500)' }}>▾</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, marginTop: 28 }}>Toggles, checks, radios</h3>
+            <div className="row" style={{ borderBottom: 'none', gap: 28 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="toggle on"></span><span style={{ fontSize: 14 }}>SMS reminders</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="toggle"></span><span style={{ fontSize: 14 }}>Marketing emails</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="check on"><Ic d={ICONS.check}/></span><span style={{ fontSize: 14 }}>Add tip</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="check"></span><span style={{ fontSize: 14 }}>Save card</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="radio on"></span><span style={{ fontSize: 14 }}>Apple Pay</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="radio"></span><span style={{ fontSize: 14 }}>Card</span></div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="cards" title="Cards, chips, badges">
+        <DCArtboard id="chips" label="Chips & badges" width={780} height={300}>
+          <div className="ab">
+            <h2>Chips, tags, badges</h2>
+            <div className="row"><div className="row-label">Filter chips</div>
+              <span className="chip chip-active">All</span>
+              <span className="chip">Hair</span>
+              <span className="chip">Nails</span>
+              <span className="chip">Skin</span>
+              <span className="chip">Massage</span>
+              <span className="chip">Brows &amp; lashes</span>
+            </div>
+            <div className="row"><div className="row-label">Status</div>
+              <span className="badge badge-sage">● Confirmed</span>
+              <span className="badge badge-honey">● Pending deposit</span>
+              <span className="badge badge-clay">● No-show</span>
+              <span className="badge badge-gray">● Cancelled</span>
+              <span className="badge badge-terra">★ Top rated</span>
+            </div>
+            <div className="row"><div className="row-label">Tags</div>
+              <span className="badge badge-gray">VIP</span>
+              <span className="badge badge-gray">Allergies on file</span>
+              <span className="badge badge-gray">Birthday: April</span>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="business-card" label="Business card" width={520} height={460}>
+          <div className="ab">
+            <h2>Business card</h2>
+            <div className="card" style={{ overflow: 'hidden', maxWidth: 360 }}>
+              <div className="imgph" style={{ height: 180, borderRadius: 0, border: 'none' }}>salon hero photo</div>
+              <div style={{ padding: 16 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>Driftwood &amp; Co.</div>
+                    <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 2 }}>Williamsburg · 0.6 mi</div>
+                  </div>
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>★ 4.9 <span style={{ color: 'var(--charcoal-500)', fontWeight: 400 }}>(214)</span></span>
+                </div>
+                <div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
+                  <span className="badge badge-sage">Available today</span>
+                  <span className="badge badge-terra">Top rated</span>
+                </div>
+                <div style={{ fontSize: 13, marginTop: 12, color: 'var(--charcoal-700)' }}>From $45 · Hair, Color, Treatments</div>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="appt-card" label="Appointment card" width={420} height={360}>
+          <div className="ab">
+            <h2>Appointment card</h2>
+            <div className="card" style={{ padding: 16, maxWidth: 320, borderLeft: '4px solid var(--sage)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span className="badge badge-sage">● Confirmed</span>
+                <span style={{ fontSize: 12, color: 'var(--charcoal-500)' }}>Tue, May 12</span>
+              </div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18, marginTop: 10 }}>Haircut &amp; blowout</div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-700)', marginTop: 4 }}>with Mariana · Driftwood &amp; Co.</div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-500)', marginTop: 10 }}>2:30 – 3:45pm · 75 min</div>
+              <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+                <button className="btn btn-secondary btn-sm">Reschedule</button>
+                <button className="btn btn-tertiary btn-sm">Directions</button>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="nav" title="Navigation">
+        <DCArtboard id="tabs" label="Tabs / Stepper / Breadcrumbs" width={780} height={400}>
+          <div className="ab">
+            <h2>Navigation</h2>
+            <div className="row"><div className="row-label">Segmented</div>
+              <div className="tabs">
+                <span className="tab active">Upcoming</span>
+                <span className="tab">Past</span>
+                <span className="tab">Cancelled</span>
+              </div>
+            </div>
+            <div className="row"><div className="row-label">Breadcrumbs</div>
+              <div style={{ fontSize: 13, color: 'var(--charcoal-500)' }}>
+                Discover <span style={{ margin: '0 8px' }}>›</span>
+                Hair <span style={{ margin: '0 8px' }}>›</span>
+                <span style={{ color: 'var(--charcoal)' }}>Driftwood &amp; Co.</span>
+              </div>
+            </div>
+            <div className="row" style={{ borderBottom: 'none' }}><div className="row-label">Stepper</div>
+              <div className="stepper" style={{ flex: 1 }}>
+                {['Services','Stylist','Time','Review','Sign in','Pay','Done'].map((s,i) => (
+                  <React.Fragment key={s}>
+                    <div className={`step ${i<3?'done':i===3?'active':''}`}>
+                      <div className="step-dot">{i<3 ? '✓' : i+1}</div>
+                      <div className="step-label">{s}</div>
+                    </div>
+                    {i<6 && <div className="step-line"></div>}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="feedback" title="Feedback">
+        <DCArtboard id="feedback-1" label="Toasts & banners" width={680} height={420}>
+          <div className="ab">
+            <h2>Alerts</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="toast"><span className="dot" style={{ background: 'var(--sage)' }}></span>Slot saved. We'll text you a reminder Tuesday morning.</div>
+              <div className="banner sage"><Ic d={ICONS.check}/><div><strong>Booking confirmed.</strong><br/><span style={{ fontWeight: 400 }}>Tue, May 12 at 2:30pm with Mariana.</span></div></div>
+              <div className="banner honey"><Ic d={ICONS.bell}/><div><strong>Deposit pending.</strong><br/><span style={{ fontWeight: 400 }}>Your slot is held until 9pm tonight.</span></div></div>
+              <div className="banner clay"><Ic d={ICONS.x}/><div><strong>Card declined.</strong><br/><span style={{ fontWeight: 400 }}>Try another payment method.</span></div></div>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="empty" label="Empty state" width={420} height={420}>
+          <div className="ab">
+            <h2>Empty state</h2>
+            <div className="card empty">
+              <div className="imgph imgph-sage">Sage —<br/>napping</div>
+              <h4>Nothing on the calendar.</h4>
+              <p>No upcoming bookings. Treat yourself?</p>
+              <button className="btn btn-primary btn-sm">Find a slot</button>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="loading" label="Loading" width={420} height={420}>
+          <div className="ab">
+            <h2>Loading</h2>
+            <p className="lead">Skeletons preferred. Sloth-spinner only for transitions over 800ms.</p>
+            <div className="card" style={{ padding: 16 }}>
+              <div className="skeleton" style={{ height: 120, marginBottom: 12 }}></div>
+              <div className="skeleton" style={{ height: 16, width: '70%', marginBottom: 8 }}></div>
+              <div className="skeleton" style={{ height: 12, width: '40%' }}></div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 20, padding: 12, background: '#fff', borderRadius: 'var(--r-md)', border: '1px solid var(--soft-gray)' }}>
+              <span className="sloth-spin"></span>
+              <span style={{ fontSize: 13, color: 'var(--charcoal-700)' }}>Hanging in the calendar…</span>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="overlays" title="Overlays">
+        <DCArtboard id="modal" label="Modal" width={520} height={420}>
+          <div className="ab" style={{ background: 'rgba(43,43,43,0.5)' }}>
+            <div className="modal" style={{ margin: '40px auto' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 600 }}>Cancel this appointment?</div>
+              <p style={{ fontSize: 14, color: 'var(--charcoal-700)', margin: '8px 0 16px', lineHeight: 1.5 }}>Cancelling within 24 hours forfeits your $20 deposit. The salon will be notified.</p>
+              <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+                <button className="btn btn-tertiary">Keep it</button>
+                <button className="btn btn-destructive">Cancel anyway</button>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="avatars" label="Avatars" width={520} height={300}>
+          <div className="ab">
+            <h2>Avatars</h2>
+            <div className="row" style={{ borderBottom: 'none' }}>
+              <div className="row-label">Sizes</div>
+              <span className="avatar" style={{ width: 24, height: 24, fontSize: 10 }}>MR</span>
+              <span className="avatar">MR</span>
+              <span className="avatar avatar-lg">MR</span>
+              <span className="avatar avatar-lg" style={{ width: 64, height: 64, fontSize: 20 }}>MR</span>
+            </div>
+            <div className="row" style={{ borderBottom: 'none' }}>
+              <div className="row-label">Group</div>
+              <div className="avatar-group" style={{ display: 'flex' }}>
+                <span className="avatar">MR</span>
+                <span className="avatar terra">JK</span>
+                <span className="avatar charcoal">+4</span>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="data" title="Data display">
+        <DCArtboard id="table" label="Table" width={780} height={420}>
+          <div className="ab">
+            <h2>Table</h2>
+            <table className="table">
+              <thead><tr><th>Service</th><th>Stylist</th><th>Duration</th><th>Price</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Haircut &amp; blowout</td><td>Mariana R.</td><td>75 min</td><td>$85</td><td><span className="badge badge-sage">● Online</span></td></tr>
+                <tr><td>Single-process color</td><td>Any stylist</td><td>120 min</td><td>$140</td><td><span className="badge badge-sage">● Online</span></td></tr>
+                <tr><td>Balayage</td><td>Mariana R.</td><td>180 min</td><td>$240+</td><td><span className="badge badge-honey">● Deposit</span></td></tr>
+                <tr><td>Wash &amp; style</td><td>Any stylist</td><td>45 min</td><td>$55</td><td><span className="badge badge-gray">● Hidden</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

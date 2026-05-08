@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slotique — Prototype Index</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: var(--cream); min-height: 100vh; padding: 64px 32px; position: relative; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,46,147,0.12), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(0,229,255,0.10), transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(139,92,246,0.10), transparent 40%);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero { display: flex; align-items: center; gap: 24px; margin-bottom: 48px; }
+  .hero-mark {
+    width: 88px; height: 88px; border-radius: var(--r-lg);
+    background: var(--grad-disco); display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--sh-lg);
+  }
+  h1 { font-family: var(--font-display); font-size: 64px; font-weight: 600; margin: 0; letter-spacing: -0.02em;
+       background: var(--grad-disco); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .tagline { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--electric-violet-700); margin-top: 4px; font-weight: 400; }
+  .meta { display: flex; gap: 16px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--charcoal-500); }
+  .meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--charcoal-300); }
+  section { margin-bottom: 56px; }
+  h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+  .sub { font-size: 14px; color: var(--charcoal-500); margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  a.tile {
+    text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid var(--soft-gray);
+    border-radius: var(--r-md); padding: 20px;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: var(--sh-sm);
+  }
+  a.tile:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: var(--hot-pink-100); }
+  .tile-tag { font-family: var(--font-mono); font-size: 10px; color: var(--hot-pink-700); letter-spacing: 0.08em; text-transform: uppercase; }
+  .tile h3 { font-family: var(--font-display); font-size: 19px; margin: 0; font-weight: 600; }
+  .tile p { font-size: 13px; color: var(--charcoal-500); margin: 0; line-height: 1.5; }
+  .phase-bar { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .phase-num { font-family: var(--font-mono); font-size: 11px; color: var(--terracotta); letter-spacing: .1em; }
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--soft-gray); font-size: 12px; color: var(--charcoal-500); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-mark"><svg viewBox="0 0 100 100" width="72" height="72"><defs><radialGradient id="slothG" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFEDDC"/><stop offset="100%" stop-color="#D6A98C"/></radialGradient><linearGradient id="clawG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF7FB"/><stop offset="40%" stop-color="#F0E2D0"/><stop offset="100%" stop-color="#3A2350"/></linearGradient></defs><path d="M50 10C26 10 14 26 14 46c0 18 14 34 36 34s36-16 36-34C86 26 74 10 50 10z" fill="url(#slothG)"/><path d="M40 12q1-5 3-2 M48 9q1-6 3-2 M57 10q2-5 3-1 M65 14q2-4 3-1" stroke="#A8826A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 22c-16 0-24 10-24 22s12 24 24 24 24-12 24-24-8-22-24-22z" fill="#FFEDDC"/><path d="M28 38Q34 30 44 34 Q42 40 38 44 Q32 44 28 38z" fill="#A8826A" opacity="0.55"/><path d="M72 38Q66 30 56 34 Q58 40 62 44 Q68 44 72 38z" fill="#A8826A" opacity="0.55"/><g stroke="#1F0F2E" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M33.4 44q2.6-2.6 5.2 0"/><path d="M55.4 44q2.6-2.6 5.2 0"/></g><ellipse cx="32" cy="54" rx="4.5" ry="3" fill="#FF6FA9" opacity="0.55"/><ellipse cx="68" cy="54" rx="4.5" ry="3" fill="#FF6FA9" opacity="0.55"/><ellipse cx="50" cy="56" rx="7" ry="5" fill="#FFEDDC" stroke="#A8826A" stroke-width="0.6"/><path d="M46 50Q50 47 54 50 Q53 54 50 55 Q47 54 46 50z" fill="#1F0F2E"/><path d="M46 58Q50 62 54 58" stroke="#1F0F2E" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="84" rx="11" ry="7" fill="url(#slothG)"/><path d="M14 86Q11 92 14 96 Q17 93 16 86z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/><path d="M21 88Q20 94 23 98 Q25 94 24 87z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/><path d="M28 86Q29 92 32 95 Q32 90 30 86z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/><ellipse cx="78" cy="84" rx="11" ry="7" fill="url(#slothG)"/><path d="M86 86Q89 92 86 96 Q83 93 84 86z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/><path d="M79 88Q80 94 77 98 Q75 94 76 87z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/><path d="M72 86Q71 92 68 95 Q68 90 70 86z" fill="url(#clawG)" stroke="#3A2350" stroke-width="0.9"/></svg></div>
+      <div>
+        <h1>Slotique</h1>
+        <div class="tagline">Hang out. Look fabulous. ✨</div>
+        <div class="meta">
+          <span>Salon · Spa · Wellness</span>
+          <span class="dot"></span>
+          <span>Prototype v1.0</span>
+          <span class="dot"></span>
+          <span>May 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="phase-bar">
+        <span class="phase-num">PHASE 1</span>
+        <h2>Foundations</h2>
+      </div>
+      <div class="sub">Brand identity, palette, type, and component library.</div>
+      <div class="grid">
+        <a class="tile" href="01-brand-system.html">
+          <span class="tile-tag">Canvas · A0–A6</span>
+          <h3>Brand System</h3>
+          <p>Logo lockups, palette swatches with WCAG ratings, typography scale, spacing &amp; radius tokens, mascot pose library.</p>
+        </a>
+        <a class="tile" href="02-component-library.html">
+          <span class="tile-tag">Canvas · A0–A8</span>
+          <h3>Component Library</h3>
+          <p>Buttons, inputs, selects, chips, cards, modals, toasts, empty states — every state on a single page.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="phase-bar">
+        <span class="phase-num">PHASE 2</span>
+        <h2>Consumer marketplace</h2>
+      </div>
+      <div class="sub">Slotique.com — discover, browse, book.</div>
+      <div class="grid">
+        <a class="tile" href="03-consumer-canvas.html">
+          <span class="tile-tag">Canvas · Mobile + Desktop</span>
+          <h3>Consumer screens</h3>
+          <p>Home / Discover (3 variations), Search results, Business detail, My bookings, Profile.</p>
+        </a>
+        <a class="tile" href="04-booking-flow.html">
+          <span class="tile-tag">Interactive · 7 steps</span>
+          <h3>Booking flow prototype</h3>
+          <p>Heavily interactive: services → stylist → date/time → review → sign-in → payment → confirmation.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="phase-bar">
+        <span class="phase-num">PHASE 3</span>
+        <h2>Business platform</h2>
+      </div>
+      <div class="sub">Slotique for Business — calendar, sales, clients, marketing.</div>
+      <div class="grid">
+        <a class="tile" href="05-calendar.html">
+          <span class="tile-tag">Interactive · Desktop</span>
+          <h3>Calendar</h3>
+          <p>Multi-staff week view, drag-and-resize appointments, click for side-drawer detail, quick-create popover.</p>
+        </a>
+        <a class="tile" href="06-pos-clients.html">
+          <span class="tile-tag">Interactive · Desktop</span>
+          <h3>POS &amp; Clients</h3>
+          <p>Live POS cart with services + retail + tip math, plus a deep client profile with history, formulas, and notes.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="phase-bar">
+        <span class="phase-num">PHASE 4</span>
+        <h2>Marketing site</h2>
+      </div>
+      <div class="grid">
+        <a class="tile" href="07-marketing.html">
+          <span class="tile-tag">Landing page · 3 hero variants</span>
+          <h3>Slotique.com</h3>
+          <p>Hero (3 switchable variants), two-sided pillars, feature grid, testimonials, pricing, big CTA.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Slotique — designed slow.</span>
+      <span>7 surfaces · 4 phases · ~40 screens</span>
+    </footer>
+  </div>
+</body>
+</html>

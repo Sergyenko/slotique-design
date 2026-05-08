@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — Mascot Revision (Bo with manicure)</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { padding: 64px 80px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px; }
+  section { display: flex; flex-direction: column; gap: 24px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fog); padding-bottom: 16px; }
+  .section-head .num { font-family: var(--font-mono); font-size: 13px; color: var(--slate); }
+  .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .topnav a:hover { color: var(--electric); }
+  .grid { display: grid; gap: 24px; }
+
+  .hero {
+    background: var(--ink); color: #fff; border-radius: var(--r-xl);
+    padding: 56px 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -80px; top: -80px; width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(255,90,31,0.25), transparent 65%);
+  }
+  .hero h1 { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  .hero .sub { color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.5; margin: 20px 0 0; max-width: 480px; }
+
+  .pose-card {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md);
+    padding: 20px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    position: relative;
+  }
+  .pose-card .nail-dot { position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--fog); }
+  .pose-name { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--slate); }
+  .pose-id   { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .hero-pose { background: var(--paper); border: 2px solid var(--ink); }
+  .hero-pose .pose-name { color: var(--ink); }
+  .pose-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+
+  .size-row {
+    display: grid; grid-template-columns: 60px 1fr 1fr 1fr 1fr; align-items: center; gap: 16px;
+    padding: 24px 0; border-bottom: 1px solid var(--fog);
+  }
+  .size-row .label { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .size-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .size-cell .px { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+
+  .icon-grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 32px; align-items: end; justify-content: start; }
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .icon-cell .meta { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+
+  .rule-card {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md);
+    padding: 24px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .rule-card .swatch { width: 40px; height: 40px; border-radius: var(--r-sm); }
+  .rule-card h4 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+  .rule-card p { margin: 0; color: var(--slate); font-size: 13px; line-height: 1.5; }
+  .rule-card code { font-family: var(--font-mono); font-size: 11px; background: var(--fog); padding: 2px 6px; border-radius: 4px; color: var(--ink); }
+
+  .ref-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .ref-card .tag { font-family: var(--font-mono); font-size: 10px; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
+  .ref-card h4 { margin: 0; font-size: 15px; font-weight: 600; }
+  .ref-card p { margin: 0; font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  table.integration { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); overflow: hidden; }
+  table.integration th, table.integration td { padding: 14px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--fog); font-size: 13px; }
+  table.integration tbody tr:last-child td { border-bottom: none; }
+  table.integration th { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); background: var(--paper); }
+  table.integration code { font-family: var(--font-mono); font-size: 11px; background: var(--fog); padding: 2px 6px; border-radius: 4px; }
+  .nail-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; }
+  .nail-pill .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--fog-dark); }
+
+  .bullets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .bullet {
+    background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .bullet .num { font-family: var(--font-mono); font-size: 12px; color: var(--electric); font-weight: 600; min-width: 20px; }
+  .bullet h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .bullet p { margin: 0; font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  .a11y-note { background: var(--violet-50); border-radius: var(--r-md); padding: 20px 24px; border-left: 3px solid var(--violet); }
+  .a11y-note p { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.55; }
+
+  .check { color: var(--electric); font-weight: 600; }
+</style>
+</head>
+<body data-screen-label="08 Mascot Revision">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../bo.jsx"></script>
+<script type="text/babel" src="../bo-v3.jsx"></script>
+
+<div class="wrap">
+
+  <header class="topnav">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span class="t-cap" style="color: var(--electric);">Slotique · Mascot revision</span>
+      <span class="badge badge-fog">v3 — manicure</span>
+    </div>
+    <a href="../index.html">← All surfaces</a>
+  </header>
+
+  <!-- HERO -->
+  <section>
+    <div class="hero">
+      <div>
+        <div class="t-cap" style="color: var(--lime); margin-bottom: 16px;">Mascot revision · v3</div>
+        <h1>Bo got a manicure.</h1>
+        <p class="sub">A baby sloth's claws naturally read as nails. We lean in: every time Bo appears, three claws are painted in a brand accent. The cheekiest, most ownable detail in the system — and a built-in tie to the nails vertical.</p>
+      </div>
+      <div id="hero-bo" style="justify-self: end;"></div>
+    </div>
+  </section>
+
+  <!-- 01 CONCEPT -->
+  <section>
+    <div class="section-head"><span class="num">01</span><h2 class="t-h2" style="margin: 0;">Why nails as the signature</h2></div>
+    <div class="bullets">
+      <div class="bullet"><span class="num">01</span><div><h4>Anatomy is already there</h4><p>Sloths have three long claws. We're not adding a feature — we're noticing one. That makes it cheap to draw, easy to scale, and impossible to copy.</p></div></div>
+      <div class="bullet"><span class="num">02</span><div><h4>Direct tie to a top vertical</h4><p>Nail studios are a flagship category for Slotique. The mascot now points to the product without a single line of copy.</p></div></div>
+      <div class="bullet"><span class="num">03</span><div><h4>One pixel of color, big personality</h4><p>Even at 32px we can paint a 2px tip in coral. Bo stays Bo; the brand gets a recurring spark.</p></div></div>
+      <div class="bullet"><span class="num">04</span><div><h4>Fuel for micro-animation</h4><p>Painted claws give every pose a built-in highlight to wiggle, polish, or reveal — small motion that pays off.</p></div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 8px;">
+      <div class="ref-card">
+        <span class="tag">Mood ref · 01</span>
+        <h4>Duolingo's Duo holding a pen</h4>
+        <p>Single accessory accent on a flat 2-color body. We borrow the principle — never the pose vocabulary.</p>
+      </div>
+      <div class="ref-card">
+        <span class="tag">Mood ref · 02</span>
+        <h4>Manuka Doctor / Glossier flat illos</h4>
+        <p>Beauty-product-on-character flat geometry where the product *is* the line of color.</p>
+      </div>
+      <div class="ref-card">
+        <span class="tag">Mood ref · 03</span>
+        <h4>Notion's Method face system</h4>
+        <p>Restrained mascot system that never breaks into core workflows. Same rule applies to Bo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 COLOR RULE -->
+  <section>
+    <div class="section-head"><span class="num">02</span><h2 class="t-h2" style="margin: 0;">Nail color rule</h2></div>
+    <p class="t-body" style="color: var(--slate); max-width: 720px; margin: 0;">Three brand accents map to three contexts. One pose ⇒ one nail color, never mixed within a single Bo. Default is <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px;">--electric</code>.</p>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="rule-card">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="swatch" style="background: var(--electric);"></div>
+          <div><h4>Electric coral</h4><code>--electric · #FF5A1F</code></div>
+        </div>
+        <p><strong>Default.</strong> Use everywhere unless a rule below applies. App icon, onboarding, marketing hero, nails category, generic empty states.</p>
+      </div>
+      <div class="rule-card">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="swatch" style="background: var(--violet);"></div>
+          <div><h4>Violet</h4><code>--violet · #6C4BFF</code></div>
+        </div>
+        <p><strong>Quiet / focused contexts.</strong> Spa & wellness category, settings illustrations, dark-mode marketing, premium tier moments.</p>
+      </div>
+      <div class="rule-card">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="swatch" style="background: var(--lime);"></div>
+          <div><h4>Lime</h4><code>--lime · #C6F432</code></div>
+        </div>
+        <p><strong>Success & milestone.</strong> Booking confirmed, payout received, year-in-review, referral unlocked. Always paired with celebratory motion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 POSES -->
+  <section>
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2 class="t-h2" style="margin: 0;">Ten poses, revised</h2>
+      <span class="t-small" style="margin-left: auto;">Hero pose outlined · all poses paint at least one nail visibly</span>
+    </div>
+    <div class="pose-grid" id="poses-default"></div>
+
+    <div style="margin-top: 16px;">
+      <div class="t-cap" style="margin-bottom: 12px;">Same poses with category nail colors</div>
+      <div class="pose-grid" id="poses-mixed"></div>
+    </div>
+  </section>
+
+  <!-- 04 SIZE TESTS -->
+  <section>
+    <div class="section-head"><span class="num">04</span><h2 class="t-h2" style="margin: 0;">Size tests</h2></div>
+    <p class="t-body" style="color: var(--slate); max-width: 680px; margin: 0;">Each pose must read at favicon, list-item, and hero scales. Below 32px the painted tip becomes a single pixel of color — still legible against Bo's tan body.</p>
+    <div id="size-tests" style="background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 24px 32px;"></div>
+  </section>
+
+  <!-- 05 APP ICON -->
+  <section>
+    <div class="section-head"><span class="num">05</span><h2 class="t-h2" style="margin: 0;">App icon &amp; favicon</h2></div>
+    <p class="t-body" style="color: var(--slate); max-width: 680px; margin: 0;">App icon is Bo silhouette in <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px;">--electric</code> on <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px;">--ink</code>. One painted hand pokes out of the bottom-right — the manicure cameo. Below 32px, the hand collapses into a single lime pixel cluster.</p>
+    <div id="icon-grid" class="icon-grid" style="background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 32px;"></div>
+  </section>
+
+  <!-- 06 INTEGRATION SHEET -->
+  <section>
+    <div class="section-head"><span class="num">06</span><h2 class="t-h2" style="margin: 0;">Integration sheet</h2></div>
+    <p class="t-body" style="color: var(--slate); max-width: 720px; margin: 0;">Where Bo appears in the product, which pose, which size, which nail color. Reminder from v2 spec: <strong>never in core workflows</strong> (calendar, POS, reports, settings forms).</p>
+    <table class="integration">
+      <thead>
+        <tr>
+          <th>Surface</th><th>Pose</th><th>Size</th><th>Nail</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="integration-body"></tbody>
+    </table>
+
+    <div class="a11y-note">
+      <p><strong>A11y rule (unchanged from v2).</strong> Bo is decorative. Every empty state, error, and confirmation that uses Bo must also carry a text headline + supporting copy that conveys the same meaning. Bo never operates alone; always <code style="font-family: var(--font-mono);">aria-hidden="true"</code> in markup.</p>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--fog); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--slate); font-size: 12px; font-family: var(--font-mono);">
+    <span>SLOTIQUE · MASCOT REVISION · v3.0</span>
+    <span>Bo with manicure · 10 poses</span>
+  </footer>
+
+</div>
+
+<script type="text/babel" data-presets="env,react">
+const { createRoot } = ReactDOM;
+
+// ---------- Hero Bo ----------
+function HeroBo() {
+  return (
+    <div style={{ position: 'relative' }}>
+      <div style={{ position: 'absolute', inset: -20, background: 'radial-gradient(circle, rgba(198,244,50,0.12), transparent 60%)' }} />
+      <div style={{ position: 'relative' }}>
+        <BoV3 pose="polish" size={300} nail={BO3.electric} />
+      </div>
+    </div>
+  );
+}
+createRoot(document.getElementById('hero-bo')).render(<HeroBo />);
+
+// ---------- Pose grids ----------
+const POSE_LIST = [
+  { id: 'wave',        label: 'Wave',         use: 'Greeting / onboarding' },
+  { id: 'thumbs-up',   label: 'Thumbs-up',    use: 'Confirm / completed' },
+  { id: 'scissors',    label: 'Scissors',     use: 'Hair category' },
+  { id: 'polish',      label: 'Nail polish',  use: 'HERO · Nails category', hero: true },
+  { id: 'stone',       label: 'Spa stone',    use: 'Spa / wellness' },
+  { id: 'binoculars',  label: 'Binoculars',   use: 'Empty search' },
+  { id: 'clipboard',   label: 'Clipboard',    use: 'Empty calendar' },
+  { id: 'shrug',       label: 'Shrug',        use: '404 / error' },
+  { id: 'confetti',    label: 'Confetti',     use: 'Milestone / celebration' },
+  { id: 'dj',          label: 'DJ',           use: 'Year-in-review / fun' },
+];
+
+function PoseCard({ id, label, use, hero, nail = BO3.electric }) {
+  return (
+    <div className={`pose-card ${hero ? 'hero-pose' : ''}`}>
+      <div className="nail-dot" style={{ background: nail }} title="nail color"></div>
+      <BoV3 pose={id} size={120} nail={nail} />
+      <div className="pose-name">{label}{hero && ' ★'}</div>
+      <div className="pose-id">{use}</div>
+    </div>
+  );
+}
+createRoot(document.getElementById('poses-default')).render(
+  <>{POSE_LIST.map(p => <PoseCard key={p.id} {...p} nail={BO3.electric} />)}</>
+);
+
+// Mixed nail colors mapped to context (same poses)
+const MIX = {
+  wave: BO3.electric,
+  'thumbs-up': BO3.lime,
+  scissors: BO3.electric,
+  polish: BO3.electric,
+  stone: BO3.violet,
+  binoculars: BO3.violet,
+  clipboard: BO3.electric,
+  shrug: BO3.electric,
+  confetti: BO3.lime,
+  dj: BO3.violet,
+};
+createRoot(document.getElementById('poses-mixed')).render(
+  <>{POSE_LIST.map(p => <PoseCard key={p.id} {...p} hero={false} nail={MIX[p.id]} />)}</>
+);
+
+// ---------- Size tests ----------
+const SIZE_TEST_POSES = ['polish', 'wave', 'thumbs-up', 'shrug'];
+const SIZES = [32, 64, 120, 240];
+
+function SizeTests() {
+  return (
+    <div>
+      {SIZE_TEST_POSES.map(p => {
+        const meta = POSE_LIST.find(x => x.id === p);
+        return (
+          <div className="size-row" key={p}>
+            <div className="label">{meta.label.toUpperCase()}</div>
+            {SIZES.map(s => (
+              <div className="size-cell" key={s}>
+                <BoV3 pose={p} size={s} nail={BO3.electric} />
+                <span className="px">{s}px</span>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+createRoot(document.getElementById('size-tests')).render(<SizeTests />);
+
+// ---------- App icons ----------
+function IconGrid() {
+  const sizes = [
+    { px: 1024, label: '1024 · App Store' },
+    { px: 512,  label: '512 · Play Store' },
+    { px: 180,  label: '180 · Touch icon' },
+    { px: 64,   label: '64 · Favicon @2×' },
+  ];
+  // We render visually-capped sizes so the page stays compact
+  const visualMax = 192;
+  return (
+    <>
+      {sizes.map(({ px, label }) => {
+        const display = Math.min(visualMax, px);
+        return (
+          <div className="icon-cell" key={px}>
+            <BoIcon size={display} bg="#0A0A0A" body="#FF5A1F" nail="#C6F432" radius={px <= 64 ? '20%' : '22%'} />
+            <span className="meta">{label}</span>
+          </div>
+        );
+      })}
+      {/* Favicon row — actual size */}
+      <div className="icon-cell">
+        <BoIcon size={32} bg="#0A0A0A" body="#FF5A1F" nail="#C6F432" radius="18%" />
+        <span className="meta">32 · Favicon</span>
+      </div>
+      <div className="icon-cell">
+        <BoIcon size={16} bg="#0A0A0A" body="#FF5A1F" nail="#C6F432" radius="16%" />
+        <span className="meta">16 · Favicon</span>
+      </div>
+    </>
+  );
+}
+createRoot(document.getElementById('icon-grid')).render(<IconGrid />);
+
+// ---------- Integration table ----------
+const ROWS = [
+  { surface: 'App icon (iOS / Android / web touch)', pose: '— (silhouette + painted hand)', size: '1024 / 512 / 180', nail: BO3.lime, note: 'Lime nails on coral body — max contrast vs. ink bg.' },
+  { surface: 'Favicon', pose: '— (silhouette)', size: '32 / 16', nail: BO3.lime, note: 'Single pixel of lime at 16px.' },
+  { surface: 'Onboarding · screen 1 (welcome)', pose: 'wave', size: '240', nail: BO3.electric, note: 'Hero pose; palm forward, all nails painted.' },
+  { surface: 'Onboarding · screen 2 (categories)', pose: 'polish', size: '180', nail: BO3.electric, note: 'Anchors the nails-vertical reveal.' },
+  { surface: 'Onboarding · screen 3 (book first slot)', pose: 'thumbs-up', size: '180', nail: BO3.lime, note: 'Lime — ties to upcoming success.' },
+  { surface: 'Empty state · calendar', pose: 'clipboard', size: '160', nail: BO3.electric, note: 'Headline: "Your day is wide open."' },
+  { surface: 'Empty state · search results', pose: 'binoculars', size: '160', nail: BO3.violet, note: 'Violet — quieter, exploration tone.' },
+  { surface: 'Empty state · bookings list', pose: 'wave', size: '160', nail: BO3.electric, note: 'Friendly, encourages first booking.' },
+  { surface: 'Confirmation · booking confirmed', pose: 'thumbs-up', size: '120', nail: BO3.lime, note: 'Always lime in success contexts.' },
+  { surface: 'Confirmation · payout received', pose: 'confetti', size: '160', nail: BO3.lime, note: 'Paired with confetti motion.' },
+  { surface: '404 page', pose: 'shrug', size: '200', nail: BO3.electric, note: 'Both palms forward — nails very visible.' },
+  { surface: '500 / outage page', pose: 'shrug', size: '200', nail: BO3.violet, note: 'Violet, calmer than 404.' },
+  { surface: 'Marketing · homepage hero', pose: 'polish', size: '320', nail: BO3.electric, note: 'Hero. Always coral on marketing.' },
+  { surface: 'Marketing · spa landing', pose: 'stone', size: '240', nail: BO3.violet, note: 'Wellness vertical → violet.' },
+  { surface: 'Marketing · year-in-review', pose: 'dj', size: '240', nail: BO3.lime, note: 'Celebratory; lime + violet headphones.' },
+  { surface: 'Search · nails category chip', pose: 'polish (small)', size: '32', nail: BO3.electric, note: 'Inline beside category label.' },
+  { surface: 'Referral unlocked toast', pose: 'confetti', size: '64', nail: BO3.lime, note: 'Lives in toast, dismissable.' },
+];
+
+function IntegrationTable() {
+  return (
+    <>
+      {ROWS.map((r, i) => (
+        <tr key={i}>
+          <td>{r.surface}</td>
+          <td><code>{r.pose}</code></td>
+          <td><code>{r.size}px</code></td>
+          <td><span className="nail-pill"><span className="dot" style={{ background: r.nail }}></span>{r.nail === BO3.electric ? 'electric' : r.nail === BO3.violet ? 'violet' : 'lime'}</span></td>
+          <td style={{ color: 'var(--slate)' }}>{r.note}</td>
+        </tr>
+      ))}
+    </>
+  );
+}
+createRoot(document.getElementById('integration-body')).render(<IntegrationTable />);
+
+</script>
+
+</body>
+</html>

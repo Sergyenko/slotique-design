@@ -1,0 +1,3337 @@
+
+
+
+
+
+
+
+
+🦥
+
+
+
+SLOTIQUE
+
+
+
+Book the moment. Own the look.
+
+
+
+Design Prototype Specification
+
+
+
+Clickable prototype — all screens, web + mobile
+
+
+
+Salon, spa & wellness booking platform — Fresha-class feature parity
+
+
+
+Version 2.0   •   May 2026
+
+
+
+
+
+
+
+
+Contents
+
+
+
+
+
+1. Overview & goals
+
+
+
+
+
+2. Brand identity
+
+
+
+
+
+3. Mascot system
+
+
+
+
+
+4. Design tokens (color, type, spacing, motion)
+
+
+
+
+
+5. Component library
+
+
+
+
+
+6. Information architecture
+
+
+
+
+
+7. Consumer app — all screens
+
+
+
+
+
+8. Business platform — all screens
+
+
+
+
+
+9. Marketing site — all pages
+
+
+
+
+
+10. Interaction & motion specs
+
+
+
+
+
+11. Prototype data model (mocked)
+
+
+
+
+
+12. Microcopy library
+
+
+
+
+
+13. Accessibility requirements
+
+
+
+
+
+14. Responsive breakpoints
+
+
+
+
+
+15. Prototype build plan & deliverables
+
+
+
+
+
+16. Out of scope
+
+
+
+
+
+
+
+
+1. Overview & goals
+
+
+
+Slotique is a clickable design prototype for a salon, spa, and wellness booking platform with feature parity to Fresha. The prototype simulates a complete two-sided product: a consumer marketplace for booking appointments and a business management platform for salons, spas, barbers, nail technicians, and massage therapists. No real backend, payments, or auth — every flow is mocked with realistic data that lives in browser state.
+
+
+
+
+
+1.1 Product positioning
+
+
+
+Slotique is modern, driven, and confident. It is built for people who run busy lives and busy businesses. The brand voice is energetic, decisive, and visually bold — closer to Linear, Cash App, or Notion than to a wellness brand. Speed, clarity, and momentum define every interaction.
+
+
+
+
+
+1.2 Mascot — visual only
+
+
+
+A baby sloth is the visual mascot. The mascot is used purely as a character illustration — in app icons, empty states, confirmation moments, and marketing. The brand voice and product copy do NOT reference slowness, hanging, napping, or any sloth-related metaphors. The contrast between the soft mascot and the sharp, modern product is deliberate: it gives Slotique warmth without diluting its drive.
+
+
+
+
+
+1.3 Goals of the prototype
+
+
+
+
+
+Demonstrate every screen and flow needed to validate the product end-to-end with stakeholders and user testers.
+
+
+
+
+
+Showcase a distinct visual identity that does not look like a Fresha clone.
+
+
+
+
+
+Be fully clickable across the consumer flow (search → book → confirm) and the core business flows (calendar → checkout → client).
+
+
+
+
+
+Run in a browser at desktop (1440px), tablet (834px), and mobile (390px) sizes; mobile views use mobile-app patterns (tab bars, bottom sheets) rather than a responsive web shrink.
+
+
+
+
+
+1.4 Audiences
+
+
+
+
+
+Consumer (Client) — discovers and books appointments, manages their visits.
+
+
+
+
+
+Owner — runs the salon, manages staff, sees reports, configures the business.
+
+
+
+
+
+Front-desk / Stylist — handles the calendar, checkout, client notes.
+
+
+
+
+
+
+
+
+2. Brand identity
+
+
+
+
+
+2.1 Personality
+
+
+
+
+
+Modern — sharp typography, generous negative space, no decorative clutter.
+
+
+
+
+
+Driven — bold contrast, strong CTAs, momentum in every interaction.
+
+
+
+
+
+Confident — assertive copy, no hedging, no apologetic microcopy.
+
+
+
+
+
+Warm — softened by the mascot and a hint of color, never sterile.
+
+
+
+
+
+2.2 Voice & tone
+
+
+
+Direct, energetic, never corporate. Sentences are short. Verbs lead. Avoid filler ("simply", "easily", "just"). Avoid wellness clichés ("unwind", "pamper", "escape"). Avoid sloth references in copy.
+
+Do
+
+Don't
+
+"Booked. See you Thursday at 4."
+
+"Take your time, we'll be ready when you are 🌿"
+
+"Tonight's the night. 12 spots open."
+
+"Hang out and find your perfect moment"
+
+"Run your day. Pay your team. Grow."
+
+"Slow down and let us simplify your salon"
+
+"Pick a stylist."
+
+"Please select a stylist when you're ready"
+
+
+
+
+
+2.3 Tagline & alternates
+
+
+
+
+
+Primary: "Book the moment. Own the look."
+
+
+
+
+
+Consumer alt: "Your next appointment, in two taps."
+
+
+
+
+
+Business alt: "Run your salon. Grow your name."
+
+
+
+
+
+2.4 Logo system
+
+
+
+
+
+Primary wordmark: "Slotique" set in the display font, weight 700, with a tightly tracked custom "Q" — the descender curls into a stylized hook.
+
+
+
+
+
+App icon: solid INK tile, rounded corners (mobile platform-correct), with a flat geometric baby-sloth silhouette in ELECTRIC.
+
+
+
+
+
+Monogram: "S." used in tight spaces (favicons, avatars).
+
+
+
+
+
+Clear space: minimum half-cap-height padding on all sides.
+
+
+
+
+
+Minimum size: 24px height for wordmark; 16px for app icon.
+
+
+
+
+
+
+
+
+3. Mascot system
+
+
+
+
+
+3.1 Style
+
+
+
+The baby sloth mascot is rendered as a flat, geometric character — built from simple shapes, two-color or three-color maximum. No fur texture, no realistic shading. Think modern editorial illustration (à la Slack's Sasha, Notion's faces, or Duolingo's owl), not children's-book softness.
+
+
+
+
+
+3.2 Character — "Bo"
+
+
+
+
+
+Internal name: Bo. Not used in product copy, only in design files.
+
+
+
+
+
+Personality on-screen: alert, curious, slightly cheeky — never sleepy or drowsy.
+
+
+
+
+
+Eyes are open and bright in every pose.
+
+
+
+
+
+Body proportions: large round head, small body, three visible toes — readable at 32px.
+
+
+
+
+
+3.3 Required poses (10 total)
+
+
+
+
+
+Wave — onboarding welcome, sign-up success.
+
+
+
+
+
+Thumbs-up — booking confirmed, payment successful.
+
+
+
+
+
+Holding scissors — service category icon for hair.
+
+
+
+
+
+Holding nail polish — service category icon for nails.
+
+
+
+
+
+Holding a spa stone — service category icon for spa/massage.
+
+
+
+
+
+Looking through binoculars — empty search results.
+
+
+
+
+
+Holding a clipboard — empty calendar / no bookings.
+
+
+
+
+
+Confused / shrug — error states (404, generic error).
+
+
+
+
+
+Confetti pose — milestone moments (first booking, loyalty tier-up).
+
+
+
+
+
+Headphones / DJ pose — marketing campaigns surface.
+
+
+
+
+
+3.4 Where the mascot appears
+
+
+
+
+
+App icon and favicon.
+
+
+
+
+
+Onboarding (3 screens, mascot in each).
+
+
+
+
+
+Empty states (always — never use a generic icon).
+
+
+
+
+
+Confirmation screens (booking, payment, sign-up).
+
+
+
+
+
+Loading screens longer than 800ms (animated bounce).
+
+
+
+
+
+Error screens (404, 500, network).
+
+
+
+
+
+Marketing site hero and feature cards.
+
+
+
+
+
+3.5 Where the mascot does NOT appear
+
+
+
+
+
+Inside the working calendar, POS, reports, or any task surface — never decorative inside core workflows.
+
+
+
+
+
+Behind text — always sits next to or above text, never as a watermark.
+
+
+
+
+
+In the business platform's data tables, forms, or settings.
+
+
+
+
+
+
+
+
+4. Design tokens
+
+
+
+
+
+4.1 Color
+
+
+
+A high-contrast modern palette: near-black ink on warm off-white paper, with electric coral as the primary action color and violet as the brand accent. Lime is reserved for success and high-attention moments.
+
+Token
+
+Hex
+
+Use
+
+Contrast
+
+Ink
+
+#0A0A0A
+
+Primary text, dark surfaces, app icon background
+
+AAA on Paper
+
+Paper
+
+#FAFAF7
+
+App background
+
+—
+
+Surface
+
+#FFFFFF
+
+Cards, modals, sheets
+
+—
+
+Electric
+
+#FF5A1F
+
+Primary CTA, brand highlights, key links
+
+AA on Paper
+
+Violet
+
+#6C4BFF
+
+Headings accent, focus states, secondary brand
+
+AA on Paper
+
+Lime
+
+#C6F432
+
+Success, milestones, attention pings (sparingly)
+
+AA only on Ink
+
+Graphite
+
+#1F1F23
+
+Dark surfaces, calendar headers
+
+AAA on Paper
+
+Slate
+
+#5A5A66
+
+Secondary text, helper labels
+
+AA on Paper
+
+Fog
+
+#EFEFEC
+
+Borders, dividers, hover backgrounds
+
+—
+
+Warning
+
+#F5A524
+
+Pending, attention
+
+AA on Paper
+
+Danger
+
+#E5484D
+
+Errors, destructive actions
+
+AA on Paper
+
+
+
+
+
+4.2 Typography
+
+
+
+
+
+Display: "Geist" or "Söhne" — modern geometric sans, weights 500/600/700. Used for all headings and the wordmark.
+
+
+
+
+
+Body / UI: "Inter" — weights 400/500/600.
+
+
+
+
+
+Numerals: tabular figures enabled in tables, calendar, prices, and reports.
+
+
+
+
+
+Mono (rare): "JetBrains Mono" for IDs, codes, terminal-style elements.
+
+
+
+
+
+Type scale (px / line-height / weight)
+
+
+
+
+
+Display XL: 64 / 68 / 700  — marketing hero only
+
+
+
+
+
+Display L: 48 / 56 / 700  — landing pages
+
+
+
+
+
+H1: 36 / 44 / 600
+
+
+
+
+
+H2: 28 / 36 / 600
+
+
+
+
+
+H3: 22 / 30 / 600
+
+
+
+
+
+H4: 18 / 26 / 600
+
+
+
+
+
+Body L: 17 / 26 / 400
+
+
+
+
+
+Body: 15 / 22 / 400
+
+
+
+
+
+Small: 13 / 18 / 400
+
+
+
+
+
+Caption: 12 / 16 / 500 — uppercase, tracked +0.04em for labels
+
+
+
+
+
+4.3 Spacing
+
+
+
+4px base. Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. Default card padding 24px. Default gap between sections 64px on desktop, 40px on mobile.
+
+
+
+
+
+4.4 Radius
+
+
+
+
+
+XS 6px — chips, tags
+
+
+
+
+
+S 10px — inputs, small cards
+
+
+
+
+
+M 14px — cards, modals
+
+
+
+
+
+L 20px — feature panels
+
+
+
+
+
+XL 28px — marketing hero blocks
+
+
+
+
+
+Pill 999px — primary buttons, filter chips
+
+
+
+
+
+4.5 Elevation
+
+
+
+
+
+Flat-1: 0 1px 0 rgba(10,10,10,0.06) — subtle dividers
+
+
+
+
+
+Soft-1: 0 2px 8px rgba(10,10,10,0.06)
+
+
+
+
+
+Soft-2: 0 8px 24px rgba(10,10,10,0.08)
+
+
+
+
+
+Pop: 0 24px 48px rgba(10,10,10,0.12) — modals, sheets
+
+
+
+
+
+No glassmorphism, no neumorphism. Real shadows on white surfaces only.
+
+
+
+
+
+4.6 Motion
+
+
+
+
+
+Easing — Standard: cubic-bezier(0.2, 0.8, 0.2, 1). Entrance/exit: cubic-bezier(0.16, 1, 0.3, 1).
+
+
+
+
+
+Durations — Micro 120ms (hover, focus). Short 200ms (button press, toggle). Medium 320ms (sheet, modal). Long 480ms (page transition, calendar swipe).
+
+
+
+
+
+Page transitions: subtle slide + fade, never bounce.
+
+
+
+
+
+Mascot animations: 600–900ms loop, ease-in-out, max 3 keyframes.
+
+
+
+
+
+Reduced-motion: replace all transforms with opacity-only fades; mascot animations freeze.
+
+
+
+
+
+
+
+
+5. Component library
+
+
+
+Every component must ship with these states: default, hover, focus-visible, active/pressed, disabled, loading, error (where applicable). All components support light surface only in v1 (dark mode is post-MVP).
+
+
+
+
+
+5.1 Buttons
+
+
+
+
+
+Primary — Electric fill, white text, pill radius. Sizes: sm 32px, md 40px, lg 48px.
+
+
+
+
+
+Secondary — Ink outline 1.5px, Ink text, transparent fill.
+
+
+
+
+
+Tertiary — Text only, Electric color, underline on hover.
+
+
+
+
+
+Destructive — Danger fill, white text.
+
+
+
+
+
+Icon button — square, 36px or 40px, Fog hover.
+
+
+
+
+
+Loading state — spinner replaces label, button width preserved.
+
+
+
+
+
+Button groups — segmented control variant for view toggles (Day / Week / Month).
+
+
+
+
+
+5.2 Inputs
+
+
+
+
+
+Text input — 44px height, 1.5px Fog border, focus ring Violet 2px with 2px offset, placeholder Slate.
+
+
+
+
+
+Search input — leading magnifier icon, clear button when filled, autocomplete dropdown.
+
+
+
+
+
+Select / Combobox — searchable dropdown, multi-select with chips.
+
+
+
+
+
+Date picker — single date, date range, compact mobile sheet variant.
+
+
+
+
+
+Time slot picker — grid of pill chips, available/unavailable visual states.
+
+
+
+
+
+Phone input — country selector dropdown, formatted live.
+
+
+
+
+
+Password input — show/hide toggle, strength meter on signup.
+
+
+
+
+
+Currency input — leading symbol, two-decimal mask.
+
+
+
+
+
+5.3 Selection controls
+
+
+
+
+
+Checkbox — Ink check on Electric fill when selected, 18px box.
+
+
+
+
+
+Radio — Violet ring with Violet center dot.
+
+
+
+
+
+Toggle — 44×24 pill, Ink off / Electric on, 200ms slide.
+
+
+
+
+
+Slider — Violet track fill, 20px Ink thumb, optional value bubble.
+
+
+
+
+
+5.4 Surfaces
+
+
+
+
+
+Card — 14px radius, Surface fill, Soft-1 shadow, optional hover lift to Soft-2.
+
+
+
+
+
+Modal — center, 480px default width, Pop shadow, scrim rgba(10,10,10,0.4).
+
+
+
+
+
+Drawer — right side, 480px wide, slides in 320ms.
+
+
+
+
+
+Bottom sheet (mobile) — full-width, drag handle, snap points 50% / 90%.
+
+
+
+
+
+Popover — 220px max, Soft-2 shadow, arrow optional.
+
+
+
+
+
+Tooltip — Ink fill, white text, 12px caption size, 200ms delay-in.
+
+
+
+
+
+5.5 Feedback
+
+
+
+
+
+Toast — bottom-center desktop, top mobile, auto-dismiss 4s, swipe-to-dismiss.
+
+
+
+
+
+Banner — full-width, sits below header, dismissible.
+
+
+
+
+
+Inline alert — within forms, Danger or Warning.
+
+
+
+
+
+Empty state — mascot pose + headline + supporting text + primary CTA.
+
+
+
+
+
+Skeleton loader — Fog blocks, shimmer 1.4s loop. Used for cards, lists, calendar.
+
+
+
+
+
+Progress bar — Violet fill, 4px height.
+
+
+
+
+
+Stepper — for multi-step flows (booking).
+
+
+
+
+
+5.6 Navigation
+
+
+
+
+
+Top nav (desktop consumer) — logo left, search center, profile/bookings right.
+
+
+
+
+
+Sidebar (business platform) — fixed 240px, collapsible to 64px icon-only.
+
+
+
+
+
+Tab bar (mobile) — fixed bottom, 5 items max, active in Electric.
+
+
+
+
+
+Breadcrumbs — settings and reports.
+
+
+
+
+
+Tabs — underline style, animated indicator.
+
+
+
+
+
+Segmented control — used for view toggles.
+
+
+
+
+
+5.7 Data display
+
+
+
+
+
+Table — sortable columns, sticky header, row hover Fog, row actions on hover.
+
+
+
+
+
+Stat card — metric, change indicator (up/down with arrow), sparkline optional.
+
+
+
+
+
+Chart — line, bar, donut. Single-color brand variants.
+
+
+
+
+
+Tag / chip / badge — Fog default, contextual colors for status.
+
+
+
+
+
+Avatar — circular, initials fallback on Violet bg with white text. Group up to 4 + overflow count.
+
+
+
+
+
+Rating — 5-star, half-star supported.
+
+
+
+
+
+5.8 Specialized
+
+
+
+
+
+Service card — image, name, duration, price, book button.
+
+
+
+
+
+Business card — hero photo, name, neighborhood, rating, badges, next slot, distance.
+
+
+
+
+
+Appointment block (calendar) — service, client, time, status border, drag handles.
+
+
+
+
+
+Time slot grid — 15-minute increments, scrollable, snap-to.
+
+
+
+
+
+Photo gallery — lightbox, swipe on mobile, keyboard arrows desktop.
+
+
+
+
+
+Map — clustered pins on Mapbox-style base, business cards float above.
+
+
+
+
+
+QR code — for booking check-in.
+
+
+
+
+
+Payment method card — branded card art, last 4 digits.
+
+
+
+
+
+
+
+
+6. Information architecture
+
+
+
+
+
+6.1 Two surfaces
+
+
+
+
+
+slotique.com — consumer marketplace (web + mobile)
+
+
+
+
+
+pro.slotique.com — business platform (web-first, responsive mobile)
+
+
+
+
+
+6.2 Consumer top-level
+
+
+
+
+
+Discover (default home)
+
+
+
+
+
+Search & results
+
+
+
+
+
+Categories
+
+
+
+
+
+Map
+
+
+
+
+
+Bookings
+
+
+
+
+
+Favorites
+
+
+
+
+
+Inbox (messages with businesses)
+
+
+
+
+
+Profile
+
+
+
+
+
+6.3 Business platform top-level
+
+
+
+
+
+Calendar (default landing)
+
+
+
+
+
+Sales (POS, daily sales, refunds)
+
+
+
+
+
+Clients (list, profile, segments)
+
+
+
+
+
+Catalog (services, products, memberships, gift cards, packages)
+
+
+
+
+
+Marketing (campaigns, automations, deals, reviews, referrals)
+
+
+
+
+
+Team (staff, schedules, commissions, time off, permissions)
+
+
+
+
+
+Reports (sales, finances, performance, inventory, marketing)
+
+
+
+
+
+Online (marketplace listing, booking link, integrations, social)
+
+
+
+
+
+Inbox (client messages)
+
+
+
+
+
+Settings (business profile, billing, locations, taxes, policies, forms, notifications)
+
+
+
+
+
+
+
+
+7. Consumer app — all screens
+
+
+
+Every screen below is delivered in three viewports: mobile 390×844 (iPhone), tablet 834×1194 (iPad), desktop 1440×900. Mobile uses a tab bar and bottom sheets; desktop uses a top nav and side panels.
+
+
+
+
+
+7.1 Onboarding (first-run only, 3 screens)
+
+
+
+
+
+Screen 1 — Mascot wave + headline "Book the moment." + Continue.
+
+
+
+
+
+Screen 2 — Permission ask: location ("Find what's near you").
+
+
+
+
+
+Screen 3 — Permission ask: notifications ("Never miss a slot").
+
+
+
+
+
+7.2 Auth
+
+
+
+
+
+Sign in — phone number primary, email secondary, Apple, Google.
+
+
+
+
+
+OTP screen — 6-digit code, auto-advance, resend timer.
+
+
+
+
+
+Sign up — name, phone, email; minimum friction; defer profile photo to later.
+
+
+
+
+
+7.3 Discover (home)
+
+
+
+
+
+Header — location pill (tap to change), profile avatar.
+
+
+
+
+
+Hero search bar — service/business, location, date — large prominent.
+
+
+
+
+
+Mascot moment — small wave + "What are you booking today?"
+
+
+
+
+
+Category chips — horizontal scroll: Hair, Nails, Skin, Massage, Brows & Lashes, Barber, Wellness, Tattoo, Fitness.
+
+
+
+
+
+"Tonight" rail — same-day availability.
+
+
+
+
+
+"Top-rated near you" rail.
+
+
+
+
+
+"Trending" rail — driven by mock popularity.
+
+
+
+
+
+"New on Slotique" rail.
+
+
+
+
+
+Editorial section — curated city collections (e.g., "NYC's best 30-minute manis").
+
+
+
+
+
+Sticky footer (mobile only): tab bar.
+
+
+
+
+
+7.4 Search & results
+
+
+
+
+
+Filters — price ($/$$/$$$), rating (4+, 4.5+), distance, services, availability window, amenities (parking, accessibility, walk-in).
+
+
+
+
+
+Sort — Recommended, Top rated, Nearest, Soonest, Price.
+
+
+
+
+
+List view default; toggle to map view.
+
+
+
+
+
+Map view — pins cluster, tap pin opens preview card, scroll cards horizontally to focus pins.
+
+
+
+
+
+Result card content — business photo, name, neighborhood, rating + count, price tier, top services with prices, next slot pill, distance.
+
+
+
+
+
+Empty state — mascot binoculars, "Nothing matches yet — widen your dates or try another neighborhood."
+
+
+
+
+
+7.5 Business detail page
+
+
+
+
+
+Photo gallery — hero + thumbnail strip; lightbox on tap.
+
+
+
+
+
+Header — name, rating, address, hours (open/closed pill), share, save.
+
+
+
+
+
+Badges — Top Rated, New, Sustainable, Quick Book.
+
+
+
+
+
+Service menu — categorized accordions (Hair, Color, Treatments). Each row: name, duration, price, Book.
+
+
+
+
+
+Team — horizontal cards: photo, name, role, rating, View profile.
+
+
+
+
+
+Reviews — overall stars, breakdown by stars, filter (most recent, with photos), individual reviews with replies.
+
+
+
+
+
+About — description, amenities, languages, certifications.
+
+
+
+
+
+Cancellation policy — collapsible.
+
+
+
+
+
+Map & directions.
+
+
+
+
+
+Mobile sticky bottom — "Book" CTA always visible.
+
+
+
+
+
+7.6 Stylist profile (sub-page)
+
+
+
+
+
+Photo, bio, specialties, services they perform, individual rating, portfolio gallery.
+
+
+
+
+
+"Book with [Name]" CTA.
+
+
+
+
+
+7.7 Booking flow (7 steps, full-screen mobile, modal on desktop)
+
+
+
+
+
+Step 1 — Services. Multi-select with running total in sticky footer. "Add to booking" buttons.
+
+
+
+
+
+Step 2 — Stylist. Cards for each available stylist + "Any available" option.
+
+
+
+
+
+Step 3 — Date. Calendar grid, available days highlighted.
+
+
+
+
+
+Step 4 — Time. Slots as pill chips, grouped Morning/Afternoon/Evening.
+
+
+
+
+
+Step 5 — Review. Summary card, optional notes for stylist, show cancellation policy.
+
+
+
+
+
+Step 6 — Sign in / sign up if not authed.
+
+
+
+
+
+Step 7 — Payment. Deposit if required, saved cards, Apple/Google Pay, total breakdown.
+
+
+
+
+
+Success — full screen, mascot thumbs-up + confetti pose. "You're booked." Add to calendar, share, view booking.
+
+
+
+
+
+7.8 Bookings
+
+
+
+
+
+Tabs — Upcoming, Past, Cancelled.
+
+
+
+
+
+Booking card — business name, service, stylist, date/time, status pill, primary action contextual (Reschedule / Get directions / Rate).
+
+
+
+
+
+Detail view — full breakdown, QR code for check-in, reschedule, cancel, contact business.
+
+
+
+
+
+Empty state — mascot clipboard pose, "No bookings yet. Find your next." + Discover CTA.
+
+
+
+
+
+7.9 Favorites
+
+
+
+
+
+Saved businesses grid.
+
+
+
+
+
+Tap to revisit business detail.
+
+
+
+
+
+Empty state — mascot, "Tap the heart on any business to save it here."
+
+
+
+
+
+7.10 Inbox
+
+
+
+
+
+Conversation list with last message preview and unread dot.
+
+
+
+
+
+Conversation detail — bubble UI, attach photo, send.
+
+
+
+
+
+Booking-attached messages show small booking summary inline.
+
+
+
+
+
+7.11 Profile
+
+
+
+
+
+Personal info — name, photo, phone, email, birthday.
+
+
+
+
+
+Saved payment methods.
+
+
+
+
+
+Notification preferences — push, SMS, email; per category (reminders, marketing, reviews).
+
+
+
+
+
+Loyalty — points balance, tier (Bronze / Silver / Gold), progress to next tier, perks list.
+
+
+
+
+
+Referral — "Give $10, get $10" share sheet.
+
+
+
+
+
+Address book — saved addresses for at-home services.
+
+
+
+
+
+Help & support — FAQ, contact.
+
+
+
+
+
+Legal — terms, privacy.
+
+
+
+
+
+Sign out.
+
+
+
+
+
+7.12 Error & utility screens
+
+
+
+
+
+404 — mascot shrug, "Can't find that page." + Home CTA.
+
+
+
+
+
+Network error — "You're offline. Reconnect to keep going."
+
+
+
+
+
+Maintenance — "Back in a few. We're shipping something."
+
+
+
+
+
+
+
+
+8. Business platform — all screens
+
+
+
+Desktop-first (1440×900). Mobile (390×844) covers the high-frequency tasks: calendar, checkout, client lookup. Tablet (834×1194) is a dense calendar surface.
+
+
+
+
+
+8.1 Onboarding (business)
+
+
+
+
+
+Account creation — owner name, business name, role.
+
+
+
+
+
+Business setup — type, locations, hours, team size.
+
+
+
+
+
+Service setup — pre-fill from category templates, edit prices/durations.
+
+
+
+
+
+Team invite — add staff via email.
+
+
+
+
+
+Checklist home — "Get ready to launch" with 6 setup tasks and progress.
+
+
+
+
+
+8.2 Calendar (default landing)
+
+
+
+
+
+Multi-column staff view — column per stylist, rows are 15-minute increments.
+
+
+
+
+
+View toggle — Day / 3-day / Week / Month.
+
+
+
+
+
+Date strip — horizontal scroll, today highlighted.
+
+
+
+
+
+Top bar — date picker, location switcher, view toggle, filters (staff, service, status), "+ New" primary button.
+
+
+
+
+
+Appointment blocks — rounded 12px, status indicated by left-border color (Violet confirmed, Warning pending deposit, Danger no-show, Slate cancelled, Lime checked-out).
+
+
+
+
+
+Drag-and-drop to reschedule. Resize from bottom edge to extend duration.
+
+
+
+
+
+Click empty slot — quick-create popover with service, client, stylist auto-set.
+
+
+
+
+
+Click appointment — right drawer opens with full detail and actions (Check out, Reschedule, Cancel, Mark no-show, Message client).
+
+
+
+
+
+Conflicts — visual diagonal hatch overlay when bookings overlap.
+
+
+
+
+
+Resources view — toggle to show rooms/equipment as columns instead of staff.
+
+
+
+
+
+Mini-calendar in sidebar for fast date jumps.
+
+
+
+
+
+Mobile — single-staff-day default with horizontal swipe between staff and dates.
+
+
+
+
+
+8.3 New appointment
+
+
+
+
+
+Modal-style form — client (search existing or new), services (multi-select), stylist, date, time, deposit.
+
+
+
+
+
+Client lookup — autocomplete on name/phone/email.
+
+
+
+
+
+New client mini-form inline.
+
+
+
+
+
+Block time — separate flow for breaks, vacations, training.
+
+
+
+
+
+8.4 Sales — POS / Checkout
+
+
+
+
+
+Cart panel left — services, products, memberships, gift cards, add-ons. Subtotal, discounts, tip suggestions, tax, total.
+
+
+
+
+
+Catalog panel right — search, tabs (Services, Products, Memberships, Gift cards), tap to add.
+
+
+
+
+
+Discount — apply percentage or fixed amount, reason field.
+
+
+
+
+
+Tip — preset percentages (15/20/25), custom, no tip.
+
+
+
+
+
+Payment — card terminal (mocked), tap-to-pay, cash, gift card balance, saved card on file, split payment, partial payment.
+
+
+
+
+
+Receipt — email, SMS, print, none.
+
+
+
+
+
+Success — "Paid. $156.00" mascot thumbs-up, next action: book again, return to calendar.
+
+
+
+
+
+8.5 Daily sales summary
+
+
+
+
+
+Top stats — gross, net, transactions count, average ticket.
+
+
+
+
+
+Breakdown by service category, by staff, by payment method.
+
+
+
+
+
+Transactions table with filters.
+
+
+
+
+
+End-of-day close — reconciliation flow.
+
+
+
+
+
+8.6 Clients
+
+
+
+
+
+List — search bar, filters (last visit window, lifetime value, tags, source, no-show flag).
+
+
+
+
+
+Bulk actions — message, tag, export.
+
+
+
+
+
+Client profile — header (photo, name, contact, lifetime value, visits count, tags, marketing consent toggles).
+
+
+
+
+
+Tabs — Overview, Appointments, Sales, Notes, Forms, Photos, Communication.
+
+
+
+
+
+Quick actions — Book, Check out, Message, Add note.
+
+
+
+
+
+Notes — timeline of dated notes from any staff.
+
+
+
+
+
+Forms — completed intake/consent forms.
+
+
+
+
+
+Photos — before/after, with consent flag.
+
+
+
+
+
+8.7 Catalog
+
+
+
+
+
+Services — list grouped by category. Each: name, category, duration, price, online bookable, deposit required, eligible staff, resources.
+
+
+
+
+
+Service editor — full form with images, description, prep time, processing time, finish time.
+
+
+
+
+
+Products — name, SKU, cost, retail, stock, low-stock alert, supplier.
+
+
+
+
+
+Memberships — name, billing cycle, included services count, perks.
+
+
+
+
+
+Gift cards — designs, denominations, sales report.
+
+
+
+
+
+Packages — bundle of services at a discount.
+
+
+
+
+
+8.8 Marketing
+
+
+
+
+
+Dashboard — campaigns sent, revenue attributed, repeat-visit lift, review velocity.
+
+
+
+
+
+Campaign builder — channel (Email / SMS), audience (filter builder: visited in X days, spent over $Y, has tag Z), template gallery, content editor with merge fields, schedule, preview.
+
+
+
+
+
+Templates — Win-back, Birthday, Last-minute openings, Seasonal, New service launch, Referral push.
+
+
+
+
+
+Automations — appointment reminders (email + SMS, configurable timing), no-show prevention (deposit prompt), post-visit thanks, review request, birthday discount, lapsed-client win-back.
+
+
+
+
+
+Deals — flash deals visible on marketplace, with date range and limit.
+
+
+
+
+
+Reviews inbox — list, reply, report, sync to Google toggle.
+
+
+
+
+
+Referrals — config, dashboard, leaderboard.
+
+
+
+
+
+8.9 Team
+
+
+
+
+
+Staff list — photo, role, working hours, services, commission rate, edit.
+
+
+
+
+
+Staff profile — schedule, services, commissions, time off requests.
+
+
+
+
+
+Schedule editor — weekly grid, drag to set shifts, recurring patterns, time off.
+
+
+
+
+
+Commissions — per-staff statement, pay period, export.
+
+
+
+
+
+Permissions — role matrix (Owner / Manager / Stylist / Front-desk).
+
+
+
+
+
+Time off — requests inbox, calendar overlay.
+
+
+
+
+
+8.10 Reports
+
+
+
+
+
+Sales — revenue by service, by staff, by day, by hour heatmap.
+
+
+
+
+
+Finances — payments, refunds, tips, taxes, deposits.
+
+
+
+
+
+Clients — new vs returning, retention curve, lifetime value distribution, churn risk.
+
+
+
+
+
+Inventory — stock on hand, sell-through, low-stock alerts.
+
+
+
+
+
+Marketing — campaign performance, attribution.
+
+
+
+
+
+Performance — staff utilization, occupancy rate, average ticket.
+
+
+
+
+
+All reports — date range filter, compare-to-previous toggle, CSV/PDF export.
+
+
+
+
+
+8.11 Online
+
+
+
+
+
+Marketplace listing editor — photos, description, amenities, hours, booking rules.
+
+
+
+
+
+Booking link — branded URL, embed code for own site, social share buttons.
+
+
+
+
+
+Integrations — Google Business, Meta Pixel, Google Analytics, Mailchimp, Xero/QuickBooks, Zapier (each is a card with Connect button, mocked).
+
+
+
+
+
+Social — Instagram and Facebook booking buttons.
+
+
+
+
+
+8.12 Inbox (business)
+
+
+
+
+
+Same conversational UI as consumer, plus internal notes and templated quick replies.
+
+
+
+
+
+8.13 Settings
+
+
+
+
+
+Business profile — name, type, logo, photos, description, contact.
+
+
+
+
+
+Locations — multi-location list, per-location hours, address.
+
+
+
+
+
+Hours — weekly grid, holiday overrides.
+
+
+
+
+
+Taxes — rates, application rules.
+
+
+
+
+
+Currency — primary currency.
+
+
+
+
+
+Subscription & billing — plan card (Solo / Studio / Salon / Enterprise), invoice history, payment method.
+
+
+
+
+
+Cancellation policy — window, fee, no-show fee.
+
+
+
+
+
+Forms — intake, consent, post-visit. Drag-and-drop builder.
+
+
+
+
+
+Notifications — SMS/email templates editor with merge fields.
+
+
+
+
+
+Receipts — branding, footer, language.
+
+
+
+
+
+Security — sessions, two-factor, audit log.
+
+
+
+
+
+
+
+
+9. Marketing site — all pages
+
+
+
+
+
+Home (consumer-facing) — hero, search, categories, value props, app store badges, press logos.
+
+
+
+
+
+For Business landing — hero, feature grid (Calendar, POS, Marketing, Marketplace, Reports, Team), testimonial carousel, ROI calculator, pricing teaser, FAQ, CTA.
+
+
+
+
+
+Pricing — plan cards (Solo $0, Studio $29, Salon $79, Enterprise contact), feature matrix, FAQ.
+
+
+
+
+
+Features — dedicated page per feature: Calendar, Online booking, POS, Marketing, Reports, Team management.
+
+
+
+
+
+Industries — Salon, Spa, Barber, Nails, Wellness, Tattoo. Each with industry-tailored copy.
+
+
+
+
+
+Customer stories — case studies.
+
+
+
+
+
+Resources — blog, guides, webinars.
+
+
+
+
+
+About — story, team, values, careers.
+
+
+
+
+
+Contact — sales form, support links.
+
+
+
+
+
+Legal — Terms, Privacy, Cookies.
+
+
+
+
+
+
+
+
+10. Interaction & motion specs
+
+
+
+
+
+10.1 Calendar interactions
+
+
+
+
+
+Drag appointment — lifts to Pop shadow, snaps to 15-min grid, ghost preview at drop target.
+
+
+
+
+
+Resize — bottom edge handle, live duration label tooltip.
+
+
+
+
+
+Conflict feedback — diagonal hatch + tooltip "Conflicts with [appt]".
+
+
+
+
+
+Quick-create — fade in 200ms, focus first field automatically.
+
+
+
+
+
+10.2 Booking flow
+
+
+
+
+
+Step transitions — slide left 320ms, breadcrumb fills.
+
+
+
+
+
+Time slot tap — chip scales to 1.05 then settles 200ms.
+
+
+
+
+
+Sticky footer total — number rolls when adding services (digit slot animation).
+
+
+
+
+
+Success screen — confetti burst 1.2s, mascot bounces twice.
+
+
+
+
+
+10.3 Search
+
+
+
+
+
+Autocomplete dropdown — appears 120ms after first keystroke, debounce.
+
+
+
+
+
+Map and list stay synced — hover card highlights pin.
+
+
+
+
+
+Filter chips — toggle 200ms scale-and-fill.
+
+
+
+
+
+10.4 Page transitions (mobile)
+
+
+
+
+
+Push — slide left.
+
+
+
+
+
+Modal — slide up.
+
+
+
+
+
+Tab switch — crossfade 200ms (no slide; tabs feel instant).
+
+
+
+
+
+10.5 Mascot animations
+
+
+
+
+
+Wave — 2 keyframes, 800ms, looped.
+
+
+
+
+
+Bounce (loading) — vertical 8px, 600ms ease-in-out, infinite.
+
+
+
+
+
+Confetti — particles 1.2s, gravity easing, 24 pieces.
+
+
+
+
+
+Thumbs-up — fades in then 200ms scale-bounce.
+
+
+
+
+
+
+
+
+11. Prototype data model (mocked)
+
+
+
+All data lives in browser state and seeded JSON. No backend. Use realistic names and prices in USD.
+
+
+
+
+
+Core entities
+
+
+
+
+
+User — id, name, email, phone, avatarUrl, role (client | owner | stylist | frontdesk), savedPaymentMethods[], loyaltyPoints, tier, favorites[].
+
+
+
+
+
+Business — id, name, slug, category[], heroPhotoUrl, photos[], rating, reviewCount, address, lat/lng, neighborhood, hours, badges[], cancellationPolicy, amenities[].
+
+
+
+
+
+Stylist — id, businessId, name, role, photoUrl, bio, specialties[], rating, services[], schedule, commissionRate.
+
+
+
+
+
+Service — id, businessId, name, category, duration, price, depositRequired, onlineBookable, eligibleStylistIds[], description.
+
+
+
+
+
+Product — id, businessId, name, sku, cost, retail, stock, lowStockThreshold.
+
+
+
+
+
+Appointment — id, businessId, clientId, stylistId, serviceIds[], start, end, status (confirmed | pending | completed | noshow | cancelled), notes, depositPaid, total.
+
+
+
+
+
+Sale — id, businessId, clientId, items[], discount, tip, tax, total, paymentMethod, createdAt.
+
+
+
+
+
+Review — id, businessId, clientId, rating, text, photos[], reply, createdAt.
+
+
+
+
+
+Campaign — id, businessId, channel, audience, content, scheduledAt, status, metrics.
+
+
+
+
+
+Conversation / Message — id, participants[], messages[], lastMessageAt, unread.
+
+
+
+
+
+Seed data scale
+
+
+
+
+
+50 mock businesses across 6 categories in NYC, LA, London, Berlin.
+
+
+
+
+
+3–8 stylists per business.
+
+
+
+
+
+8–25 services per business.
+
+
+
+
+
+Reviews — 10–80 per business with realistic distribution.
+
+
+
+
+
+Client side — 1 logged-in user with 3 upcoming, 12 past, 2 cancelled bookings.
+
+
+
+
+
+Business side — 1 logged-in salon "Edge & Ash" with full week of appointments seeded.
+
+
+
+
+
+
+
+
+12. Microcopy library
+
+
+
+All copy direct, energetic, no hedging. No sloth references in copy.
+
+
+
+
+
+Consumer
+
+
+
+
+
+Search empty: "What are you booking today?"
+
+
+
+
+
+Search no results: "Nothing for those filters. Try widening the dates."
+
+
+
+
+
+Booking confirmed: "You're booked. See you Thursday at 4."
+
+
+
+
+
+Reminder push: "Tomorrow at 4 with Maya. Tap for directions."
+
+
+
+
+
+Reschedule prompt: "Things change. Pick a new time."
+
+
+
+
+
+Cancel confirmation: "Cancel this booking? Cancellation fee may apply."
+
+
+
+
+
+Bookings empty: "No bookings yet. Find your next."
+
+
+
+
+
+Favorites empty: "Tap the heart on any business to save it."
+
+
+
+
+
+Loyalty unlock: "Silver tier unlocked. Free upgrade on your next visit."
+
+
+
+
+
+Business
+
+
+
+
+
+Calendar empty day: "Open day. Send a last-minute deal?"
+
+
+
+
+
+New appointment success: "Booked. Maya, 4 PM Thursday."
+
+
+
+
+
+No-show marked: "Marked as no-show. Send win-back?"
+
+
+
+
+
+POS success: "Paid. $156.00. Print or send receipt?"
+
+
+
+
+
+Onboarding checklist: "Almost ready. 2 of 6 done."
+
+
+
+
+
+Marketing campaign sent: "Live. 1,240 clients getting it now."
+
+
+
+
+
+Low stock alert: "3 products under threshold. Reorder?"
+
+
+
+
+
+Errors
+
+
+
+
+
+Generic: "Something broke. We're on it."
+
+
+
+
+
+Network: "You're offline. Reconnect to keep going."
+
+
+
+
+
+Validation: "Phone number doesn't look right. Check the digits."
+
+
+
+
+
+Payment failed: "Payment didn't go through. Try another card."
+
+
+
+
+
+
+
+
+13. Accessibility requirements
+
+
+
+
+
+WCAG 2.2 AA across all flows.
+
+
+
+
+
+Color contrast verified for every token combination.
+
+
+
+
+
+Focus visible — Violet 2px ring with 2px offset on every interactive element. Never remove the focus indicator.
+
+
+
+
+
+Hit targets — 44×44pt minimum on mobile, 32×32 minimum on desktop dense surfaces (calendar).
+
+
+
+
+
+Keyboard support — full booking flow operable without mouse; calendar navigable via arrow keys; modals trap focus and ESC closes.
+
+
+
+
+
+Screen reader — semantic landmarks, aria-live for toasts and slot updates, descriptive labels for icon-only buttons.
+
+
+
+
+
+Forms — visible labels (no placeholder-as-label), error messages tied to fields, required fields marked clearly.
+
+
+
+
+
+Reduced motion — respects prefers-reduced-motion: replace transforms with opacity-only, freeze mascot.
+
+
+
+
+
+Localization-ready — externalized strings, locale-aware date/time/currency, RTL-safe layouts.
+
+
+
+
+
+Color is never the only signal — status indicated by icon + color + label.
+
+
+
+
+
+
+
+
+14. Responsive breakpoints
+
+
+
+
+
+Mobile — 360–479px. Single column, tab bar, bottom sheets, full-screen booking flow.
+
+
+
+
+
+Mobile L — 480–767px.
+
+
+
+
+
+Tablet — 768–1023px. Two-column where useful, side panels.
+
+
+
+
+
+Desktop — 1024–1439px. Full sidebar (business), three-column search results.
+
+
+
+
+
+Desktop L — 1440px+. Max content width 1280px on marketing site, fluid on app surfaces.
+
+
+
+Each prototype screen is delivered at three reference widths: 390 (mobile), 834 (tablet), 1440 (desktop).
+
+
+
+
+
+
+
+
+15. Prototype build plan & deliverables
+
+
+
+Build the prototype in five phases. Each phase is its own deliverable Claude can produce as artifacts.
+
+
+
+
+
+Phase 1 — Foundations
+
+
+
+
+
+Brand sheet artifact — logo, palette swatches with hex and contrast pairings, type scale, spacing scale, shadow scale.
+
+
+
+
+
+Mascot sheet artifact — all 10 poses on a single page with usage notes.
+
+
+
+
+
+Component library artifact — every component with all states, on a single scrollable page. HTML + Tailwind.
+
+
+
+
+
+Phase 2 — Consumer (mobile + desktop)
+
+
+
+
+
+Onboarding 3 screens.
+
+
+
+
+
+Auth — sign in, OTP, sign up.
+
+
+
+
+
+Discover, Search results (list + map), Business detail, Stylist profile.
+
+
+
+
+
+Booking flow 7 steps + success.
+
+
+
+
+
+Bookings list + detail, Favorites, Inbox + thread, Profile + sub-screens.
+
+
+
+
+
+Error screens (404, network, maintenance).
+
+
+
+
+
+Phase 3 — Business platform (desktop primary, mobile secondary)
+
+
+
+
+
+Onboarding checklist + setup screens.
+
+
+
+
+
+Calendar (Day, Week, Month, Resources views) + appointment drawer + new appointment modal.
+
+
+
+
+
+POS checkout flow + daily sales + transaction detail.
+
+
+
+
+
+Clients list + profile (all tabs).
+
+
+
+
+
+Catalog — services list + editor, products, memberships, gift cards, packages.
+
+
+
+
+
+Marketing — dashboard, campaign builder, automations, deals, reviews inbox, referrals.
+
+
+
+
+
+Team — staff list, profile, schedule editor, commissions, permissions, time off.
+
+
+
+
+
+Reports — each report category with filters and charts.
+
+
+
+
+
+Online — listing editor, booking link, integrations grid, social.
+
+
+
+
+
+Inbox (business).
+
+
+
+
+
+Settings — every section listed in 8.13.
+
+
+
+
+
+Phase 4 — Marketing site
+
+
+
+
+
+Home, For Business, Pricing, Features (per-feature pages), Industries (per-industry pages), Customer stories, Resources, About, Contact, Legal.
+
+
+
+
+
+Phase 5 — Wire it up
+
+
+
+
+
+Click-through wiring across the consumer happy path: Discover → Search → Business → Book → Confirm → Bookings.
+
+
+
+
+
+Click-through wiring across the business happy path: Calendar → Appointment → Checkout → Daily sales.
+
+
+
+
+
+Mocked sign-in (any phone + 123456 OTP).
+
+
+
+
+
+State persisted in localStorage so the prototype feels continuous between sessions.
+
+
+
+
+
+Format & technical guardrails
+
+
+
+
+
+Each screen as a self-contained HTML artifact using Tailwind, real Inter + Geist fonts via Google Fonts CDN, inline SVG mascot poses, design tokens from Section 4 as CSS variables.
+
+
+
+
+
+Use real-feeling content — sample salon names ("Edge & Ash", "North Shore Nails", "Hueman Studio"), plausible USD prices, realistic stylist names. No Lorem Ipsum.
+
+
+
+
+
+Mobile artifacts at 390px, tablet 834px, desktop 1440px — each centered with Paper background.
+
+
+
+
+
+Storage: in-memory React state for session, optional localStorage for cross-session continuity. No browser localStorage in artifacts that are run inside Claude.ai (per Claude artifact constraints) — use React state and a reset button instead.
+
+
+
+
+
+
+
+
+16. Out of scope (for the prototype)
+
+
+
+
+
+Real backend, database, or APIs — all data mocked.
+
+
+
+
+
+Real authentication — mocked OTP only.
+
+
+
+
+
+Real payments — Stripe-style UI only, no charges.
+
+
+
+
+
+Multi-language localization — English only.
+
+
+
+
+
+Native iOS/Android shells — responsive web only, but with mobile-app patterns.
+
+
+
+
+
+Dark mode — light surface only in v1.
+
+
+
+
+
+Admin tooling for Slotique's own staff.
+
+
+
+
+
+Email/SMS sending — preview only.
+
+
+
+— end of specification —
+
+
+
+
+

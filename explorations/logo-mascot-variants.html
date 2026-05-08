@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Slotique — Logo &amp; Mascot Variants</title>
+<meta name="viewport" content="width=1440" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { background: #f0eee9; }
+  .hint {
+    position: fixed; left: 24px; top: 24px; z-index: 100;
+    background: #fff; border: 1px solid var(--fog); border-radius: var(--r-md);
+    padding: 12px 16px; box-shadow: var(--sh-soft1);
+    font-size: 12px; color: var(--slate);
+  }
+  .hint b { color: var(--ink); }
+  .hint .row { display: flex; gap: 12px; align-items: center; margin-top: 6px; }
+
+  /* ===== Logo card chrome ===== */
+  .logo-frame {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    background: #fff;
+  }
+  .logo-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 28px;
+    position: relative;
+  }
+  .logo-meta {
+    border-top: 1px solid var(--fog);
+    padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .logo-meta .name { font-family: var(--font-display); font-size: 14px; font-weight: 600; }
+  .logo-meta .desc { font-size: 11px; color: var(--slate); line-height: 1.45; }
+  .logo-meta .tokens {
+    margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 10px; color: var(--slate);
+  }
+  .logo-meta .tok {
+    display: inline-flex; gap: 4px; align-items: center;
+    padding: 2px 6px; background: var(--fog); border-radius: 4px;
+  }
+  .logo-meta .tok i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ===== VARIANT 1 — VIP / luxe ===== */
+  .luxe-stage { background: #0E0F12; color: #EAE2D2; }
+  .luxe-stage::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 60%, rgba(196,164,109,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .luxe-mark { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .luxe-rule { width: 36px; height: 1px; background: linear-gradient(90deg, transparent, #C4A46D, transparent); }
+  .luxe-monogram {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 1px solid #C4A46D;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .luxe-monogram::before {
+    content: ''; position: absolute; inset: 4px; border-radius: 50%;
+    border: 1px solid rgba(196,164,109,0.35);
+  }
+  .luxe-monogram span {
+    font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+    font-style: italic; font-weight: 500; font-size: 38px;
+    color: #C4A46D; line-height: 1;
+    margin-top: -2px;
+  }
+  .luxe-wordmark {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: 38px; letter-spacing: 0.18em;
+    color: #EAE2D2; line-height: 1;
+    text-transform: uppercase;
+  }
+  .luxe-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 12px; letter-spacing: 0.32em;
+    color: #C4A46D; text-transform: uppercase;
+  }
+
+  /* ===== VARIANT 2 — Modern / youth ===== */
+  .youth-stage { background: linear-gradient(135deg, #FF5A1F 0%, #FF7A3D 100%); color: #fff; }
+  .youth-stage::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.18), transparent 28%),
+      radial-gradient(circle at 88% 82%, rgba(198,244,50,0.4), transparent 30%);
+    pointer-events: none;
+  }
+  .youth-mark { display: flex; align-items: center; gap: 14px; position: relative; }
+  .youth-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: #0A0A0A; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  .youth-icon .dot { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #C6F432; border: 2px solid #FF5A1F; }
+  .youth-icon span {
+    font-family: 'Space Grotesk', 'Geist', sans-serif;
+    font-weight: 700; font-size: 32px; color: #fff; line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .youth-wordmark {
+    font-family: 'Space Grotesk', 'Geist', sans-serif;
+    font-weight: 700; font-size: 44px; letter-spacing: -0.04em;
+    color: #fff; line-height: 1;
+  }
+  .youth-wordmark .accent { color: #C6F432; }
+
+  /* ===== VARIANT 3 — Creative / designer ===== */
+  .creative-stage { background: #FAFAF7; }
+  .creative-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .creative-row { display: flex; align-items: flex-end; gap: 0; }
+  .creative-letters {
+    font-family: 'Geist', 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 56px; letter-spacing: -0.045em;
+    color: #0A0A0A; line-height: 0.9;
+    display: inline-flex; align-items: flex-end;
+  }
+  .creative-letters .o-circle {
+    display: inline-block; width: 38px; height: 38px;
+    border: 6px solid #0A0A0A; border-radius: 50%;
+    margin: 0 1px 4px;
+    position: relative;
+    background:
+      conic-gradient(from 90deg, #FF5A1F 0 25%, transparent 25% 100%);
+  }
+  .creative-letters .q-tail {
+    position: relative; display: inline-block;
+  }
+  .creative-letters .q-tail::after {
+    content: ''; position: absolute;
+    left: 60%; bottom: -6px;
+    width: 18px; height: 18px;
+    border-bottom: 4px solid #6C4BFF;
+    border-right: 4px solid #6C4BFF;
+    border-bottom-right-radius: 14px;
+    transform: rotate(20deg);
+  }
+  .creative-tag {
+    font-family: 'DM Mono', 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #5A5A66;
+    padding: 4px 0;
+    border-top: 1px dashed #DDDDD7;
+    align-self: stretch;
+    margin-top: 4px;
+  }
+  .creative-stage::before {
+    content: '01 · 02 · 03'; position: absolute;
+    top: 16px; right: 18px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: #DDDDD7; letter-spacing: 0.18em;
+  }
+  .creative-stage::after {
+    content: '×'; position: absolute;
+    bottom: 14px; left: 18px;
+    font-family: 'DM Mono', monospace; font-size: 18px;
+    color: #C6F432;
+  }
+
+  /* ===== Mascot card chrome ===== */
+  .mascot-frame {
+    width: 100%; height: 100%; background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .mascot-stage {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .mascot-meta {
+    border-top: 1px solid var(--fog); padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .mascot-meta .name { font-family: var(--font-display); font-size: 14px; font-weight: 600; }
+  .mascot-meta .desc { font-size: 11px; color: var(--slate); line-height: 1.45; }
+
+  /* mascot 1 — luxe */
+  .m1-stage { background: radial-gradient(ellipse at center, #1B1C20 0%, #0E0F12 100%); }
+  .m1-pedestal {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    width: 220px; height: 8px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(196,164,109,0.4), transparent 70%);
+    filter: blur(4px);
+  }
+
+  /* mascot 2 — youth */
+  .m2-stage { background: #C6F432; position: relative; overflow: hidden; }
+  .m2-stage::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,90,31,0.18), transparent 28%),
+      radial-gradient(circle at 80% 75%, rgba(108,75,255,0.18), transparent 32%);
+  }
+  .m2-burst {
+    position: absolute; top: 18px; right: 18px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px;
+    color: #0A0A0A; padding: 6px 10px; background: #fff; border-radius: 999px;
+    transform: rotate(8deg);
+    border: 2px solid #0A0A0A;
+  }
+
+  /* mascot 3 — creative */
+  .m3-stage { background: #FAFAF7; }
+  .m3-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(10,10,10,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,10,10,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .m3-tag {
+    position: absolute; left: 18px; top: 18px;
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+    color: #5A5A66; text-transform: uppercase;
+  }
+  .m3-tag b { color: #FF5A1F; }
+  .m3-callout {
+    position: absolute; right: 14px; bottom: 14px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: #5A5A66; line-height: 1.4;
+    text-align: right;
+    border-right: 2px solid #6C4BFF; padding-right: 8px;
+  }
+
+  /* ── Mascot SVG common helpers ── */
+  .nail-glow { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.18)); }
+</style>
+</head>
+<body data-screen-label="Logo & Mascot Variants">
+
+<div class="hint">
+  <b>Slotique — logo + mascot variants</b>
+  <div class="row" style="color: var(--slate);">3 logo directions · 3 mascot directions</div>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../design-canvas.jsx"></script>
+
+<script type="text/babel">
+// ============================================================
+// LOGO VARIANTS (rendered as React for cleaner composition)
+// ============================================================
+
+function LogoLuxe() {
+  return (
+    <div className="logo-frame">
+      <div className="logo-stage luxe-stage">
+        <div className="luxe-mark">
+          <div className="luxe-monogram"><span>S</span></div>
+          <div className="luxe-rule"></div>
+          <div className="luxe-wordmark">Slotique</div>
+          <div className="luxe-tag">Maison de Beauté · Est. 2026</div>
+        </div>
+      </div>
+      <div className="logo-meta">
+        <div className="name">01 · Maison Slotique</div>
+        <div className="desc">Serif italics, gilt monogram, hairline rule. For VIP &amp; luxury salons — couture suites, hotel spas, members-only studios.</div>
+        <div className="tokens">
+          <span className="tok"><i style={{ background: '#0E0F12' }}></i>Onyx</span>
+          <span className="tok"><i style={{ background: '#C4A46D' }}></i>Champagne</span>
+          <span className="tok"><i style={{ background: '#EAE2D2' }}></i>Cream</span>
+          <span className="tok">Playfair · 500</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LogoYouth() {
+  return (
+    <div className="logo-frame">
+      <div className="logo-stage youth-stage">
+        <div className="youth-mark">
+          <div className="youth-icon"><span>S</span><div className="dot"></div></div>
+          <div className="youth-wordmark">slotique<span className="accent">.</span></div>
+        </div>
+      </div>
+      <div className="logo-meta">
+        <div className="name">02 · slotique. (lowercase)</div>
+        <div className="desc">Bold geometric sans, lowercase, rounded chip icon, lime "online" dot. Built for TikTok-native brows, nails &amp; gen-Z self-care studios.</div>
+        <div className="tokens">
+          <span className="tok"><i style={{ background: '#FF5A1F' }}></i>Electric</span>
+          <span className="tok"><i style={{ background: '#0A0A0A' }}></i>Ink</span>
+          <span className="tok"><i style={{ background: '#C6F432' }}></i>Lime</span>
+          <span className="tok">Space Grotesk · 700</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LogoCreative() {
+  return (
+    <div className="logo-frame">
+      <div className="logo-stage creative-stage">
+        <div className="creative-mark">
+          <div className="creative-row">
+            <span className="creative-letters">
+              SL
+              <span className="o-circle" aria-hidden="true"></span>
+              T
+              <span className="q-tail">IQUE</span>
+            </span>
+          </div>
+          <div className="creative-tag">a booking studio · for studios</div>
+        </div>
+      </div>
+      <div className="logo-meta">
+        <div className="name">03 · Slot · Studio</div>
+        <div className="desc">Letterform play: the <b>O</b> becomes a clock dial (a booked slot), the <b>Q</b> tail extends as a hooked underline. For independent designer-led salons.</div>
+        <div className="tokens">
+          <span className="tok"><i style={{ background: '#0A0A0A' }}></i>Ink</span>
+          <span className="tok"><i style={{ background: '#FF5A1F' }}></i>Electric</span>
+          <span className="tok"><i style={{ background: '#6C4BFF' }}></i>Violet</span>
+          <span className="tok">Geist · 700</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// MASCOT VARIANTS — sloth with nails
+// ============================================================
+
+// Shared: little face details
+function Eye({ cx, cy, r = 2.4, dark = '#1A1410' }) {
+  return <circle cx={cx} cy={cy} r={r} fill={dark} />;
+}
+
+// ── 1. Maison: refined sloth with manicured talons in champagne ──
+function MascotLuxe() {
+  // Color: cream fur, deep brown mask, champagne nails
+  const fur = '#E6D8C4';
+  const furShadow = '#C8B79D';
+  const mask = '#3A2A1F';
+  const nail = '#C4A46D';
+  return (
+    <div className="mascot-frame">
+      <div className="mascot-stage m1-stage">
+        <div className="m1-pedestal"></div>
+        <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
+          <defs>
+            <radialGradient id="luxeBody" cx="50%" cy="38%" r="64%">
+              <stop offset="0%" stopColor="#F3E8D4" />
+              <stop offset="100%" stopColor={furShadow} />
+            </radialGradient>
+            <linearGradient id="luxeNail" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#E8D4A7" />
+              <stop offset="100%" stopColor="#A8884F" />
+            </linearGradient>
+          </defs>
+          {/* head */}
+          <ellipse cx="120" cy="108" rx="78" ry="70" fill="url(#luxeBody)" />
+          {/* mask */}
+          <path d="M62 100 Q120 78 178 100 Q176 124 158 130 L82 130 Q64 124 62 100z" fill={mask} opacity="0.85" />
+          <ellipse cx="120" cy="118" rx="36" ry="28" fill={fur} />
+          {/* eyes */}
+          <Eye cx={104} cy={108} r={3.6} dark="#0E0F12" />
+          <Eye cx={136} cy={108} r={3.6} dark="#0E0F12" />
+          <circle cx="105" cy="106.5" r="1.1" fill="#fff" opacity="0.9" />
+          <circle cx="137" cy="106.5" r="1.1" fill="#fff" opacity="0.9" />
+          {/* nose */}
+          <path d="M116 122 Q120 118 124 122 Q123 126 120 127 Q117 126 116 122z" fill="#1A1410" />
+          {/* serene mouth */}
+          <path d="M114 130 Q120 134 126 130" stroke="#1A1410" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+          {/* hand presented forward — manicure pose */}
+          <g transform="translate(118 150) rotate(-8)">
+            {/* arm */}
+            <path d="M-8 0 Q-30 30 -10 56 Q26 64 50 38 Q40 6 18 -2 Z" fill="url(#luxeBody)" stroke={furShadow} strokeWidth="0.6" />
+            {/* palm/back of hand top */}
+            <ellipse cx="22" cy="22" rx="22" ry="14" fill={fur} />
+            {/* 4 talons with nail polish */}
+            {[0,1,2,3].map(i => {
+              const ang = -38 + i * 18;
+              const rad = ang * Math.PI / 180;
+              const x = 22 + Math.cos(rad) * 22;
+              const y = 22 + Math.sin(rad) * 22;
+              return (
+                <g key={i} transform={`translate(${x} ${y}) rotate(${ang + 90})`} className="nail-glow">
+                  <path d="M-4 0 Q-4 -14 0 -16 Q4 -14 4 0 Z" fill={furShadow} />
+                  <path d="M-3 -3 Q-3 -13 0 -15 Q3 -13 3 -3 Z" fill="url(#luxeNail)" />
+                  <path d="M-1.5 -10 Q0 -12 1.5 -10" stroke="#fff" strokeWidth="0.6" fill="none" opacity="0.7" />
+                </g>
+              );
+            })}
+          </g>
+          {/* small champagne crown / tilaka above head */}
+          <path d="M118 38 L120 30 L122 38 Z" fill={nail} />
+          <circle cx="120" cy="40" r="1.6" fill={nail} />
+        </svg>
+      </div>
+      <div className="mascot-meta">
+        <div className="name">01 · Maison Bo</div>
+        <div className="desc">Refined two-tone sloth, deep brown mask, champagne nail polish on three claws. Painted as if presenting a fresh manicure. Gilded accent above the brow.</div>
+      </div>
+    </div>
+  );
+}
+
+// ── 2. Youth: bold flat sloth with neon nails on lime ──
+function MascotYouth() {
+  const fur = '#0A0A0A';
+  const face = '#FFE2C5';
+  const nail = '#FF5A1F';
+  const nail2 = '#6C4BFF';
+  return (
+    <div className="mascot-frame">
+      <div className="mascot-stage m2-stage">
+        <div className="m2-burst">just got my nails done ✨</div>
+        <svg viewBox="0 0 240 240" width="210" height="210" aria-hidden="true">
+          {/* round head */}
+          <circle cx="120" cy="102" r="74" fill={fur} />
+          {/* face plate */}
+          <ellipse cx="120" cy="112" rx="50" ry="42" fill={face} />
+          {/* eyes — big chunky */}
+          <circle cx="100" cy="100" r="9" fill="#fff" />
+          <circle cx="140" cy="100" r="9" fill="#fff" />
+          <circle cx="100" cy="100" r="5" fill={fur} />
+          <circle cx="140" cy="100" r="5" fill={fur} />
+          <circle cx="102" cy="98" r="1.8" fill="#fff" />
+          <circle cx="142" cy="98" r="1.8" fill="#fff" />
+          {/* cheeks */}
+          <circle cx="86" cy="118" r="6" fill="#FF5A1F" opacity="0.4" />
+          <circle cx="154" cy="118" r="6" fill="#FF5A1F" opacity="0.4" />
+          {/* mouth — open smile */}
+          <path d="M110 128 Q120 142 130 128 Q120 134 110 128z" fill="#3a1a1a" />
+          <rect x="116" y="129" width="3" height="4" fill="#fff" />
+          <rect x="121" y="129" width="3" height="4" fill="#fff" />
+          {/* hand peace-sign / showing nails */}
+          <g transform="translate(58 178)">
+            {/* arm */}
+            <ellipse cx="14" cy="0" rx="20" ry="14" fill={fur} />
+            {/* hand */}
+            <ellipse cx="0" cy="-6" rx="22" ry="18" fill={fur} />
+            {/* 5 fingers fan upward */}
+            {[
+              { ang: -78, len: 28, color: nail },
+              { ang: -55, len: 32, color: '#C6F432' },
+              { ang: -30, len: 34, color: nail2 },
+              { ang: -8, len: 30, color: '#FF5A1F' },
+              { ang: 18, len: 24, color: '#fff' },
+            ].map((f, i) => {
+              const r = f.ang * Math.PI / 180;
+              const x = Math.cos(r) * 4;
+              const y = Math.sin(r) * 4;
+              return (
+                <g key={i} transform={`translate(${x} ${y - 6}) rotate(${f.ang + 90})`}>
+                  <rect x="-5" y={-f.len} width="10" height={f.len + 4} rx="5" fill={fur} />
+                  <ellipse cx="0" cy={-f.len + 2} rx="5" ry="7" fill={f.color} stroke="#0A0A0A" strokeWidth="1.5" />
+                  <path d={`M-2 ${-f.len + 1} Q0 ${-f.len - 1} 2 ${-f.len + 1}`} stroke="#fff" strokeWidth="0.8" fill="none" opacity="0.6" />
+                </g>
+              );
+            })}
+          </g>
+        </svg>
+      </div>
+      <div className="mascot-meta">
+        <div className="name">02 · Bo, but make it gen-Z</div>
+        <div className="desc">All-black silhouette, peach face, oversized eyes. Five fingers fanned up, each nail painted a different brand color. Reads at any size, screenshot-ready.</div>
+      </div>
+    </div>
+  );
+}
+
+// ── 3. Creative: linework sloth, nails as design swatches ──
+function MascotCreative() {
+  const ink = '#0A0A0A';
+  const skin = '#FAFAF7';
+  return (
+    <div className="mascot-frame">
+      <div className="mascot-stage m3-stage">
+        <div className="m3-grid"></div>
+        <div className="m3-tag"><b>FIG.03</b> · Bo, hand study</div>
+        <div className="m3-callout">5 swatches<br/>= 1 manicure</div>
+        <svg viewBox="0 0 260 260" width="220" height="220" style={{ position: 'relative' }} aria-hidden="true">
+          {/* outline-only head */}
+          <circle cx="130" cy="110" r="72" fill={skin} stroke={ink} strokeWidth="2.5" />
+          {/* mask as line drawing */}
+          <path d="M68 108 Q130 86 192 108" stroke={ink} strokeWidth="2" fill="none" />
+          <path d="M88 124 Q130 112 172 124" stroke={ink} strokeWidth="1.5" fill="none" opacity="0.5" />
+          {/* eyes */}
+          <circle cx="112" cy="110" r="4" fill={ink} />
+          <circle cx="148" cy="110" r="4" fill={ink} />
+          {/* serene smile */}
+          <path d="M120 132 Q130 138 140 132" stroke={ink} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* tiny nose */}
+          <path d="M126 122 L130 126 L134 122" stroke={ink} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          {/* hand: line-drawn, 3 talons each painted as a swatch */}
+          <g transform="translate(150 170) rotate(8)">
+            <path d="M0 0 Q-18 26 4 50 Q34 56 56 36 Q52 8 32 -2 Z"
+                  fill={skin} stroke={ink} strokeWidth="2.2" />
+            {/* 3 talons */}
+            {[
+              { x: 12, y: 50, color: '#FF5A1F', label: '01' },
+              { x: 30, y: 56, color: '#6C4BFF', label: '02' },
+              { x: 48, y: 50, color: '#C6F432', label: '03' },
+            ].map((t, i) => (
+              <g key={i} transform={`translate(${t.x} ${t.y})`}>
+                <path d="M-5 0 Q-5 14 0 18 Q5 14 5 0 Z" fill={t.color} stroke={ink} strokeWidth="1.8" />
+                <text x="0" y="11" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="6" fill={ink}>{t.label}</text>
+              </g>
+            ))}
+            {/* gesture line */}
+            <path d="M-22 -8 Q-30 -16 -36 -10" stroke={ink} strokeWidth="1.4" fill="none" strokeDasharray="3 3" />
+          </g>
+          {/* annotation arrow */}
+          <path d="M212 178 L232 198" stroke={ink} strokeWidth="1.2" />
+          <path d="M226 196 L232 198 L230 192" stroke={ink} strokeWidth="1.2" fill="none" />
+        </svg>
+      </div>
+      <div className="mascot-meta">
+        <div className="name">03 · Bo, hand study (Fig.03)</div>
+        <div className="desc">Outline-only construction drawing on a grid. Three talons act as numbered color swatches — the manicure is a tiny design palette. Editorial / studio voice.</div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// Canvas
+// ============================================================
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="logos" title="Logo variants" subtitle="Three directions — pick a tone of voice">
+        <DCArtboard id="luxe" label="01 · Maison · VIP &amp; luxe" width={420} height={420}>
+          <LogoLuxe />
+        </DCArtboard>
+        <DCArtboard id="youth" label="02 · slotique. · modern, gen-Z" width={420} height={420}>
+          <LogoYouth />
+        </DCArtboard>
+        <DCArtboard id="creative" label="03 · Slot·Studio · creative, designer" width={420} height={420}>
+          <LogoCreative />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="mascots" title="Mascot variants — sloth with nails" subtitle="Each pairs naturally with a logo direction, but mix freely">
+        <DCArtboard id="m-luxe" label="01 · Maison Bo" width={420} height={460}>
+          <MascotLuxe />
+        </DCArtboard>
+        <DCArtboard id="m-youth" label="02 · Bo, gen-Z" width={420} height={460}>
+          <MascotYouth />
+        </DCArtboard>
+        <DCArtboard id="m-creative" label="03 · Bo, hand study" width={420} height={460}>
+          <MascotCreative />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
