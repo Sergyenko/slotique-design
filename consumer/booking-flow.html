@@ -80,11 +80,11 @@
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="border: 1.5px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
               <div><div style="font-weight: 600;">Signature cut + style</div><div style="font-size: 12px; color: var(--slate);">60 min</div></div>
-              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">$85</span><span class="radio on"></span></div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">£65</span><span class="radio on"></span></div>
             </div>
             <div style="border: 1px solid var(--fog); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
               <div><div style="font-weight: 600;">Balayage</div><div style="font-size: 12px; color: var(--slate);">2.5h</div></div>
-              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">$260</span><span class="radio"></span></div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-display); font-weight: 700;">£195</span><span class="radio"></span></div>
             </div>
             <div style="border: 1px solid var(--fog); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
               <div><div style="font-weight: 600;">Gloss + treatment</div><div style="font-size: 12px; color: var(--slate);">75 min</div></div>
@@ -143,7 +143,7 @@
         <div class="step-card">
           <h3 class="t-h4" style="margin: 0 0 12px;">Your details</h3>
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <div class="field"><label class="field-label">Phone</label><input class="input" value="(347) 555-0142" /></div>
+            <div class="field"><label class="field-label">Phone</label><input class="input" value="020 7946-0142" /></div>
             <div class="field"><label class="field-label">Notes for stylist <span style="color: var(--slate); font-weight: 400;">(optional)</span></label><textarea class="input" style="min-height: 64px; padding: 12px 14px; resize: none; font-family: inherit;">First time here. Going for a long bob with curtain bangs.</textarea></div>
             <div style="display: flex; gap: 12px; align-items: center;"><span class="checkbox on"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6 L5 9 L10 3" stroke-linecap="round"/></svg></span><span style="font-size: 13px;">Text me reminders 24h + 1h before</span></div>
           </div>
@@ -154,7 +154,7 @@
         <div class="step-num">06 · Confirm</div>
         <div class="step-card">
           <h3 class="t-h4" style="margin: 0 0 12px;">Review & pay</h3>
-          <div class="summary-row"><span>Signature cut + style</span><span>$85.00</span></div>
+          <div class="summary-row"><span>Signature cut + style</span><span>£65.00</span></div>
           <div class="summary-row"><span>With Marisol Reyes</span><span style="color: var(--slate);">—</span></div>
           <div class="summary-row"><span>Thu, Mar 13 · 4:00 PM</span><span style="color: var(--slate);">60 min</span></div>
           <div class="summary-row" style="color: var(--slate);"><span>Service fee</span><span>$2.50</span></div>
@@ -210,8 +210,8 @@
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Pick a service</h2>
           {[
-            ['Signature cut + style', '60 min', '$85', true],
-            ['Balayage', '2.5h', '$260', false],
+            ['Signature cut + style', '60 min', '£65', true],
+            ['Balayage', '2.5h', '£195', false],
             ['Gloss + treatment', '75 min', '$145', false],
             ['Trim', '30 min', '$45', false],
           ].map(([name, dur, price, sel]) => (
@@ -287,7 +287,7 @@
         <div>
           <h2 className="t-h2" style={{ margin: '0 0 12px', fontSize: 26 }}>Your details</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="field"><label className="field-label">Phone</label><input className="input" defaultValue="(347) 555-0142" /></div>
+            <div className="field"><label className="field-label">Phone</label><input className="input" defaultValue="020 7946-0142" /></div>
             <div className="field"><label className="field-label">Notes <span style={{ color: 'var(--slate)', fontWeight: 400 }}>(optional)</span></label><textarea className="input" style={{ minHeight: 80, padding: '12px 14px', resize: 'none', fontFamily: 'inherit' }} defaultValue="First time here. Long bob, curtain bangs." /></div>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="checkbox on"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M2 6 L5 9 L10 3" strokeLinecap="round"/></svg></span><span style={{ fontSize: 13 }}>Text me reminders 24h + 1h before</span></div>
           </div>
@@ -299,7 +299,7 @@
         <div>
           <h2 className="t-h2" style={{ margin: '0 0 16px', fontSize: 26 }}>Review</h2>
           <div style={{ background: 'var(--surface)', border: '1px solid var(--fog)', borderRadius: 14, padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="summary-row"><span>Signature cut + style</span><span>$85.00</span></div>
+            <div className="summary-row"><span>Signature cut + style</span><span>£65.00</span></div>
             <div className="summary-row"><span style={{ color: 'var(--slate)' }}>With Marisol Reyes</span><span style={{ color: 'var(--slate)' }}>—</span></div>
             <div className="summary-row"><span style={{ color: 'var(--slate)' }}>Thu, Mar 13 · 4:00 PM</span><span style={{ color: 'var(--slate)' }}>60 min</span></div>
             <div className="summary-row" style={{ color: 'var(--slate)' }}><span>Service fee</span><span>$2.50</span></div>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Slotique — App Icons</title>
+<meta name="viewport" content="width=1440" />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  body { padding: 64px 80px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; }
+  .topnav a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .topnav a:hover { color: var(--electric); }
+
+  section { display: flex; flex-direction: column; gap: 24px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fog); padding-bottom: 16px; }
+  .section-head .num { font-family: var(--font-mono); font-size: 13px; color: var(--slate); }
+  .section-head .desc { color: var(--slate); font-size: 14px; }
+
+  /* Hero — App Store icon */
+  .hero { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; padding: 56px; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-lg); }
+  .hero-icon { width: 320px; height: 320px; border-radius: 22%; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(10,10,10,0.25), 0 12px 24px -12px rgba(10,10,10,0.18); }
+  .hero-icon img { width: 100%; height: 100%; display: block; }
+  .hero h1 { font-family: var(--font-display); font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .hero p { color: var(--slate); font-size: 16px; line-height: 1.55; max-width: 540px; margin: 0 0 24px; }
+  .hero-meta { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+  .hero-meta b { display: block; color: var(--ink); font-family: var(--font-body); font-size: 14px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; }
+
+  /* Icon cards */
+  .grid { display: grid; gap: 16px; }
+  .icon-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .icon-card .tile { background: var(--fog); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .icon-card .tile img { display: block; image-rendering: -webkit-optimize-contrast; }
+  .icon-meta { display: flex; flex-direction: column; gap: 2px; }
+  .icon-name { font-size: 13px; font-weight: 600; }
+  .icon-spec { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .icon-use { font-size: 11px; color: var(--slate); margin-top: 2px; }
+
+  /* Variants strip */
+  .variants-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .variant-card { background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .variant-tile { aspect-ratio: 1; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .variant-tile img { width: 100%; height: 100%; border-radius: 22%; box-shadow: 0 12px 24px -10px rgba(10,10,10,0.18), 0 4px 8px -4px rgba(10,10,10,0.12); }
+  .variant-meta { display: flex; flex-direction: column; gap: 2px; }
+  .variant-name { font-weight: 600; font-size: 15px; }
+  .variant-spec { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .variant-path { font-family: var(--font-mono); font-size: 11px; color: var(--electric); }
+
+  /* Web row — show favicon at actual rendered sizes */
+  .actual-row { display: flex; align-items: flex-end; gap: 48px; padding: 32px 40px; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); }
+  .actual-row .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .actual-row .col .label { font-family: var(--font-mono); font-size: 11px; color: var(--slate); }
+  .actual-row .col img { display: block; }
+
+  /* Tab preview — mock browser tab with our favicon */
+  .tab-preview { display: flex; flex-direction: column; gap: 12px; }
+  .tab-bar { background: #ECECEC; border-radius: 12px 12px 0 0; padding: 8px 8px 0; display: flex; gap: 4px; }
+  .tab { background: var(--surface); border-radius: 10px 10px 0 0; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; max-width: 240px; }
+  .tab img { width: 16px; height: 16px; }
+  .tab-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab-close { color: var(--slate); margin-left: 4px; }
+
+  /* iPhone home-screen mock */
+  .iphone-mock { background: linear-gradient(160deg, #4a3a2c 0%, #6b4d35 50%, #826048 100%); border-radius: 48px; padding: 24px 16px 0; width: 320px; aspect-ratio: 9/19.5; display: flex; flex-direction: column; gap: 16px; align-items: center; box-shadow: 0 30px 60px -20px rgba(10,10,10,0.4); position: relative; overflow: hidden; }
+  .iphone-mock::before { content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 120px; height: 32px; background: #000; border-radius: 999px; }
+  .iphone-time { color: white; font-weight: 700; font-size: 14px; padding-top: 6px; align-self: flex-start; padding-left: 18px; }
+  .iphone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 12px; padding: 32px 8px; width: 100%; }
+  .iphone-app { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .iphone-app .home-icon { width: 56px; height: 56px; border-radius: 13px; overflow: hidden; }
+  .iphone-app .home-icon img, .iphone-app .home-icon .stub { width: 100%; height: 100%; display: block; }
+  .iphone-app .home-icon .stub { background: linear-gradient(135deg, #888, #ccc); }
+  .iphone-app .name { color: white; font-size: 10px; text-shadow: 0 1px 2px rgba(0,0,0,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .iphone-app.featured .name { font-weight: 700; }
+
+  /* Code blocks */
+  pre.snippet { background: var(--ink); color: #FAFAF7; border-radius: var(--r-md); padding: 24px 28px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; overflow-x: auto; margin: 0; }
+  pre.snippet .c { color: #6BCFB1; }
+  pre.snippet .t { color: #FFB97A; }
+  pre.snippet .s { color: #C6F432; }
+  pre.snippet .a { color: #B7B0F5; }
+
+  .step-list { counter-reset: step; display: flex; flex-direction: column; gap: 16px; padding: 0; margin: 0; list-style: none; }
+  .step-list li { counter-increment: step; padding: 20px 24px 20px 64px; background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); position: relative; font-size: 14px; line-height: 1.5; }
+  .step-list li::before { content: counter(step); position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: white; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+  .step-list code { background: var(--fog); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; }
+
+  .download-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; border: none; cursor: pointer; }
+  .download-btn:hover { background: var(--graphite); }
+  .download-btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .download-btn.secondary:hover { background: var(--ink); color: white; }
+</style>
+</head>
+<body data-screen-label="04 App Icons">
+<div class="wrap">
+
+  <header class="topnav">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <img src="../assets/brand/logo_name.png" alt="Slotique" style="height: 24px;" />
+      <span class="badge badge-fog">App Icons v1.0</span>
+    </div>
+    <a href="../index.html">← All surfaces</a>
+  </header>
+
+  <!-- Hero — App Store icon -->
+  <section data-screen-label="A0 Hero">
+    <div class="hero">
+      <div class="hero-icon"><img src="../assets/icons/ios-app-store-1024.png" alt="Slotique App Icon" /></div>
+      <div>
+        <h1>Slotique on Home Screen.</h1>
+        <p>One asset, every surface — browser tab, iOS Home Screen, App Store listing, TestFlight build, Android home, PWA install. The sloth on Ink, full bleed.</p>
+        <div class="hero-meta">
+          <div><b>Source</b>logo.png · 803×924</div>
+          <div><b>Background</b>Ink · #0A0A0A</div>
+          <div><b>Bleed</b>78% (iOS safe area)</div>
+          <div><b>Largest output</b>1024×1024 · App Store</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIANTS -->
+  <section data-screen-label="A1 Variants">
+    <div class="section-head">
+      <span class="num">A1</span>
+      <h2 class="t-h2" style="margin: 0;">Background variants</h2>
+      <span class="desc">Five backgrounds, one sloth. Swap which folder you ship from <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px; font-size: 12px;">/assets/icons/</code> for each — or run the same set per locale / season.</span>
+    </div>
+
+    <div class="variants-strip">
+      <div class="variant-card">
+        <div class="variant-tile" style="background: var(--paper);"><img src="../assets/icons/ios-app-store-1024.png" alt="" /></div>
+        <div class="variant-meta">
+          <span class="variant-name">Ink</span>
+          <span class="variant-spec">#0A0A0A · default</span>
+          <span class="variant-path">/assets/icons/</span>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="variant-tile" style="background: var(--paper);"><img src="../assets/icons/white/ios-app-store-1024.png" alt="" /></div>
+        <div class="variant-meta">
+          <span class="variant-name">White</span>
+          <span class="variant-spec">#FFFFFF · clean</span>
+          <span class="variant-path">/assets/icons/white/</span>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="variant-tile" style="background: var(--paper);"><img src="../assets/icons/pearl/ios-app-store-1024.png" alt="" /></div>
+        <div class="variant-meta">
+          <span class="variant-name">Pearl</span>
+          <span class="variant-spec">Silver gradient · #F8F8F4 → #C9C9C2</span>
+          <span class="variant-path">/assets/icons/pearl/</span>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="variant-tile" style="background: var(--paper);"><img src="../assets/icons/coral/ios-app-store-1024.png" alt="" /></div>
+        <div class="variant-meta">
+          <span class="variant-name">Coral</span>
+          <span class="variant-spec">Pastel · #FFE7DA → #FFD0B8</span>
+          <span class="variant-path">/assets/icons/coral/</span>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="variant-tile" style="background: var(--paper);"><img src="../assets/icons/violet/ios-app-store-1024.png" alt="" /></div>
+        <div class="variant-meta">
+          <span class="variant-name">Violet</span>
+          <span class="variant-spec">Pastel · #EFE9FF → #D9CDFF</span>
+          <span class="variant-path">/assets/icons/violet/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- On dark / on light comparison -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px;">
+      <div style="background: #0A0A0A; border-radius: var(--r-md); padding: 32px; display: flex; align-items: center; justify-content: center; gap: 32px;">
+        <img src="../assets/icons/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/white/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/pearl/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/coral/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/violet/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+      </div>
+      <div style="background: #FAFAF7; border: 1px solid var(--fog); border-radius: var(--r-md); padding: 32px; display: flex; align-items: center; justify-content: center; gap: 32px;">
+        <img src="../assets/icons/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/white/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/pearl/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/coral/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+        <img src="../assets/icons/violet/ios-app-store-1024.png" width="120" height="120" style="border-radius: 22%;" alt="" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB -->
+  <section data-screen-label="A2 Web">
+    <div class="section-head">
+      <span class="num">A1</span>
+      <h2 class="t-h2" style="margin: 0;">Web</h2>
+      <span class="desc">Favicon set + Apple Touch + PWA manifest. Drop the snippet below into your <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px; font-size: 12px;">&lt;head&gt;</code>.</span>
+    </div>
+
+    <!-- Favicons at actual size -->
+    <div class="actual-row">
+      <div class="col"><img src="../assets/icons/favicon-16.png" width="16" height="16" alt="" /><span class="label">16²</span></div>
+      <div class="col"><img src="../assets/icons/favicon-32.png" width="32" height="32" alt="" /><span class="label">32²</span></div>
+      <div class="col"><img src="../assets/icons/favicon-48.png" width="48" height="48" alt="" /><span class="label">48²</span></div>
+      <div class="col"><img src="../assets/icons/favicon-64.png" width="64" height="64" alt="" /><span class="label">64²</span></div>
+      <div class="col"><img src="../assets/icons/apple-touch-icon.png" width="180" height="180" alt="" style="border-radius: 22%;" /><span class="label">180² · apple-touch</span></div>
+      <div class="col"><img src="../assets/icons/icon-192.png" width="120" height="120" alt="" style="border-radius: 22%;" /><span class="label">192² · PWA</span></div>
+      <div class="col"><img src="../assets/icons/icon-512.png" width="120" height="120" alt="" style="border-radius: 22%;" /><span class="label">512² · PWA</span></div>
+    </div>
+
+    <!-- Browser tab preview -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="tab-preview">
+        <div class="icon-spec">Chrome tab · 16²</div>
+        <div class="tab-bar">
+          <div class="tab"><img src="../assets/icons/favicon-16.png" alt="" /><span class="tab-name">Slotique — Tonight's the night</span><span class="tab-close">×</span></div>
+          <div class="tab" style="opacity: 0.5; background: #DCDCD7;"><div style="width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #6C4BFF, #FF5A1F);"></div><span class="tab-name">Other tab</span></div>
+        </div>
+      </div>
+      <pre class="snippet"><span class="c">&lt;!-- Favicons --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"icon"</span> <span class="a">type</span>=<span class="s">"image/png"</span> <span class="a">sizes</span>=<span class="s">"16x16"</span>  <span class="a">href</span>=<span class="s">"/assets/icons/favicon-16.png"</span><span class="t">&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"icon"</span> <span class="a">type</span>=<span class="s">"image/png"</span> <span class="a">sizes</span>=<span class="s">"32x32"</span>  <span class="a">href</span>=<span class="s">"/assets/icons/favicon-32.png"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- iOS Home Screen --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"apple-touch-icon"</span> <span class="a">sizes</span>=<span class="s">"180x180"</span> <span class="a">href</span>=<span class="s">"/assets/icons/apple-touch-icon.png"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- PWA / Android --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"manifest"</span> <span class="a">href</span>=<span class="s">"/assets/icons/site.webmanifest"</span><span class="t">&gt;</span>
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="s">"theme-color"</span> <span class="a">content</span>=<span class="s">"#0A0A0A"</span><span class="t">&gt;</span></pre>
+    </div>
+  </section>
+
+  <!-- iOS APP -->
+  <section data-screen-label="A3 iOS">
+    <div class="section-head">
+      <span class="num">A3</span>
+      <h2 class="t-h2" style="margin: 0;">iOS — Xcode &amp; TestFlight</h2>
+      <span class="desc">Square, opaque, no rounded corners — iOS applies the mask. The 1024² is what App Store Connect &amp; TestFlight require.</span>
+    </div>
+
+    <!-- iPhone home screen mock -->
+    <div style="display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center;">
+      <div class="iphone-mock">
+        <div class="iphone-time">9:41</div>
+        <div class="iphone-grid">
+          <!-- row 1: featured -->
+          <div class="iphone-app featured"><div class="home-icon"><img src="../assets/icons/ios-iphone-60pt-3x.png" alt="" /></div><span class="name">Slotique</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#34C759,#0A8043);"></div></div><span class="name">Messages</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: #fff;"></div></div><span class="name">Phone</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#A1E1FF,#3D8BFF);"></div></div><span class="name">Safari</span></div>
+
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#1C1C1E,#3A3A3C);"></div></div><span class="name">Camera</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#FFD60A,#FF9500);"></div></div><span class="name">Photos</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#FF2D55,#FF5E3A);"></div></div><span class="name">Music</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: #fff;"></div></div><span class="name">Notes</span></div>
+
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#5856D6,#AF52DE);"></div></div><span class="name">Calendar</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#7B61FF,#3D2BBF);"></div></div><span class="name">Wallet</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: linear-gradient(135deg,#34C759,#27AE60);"></div></div><span class="name">Maps</span></div>
+          <div class="iphone-app"><div class="home-icon"><div class="stub" style="background: #FAFAF7;"></div></div><span class="name">Settings</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="icon-spec" style="margin-bottom: 12px;">iPhone Home Screen · 60pt @3x</div>
+        <h3 class="t-h3" style="margin: 0 0 12px;">Sits naturally next to system apps.</h3>
+        <p style="color: var(--slate); margin: 0 0 24px; line-height: 1.55;">The Ink tile reads as a confident dark icon — not too pure-black, not generic. The sloth shape has enough silhouette weight to register at 60×60pt without feeling busy.</p>
+        <ol class="step-list">
+          <li>In Xcode open <code>Assets.xcassets</code> → <code>AppIcon</code>.</li>
+          <li>Drag the <code>ios-*.png</code> files onto the matching slots — or replace the <code>.appiconset</code> folder with <code>assets/icons/</code> (the included <code>Contents.json</code> maps everything).</li>
+          <li>Archive &amp; upload to App Store Connect. The <code>ios-app-store-1024.png</code> is what TestFlight shows.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- All iOS sizes grid -->
+    <div class="grid" style="grid-template-columns: repeat(5, 1fr); margin-top: 24px;">
+      <div class="icon-card"><div class="tile" style="width: 130px; height: 130px;"><img src="../assets/icons/ios-iphone-60pt-3x.png" width="120" height="120" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">iPhone</span><span class="icon-spec">60pt @3x · 180²</span><span class="icon-use">Home Screen (default)</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 130px; height: 130px;"><img src="../assets/icons/ios-iphone-60pt-2x.png" width="120" height="120" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">iPhone</span><span class="icon-spec">60pt @2x · 120²</span><span class="icon-use">Home Screen (legacy)</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 130px; height: 130px;"><img src="../assets/icons/ios-ipad-83-5pt-2x.png" width="120" height="120" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">iPad Pro</span><span class="icon-spec">83.5pt @2x · 167²</span><span class="icon-use">iPad Pro Home</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 130px; height: 130px;"><img src="../assets/icons/ios-ipad-76pt-2x.png" width="120" height="120" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">iPad</span><span class="icon-spec">76pt @2x · 152²</span><span class="icon-use">iPad Home</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 130px; height: 130px;"><img src="../assets/icons/ios-spotlight-40pt-3x.png" width="120" height="120" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Spotlight</span><span class="icon-spec">40pt @3x · 120²</span><span class="icon-use">Search results</span></div></div>
+
+      <div class="icon-card"><div class="tile" style="width: 100px; height: 100px;"><img src="../assets/icons/ios-spotlight-40pt-2x.png" width="80" height="80" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Spotlight</span><span class="icon-spec">40pt @2x · 80²</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 100px; height: 100px;"><img src="../assets/icons/ios-settings-29pt-3x.png" width="87" height="87" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Settings</span><span class="icon-spec">29pt @3x · 87²</span><span class="icon-use">In Settings list</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 100px; height: 100px;"><img src="../assets/icons/ios-settings-29pt-2x.png" width="58" height="58" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Settings</span><span class="icon-spec">29pt @2x · 58²</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 100px; height: 100px;"><img src="../assets/icons/ios-notif-20pt-3x.png" width="60" height="60" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Notification</span><span class="icon-spec">20pt @3x · 60²</span><span class="icon-use">Lock-screen banner</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 100px; height: 100px;"><img src="../assets/icons/ios-notif-20pt-2x.png" width="40" height="40" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Notification</span><span class="icon-spec">20pt @2x · 40²</span></div></div>
+    </div>
+  </section>
+
+  <!-- PWA / Maskable -->
+  <section data-screen-label="A4 PWA">
+    <div class="section-head">
+      <span class="num">A4</span>
+      <h2 class="t-h2" style="margin: 0;">PWA · Android</h2>
+      <span class="desc">Two flavours: standard (rounded, full art) and maskable (full-bleed art with safe zone — Android applies the device-shape mask).</span>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="icon-card"><div class="tile" style="width: 200px; height: 200px;"><img src="../assets/icons/icon-192.png" width="180" height="180" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Standard</span><span class="icon-spec">192²</span><span class="icon-use">Android Home / PWA install</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 200px; height: 200px;"><img src="../assets/icons/icon-512.png" width="180" height="180" alt="" style="border-radius: 22%;" /></div><div class="icon-meta"><span class="icon-name">Standard</span><span class="icon-spec">512²</span><span class="icon-use">Splash / hi-density</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 200px; height: 200px; background: var(--ink);"><img src="../assets/icons/icon-192-maskable.png" width="180" height="180" alt="" /></div><div class="icon-meta"><span class="icon-name">Maskable</span><span class="icon-spec">192²</span><span class="icon-use">Android adaptive · circle, squircle, etc.</span></div></div>
+      <div class="icon-card"><div class="tile" style="width: 200px; height: 200px; background: var(--ink);"><img src="../assets/icons/icon-512-maskable.png" width="180" height="180" alt="" /></div><div class="icon-meta"><span class="icon-name">Maskable</span><span class="icon-spec">512²</span><span class="icon-use">Adaptive · hi-density</span></div></div>
+    </div>
+  </section>
+
+  <!-- Files -->
+  <section data-screen-label="A5 Files">
+    <div class="section-head">
+      <span class="num">A5</span>
+      <h2 class="t-h2" style="margin: 0;">Files</h2>
+      <span class="desc">Everything lives in <code style="font-family: var(--font-mono); background: var(--fog); padding: 2px 6px; border-radius: 4px; font-size: 12px;">/assets/icons/</code>.</span>
+    </div>
+    <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: var(--r-md); overflow: hidden;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr style="background: var(--paper);">
+            <th style="text-align: left; padding: 14px 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--fog);">File</th>
+            <th style="text-align: left; padding: 14px 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--fog);">Size</th>
+            <th style="text-align: left; padding: 14px 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--fog);">Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px;">favicon-16.png … favicon-64.png</td><td style="padding: 12px 24px;">16, 32, 48, 64</td><td style="padding: 12px 24px; color: var(--slate);">Browser tab favicon</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">apple-touch-icon.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">180²</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">iOS Safari "Add to Home Screen"</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">icon-192.png, icon-512.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">192, 512</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">PWA / Android (rounded)</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">icon-192-maskable.png, icon-512-maskable.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">192, 512</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">PWA maskable (Android adaptive)</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-app-store-1024.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">1024²</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">App Store / TestFlight marketing icon</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-iphone-60pt-2x/3x.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">120, 180</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">iPhone Home Screen</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-ipad-76pt-2x.png, ios-ipad-83-5pt-2x.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">152, 167</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">iPad &amp; iPad Pro Home</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-spotlight-40pt-2x/3x.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">80, 120</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">Spotlight search</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-settings-29pt-2x/3x.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">58, 87</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">iOS Settings</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">ios-notif-20pt-2x/3x.png</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">40, 60</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">Notifications</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">site.webmanifest</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">—</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">PWA manifest</td></tr>
+          <tr><td style="padding: 12px 24px; font-family: var(--font-mono); font-size: 12px; border-top: 1px solid var(--fog);">Contents.json</td><td style="padding: 12px 24px; border-top: 1px solid var(--fog);">—</td><td style="padding: 12px 24px; color: var(--slate); border-top: 1px solid var(--fog);">Xcode AppIcon set descriptor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
