@@ -1,14 +1,14 @@
 /* Slotique design tokens — v2 (modern, bold, contrast-driven).
-   Ink on Paper, Electric coral CTAs, Violet brand accent, Lime for success. */
+   Ink on Paper, Electric rose CTAs, Violet brand accent, Lime for success. */
 :root {
   /* === Palette — high contrast, modern === */
   --ink: #0A0A0A;            /* primary text, dark surfaces, app icon */
   --paper: #FAFAF7;          /* app background — warm off-white */
   --surface: #FFFFFF;        /* cards, modals, sheets */
 
-  --electric: #FF5A1F;       /* primary CTAs, key links */
-  --electric-50: #FFF1EB;
-  --electric-700: #D63E0A;
+  --electric: #E85C75;       /* primary CTAs, key links */
+  --electric-50: #FDF1F3;
+  --electric-700: #C43D55;
 
   --violet: #6C4BFF;         /* secondary, focus, headings accent */
   --violet-50: #F0EBFF;

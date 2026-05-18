@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slotique UI — AI Slop Audit Report</title>
+<style>
+:root {
+  --ink: #0a0a0a;
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --electric: #ff5a1f;
+  --electric-50: #fff1eb;
+  --electric-700: #d63e0a;
+  --violet: #6c4bff;
+  --violet-50: #f0ebff;
+  --lime: #c6f432;
+  --lime-50: #f4fcd6;
+  --graphite: #1f1f23;
+  --slate: #5a5a66;
+  --fog: #efefec;
+  --fog-dark: #ddddd7;
+  --danger: #e5484d;
+  --warning: #f5a524;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Inter", -apple-system, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ---------- Header ---------- */
+.report-header {
+  background: var(--graphite);
+  color: #fff;
+  padding: 56px 24px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.report-header::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 40px,
+    rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px
+  );
+  pointer-events: none;
+}
+.report-header .inner {
+  max-width: 1060px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.report-header h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.report-header h1 span { color: var(--electric); }
+.report-header .subtitle {
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+  max-width: 600px;
+  line-height: 1.55;
+}
+
+/* ---------- Score Bar ---------- */
+.score-bar {
+  max-width: 1060px; margin: -28px auto 0;
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 0 24px;
+}
+.score-card {
+  background: var(--surface);
+  border: 1px solid var(--fog);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px rgba(10,10,10,0.06);
+}
+.score-card .label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--slate);
+  margin-bottom: 6px;
+}
+.score-card .value {
+  font-size: 36px; font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.score-card .value.good { color: #2e7d32; }
+.score-card .value.warn { color: var(--warning); }
+.score-card .value.bad { color: var(--danger); }
+.score-card .note {
+  font-size: 12px;
+  color: var(--slate);
+  margin-top: 6px;
+}
+
+/* ---------- TOC ---------- */
+.toc {
+  max-width: 1060px; margin: 40px auto;
+  padding: 0 24px;
+}
+.toc h2 {
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.toc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.toc-item:hover { background: var(--fog); }
+.toc-item .sev {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px;
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.sev-critical { background: var(--danger); }
+.sev-high { background: var(--warning); }
+.sev-medium { background: var(--violet); }
+.sev-low { background: var(--slate); }
+
+/* ---------- Section ---------- */
+.findings {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.finding {
+  border-top: 1px solid var(--fog);
+  padding: 40px 0 8px;
+}
+.finding-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 6px;
+}
+.finding-head h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tag {
+  display: inline-flex; align-items: center;
+  height: 24px; padding: 0 9px;
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.tag-critical { background: var(--danger); }
+.tag-high { background: var(--warning); color: var(--ink); }
+.tag-medium { background: var(--violet); }
+.tag-low { background: var(--slate); }
+.tag-pass { background: #2e7d32; }
+.finding-desc {
+  font-size: 15px; color: var(--slate);
+  max-width: 680px; margin-bottom: 20px;
+  line-height: 1.6;
+}
+.finding-desc code {
+  background: var(--fog); padding: 2px 6px;
+  border-radius: 4px; font-size: 13px;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+.file-list {
+  font-size: 13px; color: var(--slate);
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 16px;
+  line-height: 2;
+}
+.file-list span {
+  display: inline-flex; align-items: center;
+  background: var(--fog); padding: 2px 8px;
+  border-radius: 4px; margin: 2px 4px 2px 0;
+  white-space: nowrap;
+}
+
+/* ---------- Comparison ---------- */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+@media (max-width: 700px) {
+  .comparison { grid-template-columns: 1fr; }
+}
+.comp-panel {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--fog);
+}
+.comp-panel-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.comp-panel.current .comp-panel-head {
+  background: #fce6e7; color: #b22a2e;
+}
+.comp-panel.better .comp-panel-head {
+  background: #e6f4ea; color: #1b5e20;
+}
+.comp-panel-body {
+  background: var(--surface);
+  padding: 16px;
+}
+.comp-panel-body pre {
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--ink);
+  margin: 0;
+}
+.comp-panel-body pre .hl-bad {
+  background: rgba(229,72,77,0.12);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.comp-panel-body pre .hl-good {
+  background: rgba(46,125,50,0.12);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.comp-panel-body pre .hl-dim {
+  color: var(--slate);
+}
+
+/* ---------- Visual Demo ---------- */
+.visual-demo {
+  border: 1px solid var(--fog);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.visual-demo-head {
+  padding: 10px 16px;
+  background: var(--fog);
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+}
+.visual-demo-body {
+  padding: 32px 24px;
+  background: var(--surface);
+}
+.visual-demo-body.dark {
+  background: var(--graphite);
+}
+
+/* Demo: Section headings */
+.demo-heading-slop {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.demo-heading-better {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.demo-sub-slop {
+  font-size: 16px; color: var(--slate);
+  max-width: 540px; line-height: 1.5;
+}
+
+/* Demo: Sections monotony */
+.demo-sections {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.demo-section-slop {
+  padding: 24px;
+  border: 1px solid var(--fog);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+.demo-section-slop h3 {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.demo-section-slop p {
+  font-size: 14px; color: var(--slate);
+  max-width: 400px; margin: 0 auto;
+}
+
+.demo-section-better-1 {
+  padding: 32px 24px;
+  background: var(--surface);
+  border: 1px solid var(--fog);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  align-items: center;
+}
+.demo-section-better-2 {
+  padding: 24px;
+  background: var(--electric-50);
+  border-radius: 10px;
+  text-align: center;
+}
+.demo-section-better-3 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.demo-section-better-3 > div {
+  padding: 20px; border-radius: 10px;
+  border: 1px solid var(--fog);
+  background: var(--surface);
+}
+
+/* Demo: Hover */
+.demo-card-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.demo-card {
+  width: 200px; padding: 20px;
+  border: 1px solid var(--fog);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: all 0.2s;
+}
+.demo-card h4 { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.demo-card p { font-size: 13px; color: var(--slate); }
+.demo-card-slop:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+.demo-card-better:hover {
+  border-color: var(--electric);
+  box-shadow: 0 0 0 1px var(--electric);
+}
+
+/* Demo: Glow */
+.demo-glow-box {
+  width: 200px; height: 200px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+.demo-glow-slop {
+  background: var(--graphite);
+  position: relative;
+  overflow: hidden;
+}
+.demo-glow-slop::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255,90,31,0.3) 0%, transparent 70%);
+}
+.demo-glow-slop span { position: relative; z-index: 1; }
+.demo-glow-better {
+  background: var(--graphite);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Demo: Inline style vs Tailwind */
+.demo-code-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+@media (max-width: 700px) {
+  .demo-code-compare { grid-template-columns: 1fr; }
+}
+
+/* ---------- Summary Table ---------- */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14px;
+}
+.summary-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+  border-bottom: 2px solid var(--fog);
+}
+.summary-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--fog);
+  vertical-align: top;
+}
+.summary-table tr:hover td { background: var(--fog); }
+
+/* ---------- Good Section ---------- */
+.good-section {
+  background: #e6f4ea;
+  border-radius: 12px;
+  padding: 28px;
+  margin: 32px 0;
+}
+.good-section h3 {
+  color: #1b5e20;
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.good-section ul {
+  list-style: none; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.good-section li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 14px; color: #1b5e20;
+}
+.good-section li::before {
+  content: "✓";
+  font-weight: 700;
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: #1b5e20; color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+/* ---------- Collapsible ---------- */
+details { margin: 8px 0; }
+details summary {
+  cursor: pointer;
+  font-size: 13px; font-weight: 600;
+  color: var(--violet);
+  padding: 6px 0;
+  user-select: none;
+}
+details summary:hover { text-decoration: underline; }
+details[open] summary { margin-bottom: 8px; }
+
+/* ---------- Filter Bar ---------- */
+.filter-bar {
+  max-width: 1060px; margin: 32px auto 0;
+  padding: 0 24px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.filter-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--fog);
+  background: var(--surface);
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--ink);
+}
+.filter-btn:hover { border-color: var(--electric); }
+.filter-btn.active {
+  background: var(--electric);
+  border-color: var(--electric);
+  color: #fff;
+}
+.filter-btn .count {
+  font-size: 11px;
+  background: rgba(0,0,0,0.08);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.filter-btn.active .count {
+  background: rgba(255,255,255,0.25);
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="report-header">
+  <div class="inner">
+    <h1>Slotique UI <span>Slop Audit</span></h1>
+    <p class="subtitle">
+      A deep investigation into AI-generated UI patterns in the Slotique codebase.
+      Each finding is evidence-based with file references, current code, and concrete remediation
+      showing what "better" looks like.
+    </p>
+  </div>
+</div>
+
+<!-- ============ SCORE ============ -->
+<div class="score-bar">
+  <div class="score-card">
+    <div class="label">Findings</div>
+    <div class="value warn">12</div>
+    <div class="note">Across 33+ files</div>
+  </div>
+  <div class="score-card">
+    <div class="label">Critical / High</div>
+    <div class="value bad">4</div>
+    <div class="note">Design system bypass, style inconsistency</div>
+  </div>
+  <div class="score-card">
+    <div class="label">Medium</div>
+    <div class="value warn">5</div>
+    <div class="note">Formulaic patterns, AI tells</div>
+  </div>
+  <div class="score-card">
+    <div class="label">Passing</div>
+    <div class="value good">10</div>
+    <div class="note">Tokens, CVA, icons, avatars, colors</div>
+  </div>
+</div>
+
+<!-- ============ FILTER BAR ============ -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterFindings('all')">All <span class="count">12</span></button>
+  <button class="filter-btn" onclick="filterFindings('critical')">Critical <span class="count">1</span></button>
+  <button class="filter-btn" onclick="filterFindings('high')">High <span class="count">3</span></button>
+  <button class="filter-btn" onclick="filterFindings('medium')">Medium <span class="count">5</span></button>
+  <button class="filter-btn" onclick="filterFindings('low')">Low <span class="count">3</span></button>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="toc">
+  <h2>Jump to finding</h2>
+  <div class="toc-grid">
+    <a href="#f1" class="toc-item"><span class="sev sev-critical">C</span> Text component exists but isn't used</a>
+    <a href="#f2" class="toc-item"><span class="sev sev-high">H</span> Inline style objects everywhere</a>
+    <a href="#f3" class="toc-item"><span class="sev sev-high">H</span> Section heading copypasta</a>
+    <a href="#f4" class="toc-item"><span class="sev sev-high">H</span> Mixed authoring approaches</a>
+    <a href="#f5" class="toc-item"><span class="sev sev-medium">M</span> clamp() monoculture</a>
+    <a href="#f6" class="toc-item"><span class="sev sev-medium">M</span> Raw rgba() instead of tokens</a>
+    <a href="#f7" class="toc-item"><span class="sev sev-medium">M</span> Section layout monotony</a>
+    <a href="#f8" class="toc-item"><span class="sev sev-medium">M</span> Decorative radial glow</a>
+    <a href="#f9" class="toc-item"><span class="sev sev-medium">M</span> Inconsistent max-widths</a>
+    <a href="#f10" class="toc-item"><span class="sev sev-low">L</span> hover:-translate-y on cards</a>
+    <a href="#f11" class="toc-item"><span class="sev sev-low">L</span> Section padding repetition</a>
+    <a href="#f12" class="toc-item"><span class="sev sev-low">L</span> letterSpacing magic number</a>
+  </div>
+</div>
+
+<!-- ============ FINDINGS ============ -->
+<div class="findings">
+
+<!-- ====== WHAT'S GOOD ====== -->
+<div class="good-section">
+  <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> What's already solid — NOT AI slop</h3>
+  <ul>
+    <li><strong>Design tokens</strong> are well-defined in <code>tokens.css</code> with intentional color naming (electric, ink, paper, fog)</li>
+    <li><strong>CVA variants</strong> on all base components (button, card, badge, chip) — proper design system primitives</li>
+    <li><strong>Brand colors are distinct:</strong> electric coral (#ff5a1f) instead of generic blue/purple — a real brand choice</li>
+    <li><strong>Avatars use solid hash-derived colors,</strong> not the gradient pattern AI defaults to</li>
+    <li><strong>Card hover uses border-highlight</strong> (border-electric + shadow ring) on VenueCard — not the float-up pattern</li>
+    <li><strong>No emoji-as-icon abuse</strong> — Lucide React used consistently throughout</li>
+    <li><strong>No dark-mode decorative glows</strong> — dashboard sidebar is clean, not aurora-themed</li>
+    <li><strong>Image fallbacks follow brand rules:</strong> flat bg-fog + diagonal stripe + initial badge, not pastel gradients</li>
+    <li><strong>Self-hosted fonts</strong> with intentional pairing (Geist Sans display + Inter body) — not just "Inter everywhere"</li>
+    <li><strong>Frosted glass header</strong> with scroll-based opacity — functional, not just decorative</li>
+  </ul>
+</div>
+
+<!-- ====== FINDING 1 ====== -->
+<div class="finding" id="f1" data-severity="critical">
+  <div class="finding-head">
+    <span class="tag tag-critical">Critical</span>
+    <h3>1. Text component exists but nobody uses it</h3>
+  </div>
+  <p class="finding-desc">
+    A proper <code>&lt;Text&gt;</code> component defines 11 typographic variants (display-xl, display-l, h1–h4, body-l, body, small, cap, mono)
+    with correct font sizes, line heights, and tracking. But <strong>zero</strong> home page sections use it.
+    Instead, every feature component manually specifies <code>fontSize</code>, <code>lineHeight</code>, and <code>letterSpacing</code> via inline styles — duplicating what's already systematized.
+    This is the #1 AI slop signal: the system exists, but the generated code ignores it.
+  </p>
+
+  <div class="file-list">
+    Affected: <span>hero-section.tsx</span> <span>stats-section.tsx</span> <span>how-it-works.tsx</span>
+    <span>category-grid.tsx</span> <span>featured-studios.tsx</span> <span>for-pros.tsx</span>
+    <span>app-download.tsx</span> <span>faq-section.tsx</span> <span>business-page.tsx</span>
+  </div>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — manual inline styles
+      </div>
+      <div class="comp-panel-body">
+<pre>&lt;h2
+  <span class="hl-dim">className=</span>"font-display font-bold"
+  <span class="hl-bad">style={{
+    fontSize: "clamp(28px, 5vw, 44px)",
+    lineHeight: 1.1,
+    letterSpacing: "-0.02em",
+    margin: "0 0 12px",
+    textWrap: "balance",
+  }}</span>
+&gt;
+  Three taps, you're booked.
+&lt;/h2&gt;
+&lt;p
+  <span class="hl-bad">style={{
+    fontSize: 16,
+    color: "var(--slate)",
+    maxWidth: 540,
+    margin: "0 0 32px",
+    lineHeight: 1.5,
+  }}</span>
+&gt;
+  No accounts to verify...
+&lt;/p&gt;</pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — use the Text component
+      </div>
+      <div class="comp-panel-body">
+<pre>&lt;Text <span class="hl-good">as="h2" variant="display-l"</span>&gt;
+  Three taps, you're booked.
+&lt;/Text&gt;
+&lt;Text <span class="hl-good">variant="body-l"</span>
+  <span class="hl-good">className="text-slate max-w-[540px] mb-8"</span>
+&gt;
+  No accounts to verify...
+&lt;/Text&gt;
+
+<span class="hl-dim">// 2 lines vs 18 lines. Type scale enforced.
+// When you change the system, everything updates.</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Why this matters beyond aesthetics</summary>
+    <p style="font-size:14px; color: var(--slate); line-height: 1.6; padding: 8px 0;">
+      When a design system component is defined but ignored, it means future changes require updating 9+ files instead of 1.
+      A rebrand (new font, new scale) becomes a grep-and-replace nightmare.
+      It also signals to anyone reviewing the code that features were generated without awareness of the system — the hallmark of vibe coding.
+    </p>
+  </details>
+</div>
+
+<!-- ====== FINDING 2 ====== -->
+<div class="finding" id="f2" data-severity="high">
+  <div class="finding-head">
+    <span class="tag tag-high">High</span>
+    <h3>2. Inline style objects everywhere</h3>
+  </div>
+  <p class="finding-desc">
+    33+ files use <code>style={{}}</code> objects, with some files having 16 inline style blocks (for-pros.tsx).
+    The project uses Tailwind v4 with a full token system — there's almost no reason for inline styles.
+    AI models default to inline styles because they're "safe" — no need to reason about Tailwind classes or check what's available.
+  </p>
+
+  <div class="file-list">
+    Top offenders:
+    <span>for-pros.tsx (16)</span> <span>consumer-footer.tsx (11)</span> <span>how-it-works.tsx (8)</span>
+    <span>app-download.tsx (8)</span> <span>consumer-header.tsx (6)</span> <span>business-page.tsx (26!)</span>
+  </div>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — inline style soup
+      </div>
+      <div class="comp-panel-body">
+<pre>&lt;section
+  <span class="hl-bad">style={{
+    background: "var(--electric-50)",
+    padding: "72px 20px",
+  }}</span>
+&gt;
+  &lt;div
+    className="mx-auto grid grid-cols-2
+      text-center min-[720px]:grid-cols-4"
+    <span class="hl-bad">style={{
+      maxWidth: 1200,
+      gap: "32px 16px",
+    }}</span>
+  &gt;</pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — Tailwind tokens
+      </div>
+      <div class="comp-panel-body">
+<pre>&lt;section <span class="hl-good">className="bg-electric-50 px-5 py-18"</span>&gt;
+  &lt;div <span class="hl-good">className="mx-auto max-w-[1200px]
+    grid grid-cols-2 gap-y-8 gap-x-4
+    text-center min-[720px]:grid-cols-4"</span>
+  &gt;
+
+<span class="hl-dim">// All values expressible in Tailwind.
+// No style={} at all.
+// Consistent with every other component.</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 3 ====== -->
+<div class="finding" id="f3" data-severity="high">
+  <div class="finding-head">
+    <span class="tag tag-high">High</span>
+    <h3>3. Section heading copypasta</h3>
+  </div>
+  <p class="finding-desc">
+    Every single home page section uses the <em>identical</em> heading pattern: <code>font-display font-bold</code> +
+    <code>clamp(28px, 5vw, 44px)</code> + <code>letterSpacing: "-0.02em"</code> + <code>margin: "0 0 12px"</code>.
+    This appears verbatim in <strong>8 files</strong>.
+    A human designer would vary the rhythm. AI just copies the pattern because it "worked before."
+  </p>
+
+  <div class="visual-demo">
+    <div class="visual-demo-head">Live comparison: 3 sections in a row</div>
+    <div class="visual-demo-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--danger); margin-bottom: 12px;">Current — identical rhythm</div>
+          <div class="demo-sections">
+            <div class="demo-section-slop">
+              <h3>Three taps, you're booked.</h3>
+              <p>No accounts to verify, no waitlists...</p>
+            </div>
+            <div class="demo-section-slop">
+              <h3>Discover by mood.</h3>
+              <p>Tap a category to jump in...</p>
+            </div>
+            <div class="demo-section-slop">
+              <h3>Questions, answered.</h3>
+              <p>Or just message us...</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1b5e20; margin-bottom: 12px;">Better — varied layouts</div>
+          <div class="demo-sections">
+            <div class="demo-section-better-1">
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--electric); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">How it works</div>
+                <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;">Three taps,<br>you're booked.</div>
+              </div>
+              <div style="font-size: 14px; color: var(--slate);">No accounts to verify, no waitlists, no phoning around.</div>
+            </div>
+            <div class="demo-section-better-2">
+              <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">Discover by mood</div>
+              <div style="font-size: 14px; color: var(--slate); margin-top: 4px;">Tap a category to jump in</div>
+            </div>
+            <div class="demo-section-better-3">
+              <div>
+                <div style="font-size: 18px; font-weight: 700;">FAQ</div>
+                <div style="font-size: 13px; color: var(--slate); margin-top: 4px;">Common questions</div>
+              </div>
+              <div>
+                <div style="font-size: 18px; font-weight: 700;">Help</div>
+                <div style="font-size: 13px; color: var(--slate); margin-top: 4px;">We reply in &lt; 1 hour</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — same block × 8
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// how-it-works.tsx, category-grid.tsx,
+// faq-section.tsx, featured-studios.tsx,
+// app-download.tsx... all identical:</span>
+
+<span class="hl-bad">&lt;h2
+  className="font-display font-bold"
+  style={{
+    fontSize: "clamp(28px, 5vw, 44px)",
+    lineHeight: 1.1,
+    letterSpacing: "-0.02em",
+    margin: "0 0 12px",
+    textWrap: "balance",
+  }}
+&gt;</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — SectionHeader component
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-good">function SectionHeader({
+  kicker,     // optional "HOW IT WORKS"
+  title,      // "Three taps, you're booked."
+  subtitle,   // optional description
+  align = "left",
+}: SectionHeaderProps) {
+  return (
+    &lt;div className={cn(
+      "mb-8", align === "center" && "text-center"
+    )}&gt;
+      {kicker && &lt;Text variant="cap"&gt;...&lt;/Text&gt;}
+      &lt;Text as="h2" variant="display-l"&gt;...&lt;/Text&gt;
+      {subtitle && &lt;Text variant="body-l"&gt;...&lt;/Text&gt;}
+    &lt;/div&gt;
+  );
+}</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 4 ====== -->
+<div class="finding" id="f4" data-severity="high">
+  <div class="finding-head">
+    <span class="tag tag-high">High</span>
+    <h3>4. Two-tier authoring quality</h3>
+  </div>
+  <p class="finding-desc">
+    Base UI components (<code>button.tsx</code>, <code>card.tsx</code>, <code>badge.tsx</code>, <code>chip.tsx</code>)
+    are built with CVA, proper variants, and zero inline styles.
+    Feature components use inline styles, raw CSS values, and ignore the design system.
+    This pattern screams: <em>"system was built by a human, features were vibe-coded."</em>
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current gap — feature code quality
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// button.tsx — clean, systematic:</span>
+const buttonVariants = cva(
+  "inline-flex items-center ...",
+  { variants: { primary: "bg-electric..." } }
+);
+
+<span class="hl-dim">// for-pros.tsx — same codebase, raw CSS:</span>
+<span class="hl-bad">&lt;span style={{
+  color: "rgba(255,255,255,0.7)"
+}}&gt;</span>
+<span class="hl-bad">&lt;div style={{
+  background: "var(--graphite)"
+}}&gt;</span>
+<span class="hl-bad">&lt;span style={{
+  color: "rgba(255,255,255,0.5)"
+}}&gt;</span>
+<span class="hl-bad">&lt;p style={{
+  borderColor: "rgba(255,255,255,0.1)",
+  color: "rgba(255,255,255,0.9)"
+}}&gt;</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — consistent quality
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// Features use the same patterns as UI:</span>
+
+<span class="hl-good">&lt;span className="text-white/70"&gt;</span>
+<span class="hl-good">&lt;div className="bg-graphite"&gt;</span>
+<span class="hl-good">&lt;span className="text-white/50"&gt;</span>
+<span class="hl-good">&lt;p className="border-white/10 text-white/90"&gt;</span>
+
+<span class="hl-dim">// Tailwind opacity modifiers (white/70)
+// replace every rgba() inline style.
+// Zero style={} needed.</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 5 ====== -->
+<div class="finding" id="f5" data-severity="medium">
+  <div class="finding-head">
+    <span class="tag tag-medium">Medium</span>
+    <h3>5. clamp() monoculture</h3>
+  </div>
+  <p class="finding-desc">
+    9 instances of <code>clamp()</code> for font sizes, with <code>clamp(28px, 5vw, 44px)</code> appearing <strong>6 times</strong> verbatim.
+    AI learned that <code>clamp()</code> is "responsive" and applies it identically everywhere, rather than using a proper type scale with defined breakpoints.
+    The result: every section heading is the same size, removing visual hierarchy between sections.
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — same clamp × 6
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// how-it-works.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(28px, 5vw, 44px)"</span>
+<span class="hl-dim">// category-grid.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(28px, 5vw, 44px)"</span>
+<span class="hl-dim">// faq-section.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(28px, 5vw, 44px)"</span>
+<span class="hl-dim">// featured-studios.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(28px, 5vw, 44px)"</span>
+<span class="hl-dim">// app-download.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(28px, 5vw, 44px)"</span>
+<span class="hl-dim">// hero-section.tsx:</span>
+fontSize: <span class="hl-bad">"clamp(36px, 7vw, 64px)"</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — use the existing type scale
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// text.tsx already defines this scale:</span>
+<span class="hl-good">"display-xl": "text-[64px]"  // hero only
+"display-l":  "text-[48px]"  // major sections
+"h1":         "text-[36px]"  // secondary sections
+"h2":         "text-[28px]"  // subsections
+"h3":         "text-[22px]"  // card titles</span>
+
+<span class="hl-dim">// Use responsive Tailwind instead of clamp:</span>
+<span class="hl-good">&lt;Text as="h2" variant="h1"
+  className="md:text-[48px]"
+/&gt;</span>
+
+<span class="hl-dim">// Different sections get different sizes.
+// Visual hierarchy is restored.</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 6 ====== -->
+<div class="finding" id="f6" data-severity="medium">
+  <div class="finding-head">
+    <span class="tag tag-medium">Medium</span>
+    <h3>6. Raw rgba() instead of token-based opacity</h3>
+  </div>
+  <p class="finding-desc">
+    34+ occurrences of raw <code>rgba()</code> values across the codebase, often encoding the same logical colors
+    (<code>rgba(255,255,255,0.7)</code> = "slightly transparent white").
+    Tailwind v4 natively supports opacity modifiers: <code>text-white/70</code>, <code>bg-ink/50</code>, <code>border-white/10</code>.
+    Using raw rgba() bypasses the token system and makes colors unmaintainable.
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — rgba() jungle (for-pros.tsx)
+      </div>
+      <div class="comp-panel-body">
+<pre>color: <span class="hl-bad">"rgba(255,255,255,0.7)"</span>
+color: <span class="hl-bad">"rgba(255,255,255,0.5)"</span>
+color: <span class="hl-bad">"rgba(255,255,255,0.6)"</span>
+color: <span class="hl-bad">"rgba(255,255,255,0.9)"</span>
+borderColor: <span class="hl-bad">"rgba(255,255,255,0.1)"</span>
+borderColor: <span class="hl-bad">"rgba(255,255,255,0.3)"</span>
+background: <span class="hl-bad">"rgba(255,255,255,0.08)"</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — Tailwind opacity modifiers
+      </div>
+      <div class="comp-panel-body">
+<pre>className=<span class="hl-good">"text-white/70"</span>
+className=<span class="hl-good">"text-white/50"</span>
+className=<span class="hl-good">"text-white/60"</span>
+className=<span class="hl-good">"text-white/90"</span>
+className=<span class="hl-good">"border-white/10"</span>
+className=<span class="hl-good">"border-white/30"</span>
+className=<span class="hl-good">"bg-white/[0.08]"</span>
+
+<span class="hl-dim">// Same visual result. Token-aware.
+// If white changes, it all updates.</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 7 ====== -->
+<div class="finding" id="f7" data-severity="medium">
+  <div class="finding-head">
+    <span class="tag tag-medium">Medium</span>
+    <h3>7. Section layout monotony</h3>
+  </div>
+  <p class="finding-desc">
+    The homepage has 8 sections, and 6 of them follow the <em>exact</em> same structure:
+    centered container → <code>&lt;h2&gt;</code> → <code>&lt;p&gt;</code> with <code>maxWidth: 540</code> → content grid.
+    Real marketing pages break the rhythm — left-aligned hero, full-bleed stats, asymmetric layouts, pulled quotes.
+    Monotonous section structure is a top-3 AI pattern indicator per every source.
+  </p>
+
+  <div class="visual-demo">
+    <div class="visual-demo-head">Visual: Current page rhythm vs. varied rhythm</div>
+    <div class="visual-demo-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <!-- Current -->
+        <div>
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--danger); margin-bottom: 16px;">Current — every section identical</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="background: var(--electric-50); border-radius: 8px; padding: 16px; text-align: center;">
+              <div style="height: 10px; width: 60%; background: var(--ink); border-radius: 99px; margin: 0 auto 6px;"></div>
+              <div style="height: 6px; width: 40%; background: var(--fog-dark); border-radius: 99px; margin: 0 auto 12px;"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+              </div>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: 8px; padding: 16px; text-align: center;">
+              <div style="height: 10px; width: 60%; background: var(--ink); border-radius: 99px; margin: 0 auto 6px;"></div>
+              <div style="height: 6px; width: 40%; background: var(--fog-dark); border-radius: 99px; margin: 0 auto 12px;"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+              </div>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: 8px; padding: 16px; text-align: center;">
+              <div style="height: 10px; width: 60%; background: var(--ink); border-radius: 99px; margin: 0 auto 6px;"></div>
+              <div style="height: 6px; width: 40%; background: var(--fog-dark); border-radius: 99px; margin: 0 auto 12px;"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+                <div style="height: 40px; background: var(--fog); border-radius: 6px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Better -->
+        <div>
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1b5e20; margin-bottom: 16px;">Better — varied visual rhythm</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="background: var(--electric-50); border-radius: 8px; padding: 16px;">
+              <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: center;">
+                <div>
+                  <div style="height: 10px; width: 80%; background: var(--ink); border-radius: 99px; margin-bottom: 6px;"></div>
+                  <div style="height: 6px; width: 60%; background: var(--fog-dark); border-radius: 99px;"></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;">
+                  <div style="height: 28px; background: var(--fog); border-radius: 6px;"></div>
+                  <div style="height: 28px; background: var(--fog); border-radius: 6px;"></div>
+                  <div style="height: 28px; background: var(--fog); border-radius: 6px;"></div>
+                </div>
+              </div>
+            </div>
+            <div style="background: var(--ink); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;">
+              <div style="text-align: center;">
+                <div style="height: 20px; width: 60%; background: rgba(255,255,255,0.15); border-radius: 99px; margin: 0 auto 4px;"></div>
+                <div style="height: 5px; width: 70%; background: rgba(255,255,255,0.08); border-radius: 99px; margin: 0 auto;"></div>
+              </div>
+              <div style="text-align: center;">
+                <div style="height: 20px; width: 60%; background: rgba(255,255,255,0.15); border-radius: 99px; margin: 0 auto 4px;"></div>
+                <div style="height: 5px; width: 70%; background: rgba(255,255,255,0.08); border-radius: 99px; margin: 0 auto;"></div>
+              </div>
+              <div style="text-align: center;">
+                <div style="height: 20px; width: 60%; background: rgba(255,255,255,0.15); border-radius: 99px; margin: 0 auto 4px;"></div>
+                <div style="height: 5px; width: 70%; background: rgba(255,255,255,0.08); border-radius: 99px; margin: 0 auto;"></div>
+              </div>
+              <div style="text-align: center;">
+                <div style="height: 20px; width: 60%; background: rgba(255,255,255,0.15); border-radius: 99px; margin: 0 auto 4px;"></div>
+                <div style="height: 5px; width: 70%; background: rgba(255,255,255,0.08); border-radius: 99px; margin: 0 auto;"></div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+              <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: 8px; padding: 12px; aspect-ratio: 1;">
+                <div style="height: 8px; width: 70%; background: var(--ink); border-radius: 99px; margin-bottom: 5px;"></div>
+                <div style="height: 5px; width: 50%; background: var(--fog-dark); border-radius: 99px;"></div>
+              </div>
+              <div style="background: var(--surface); border: 1px solid var(--fog); border-radius: 8px; padding: 12px; aspect-ratio: 1;">
+                <div style="height: 8px; width: 70%; background: var(--ink); border-radius: 99px; margin-bottom: 5px;"></div>
+                <div style="height: 5px; width: 50%; background: var(--fog-dark); border-radius: 99px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 8 ====== -->
+<div class="finding" id="f8" data-severity="medium">
+  <div class="finding-head">
+    <span class="tag tag-medium">Medium</span>
+    <h3>8. Decorative radial glow on "All Categories"</h3>
+  </div>
+  <p class="finding-desc">
+    The "All categories" tile in <code>category-grid.tsx</code> uses:
+    <code>radial-gradient(circle at 50% 30%, rgba(255,90,31,0.3) 0%, transparent 70%)</code>.
+    This is the textbook "aurora borealis" / decorative glow pattern that every AI design guide lists as the #1 tell.
+    The other category tiles don't have it — inconsistent and purposeless.
+  </p>
+
+  <div class="visual-demo">
+    <div class="visual-demo-head">Live demo: glow vs. clean</div>
+    <div class="visual-demo-body dark" style="display: flex; gap: 24px; align-items: center;">
+      <div>
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--danger); margin-bottom: 10px;">Current — decorative glow</div>
+        <div class="demo-glow-box demo-glow-slop">
+          <span>All categories</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #4caf50; margin-bottom: 10px;">Better — subtle differentiation</div>
+        <div class="demo-glow-box demo-glow-better" style="flex-direction: column; gap: 8px;">
+          <span>All categories</span>
+          <span style="font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.5);">Browse 7 types</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — aurora gradient
+      </div>
+      <div class="comp-panel-body">
+<pre>&lt;div
+  className="absolute inset-0 z-[2]"
+  <span class="hl-bad">style={{
+    background:
+      "radial-gradient(circle at 50% 30%,
+        rgba(255,90,31,0.3) 0%,
+        transparent 70%)",
+  }}</span>
+/&gt;</pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — match other tiles or use border
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// Option A: match the other tiles
+// (dark bg, no special treatment)</span>
+<span class="hl-good">className="... bg-ink"</span>
+
+<span class="hl-dim">// Option B: subtle border accent</span>
+<span class="hl-good">className="... bg-ink border
+  border-white/10"</span>
+
+<span class="hl-dim">// Option C: if differentiation needed,
+// use a solid brand color at low opacity</span>
+<span class="hl-good">className="... bg-electric/[0.08]"</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 9 ====== -->
+<div class="finding" id="f9" data-severity="medium">
+  <div class="finding-head">
+    <span class="tag tag-medium">Medium</span>
+    <h3>9. Inconsistent max-widths</h3>
+  </div>
+  <p class="finding-desc">
+    Home page sections use 4 different <code>maxWidth</code> values with no apparent rationale:
+    900px, 1000px, 1100px, 1200px. This signals each section was generated independently
+    without considering the page as a whole. A design system defines 2–3 named content widths.
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — 4 arbitrary widths
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// hero-section.tsx:</span>
+maxWidth: <span class="hl-bad">900</span>
+
+<span class="hl-dim">// how-it-works.tsx:</span>
+maxWidth: <span class="hl-bad">1000</span>
+
+<span class="hl-dim">// for-pros.tsx:</span>
+maxWidth: <span class="hl-bad">1100</span>
+
+<span class="hl-dim">// stats-section.tsx, featured-studios.tsx,
+// app-download.tsx, footer:</span>
+maxWidth: <span class="hl-bad">1200</span>
+
+<span class="hl-dim">// faq-section.tsx:</span>
+maxWidth: <span class="hl-bad">900</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — named content widths
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// Define 2-3 named widths:</span>
+<span class="hl-good">--content-narrow: 720px;  // text-heavy
+--content-default: 1000px; // most sections
+--content-wide: 1200px;   // grids, stats</span>
+
+<span class="hl-dim">// Or add Tailwind utilities:</span>
+<span class="hl-good">className="max-w-content"     // 1000px
+className="max-w-content-lg"  // 1200px
+className="max-w-prose"       // 720px</span>
+
+<span class="hl-dim">// Now a consistent, intentional decision
+// instead of "whatever number felt right"</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 10 ====== -->
+<div class="finding" id="f10" data-severity="low">
+  <div class="finding-head">
+    <span class="tag tag-low">Low</span>
+    <h3>10. hover:-translate-y on Featured Studios cards</h3>
+  </div>
+  <p class="finding-desc">
+    <code>featured-studios.tsx</code> uses <code>hover:-translate-y-1 hover:shadow-soft2</code> (the "float up on hover" pattern).
+    Your own AGENTS.md says: <em>"Reserve hover:-translate-y float for at most one featured component type."</em>
+    Meanwhile, <code>VenueCard</code> correctly uses border-highlight hover. Inconsistency within the same concern (card hover).
+  </p>
+
+  <div class="visual-demo">
+    <div class="visual-demo-head">Interactive: hover over each card</div>
+    <div class="visual-demo-body">
+      <div class="demo-card-row">
+        <div>
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--danger); margin-bottom: 8px;">Float hover (AI default)</div>
+          <div class="demo-card demo-card-slop">
+            <h4>Maven Hair</h4>
+            <p>Shoreditch · 4.9 ★</p>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #1b5e20; margin-bottom: 8px;">Border hover (Slotique system)</div>
+          <div class="demo-card demo-card-better">
+            <h4>Maven Hair</h4>
+            <p>Shoreditch · 4.9 ★</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 11 ====== -->
+<div class="finding" id="f11" data-severity="low">
+  <div class="finding-head">
+    <span class="tag tag-low">Low</span>
+    <h3>11. Section padding repetition</h3>
+  </div>
+  <p class="finding-desc">
+    Nearly every section uses <code>padding: "64px 20px"</code> or <code>padding: "56px 20px"</code> via inline styles.
+    This should be a shared <code>SectionContainer</code> component or a Tailwind utility class.
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — padding in every file
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// how-it-works.tsx:</span>
+<span class="hl-bad">style={{ padding: "64px 20px" }}</span>
+
+<span class="hl-dim">// for-pros.tsx:</span>
+<span class="hl-bad">style={{ padding: "64px 20px" }}</span>
+
+<span class="hl-dim">// app-download.tsx:</span>
+<span class="hl-bad">style={{ padding: "56px 20px" }}</span>
+
+<span class="hl-dim">// faq-section.tsx:</span>
+<span class="hl-bad">style={{ padding: "32px 20px 80px" }}</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — shared component
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-good">function Section({
+  children, className, width = "default",
+}: { ... }) {
+  return (
+    &lt;section className={cn(
+      "px-5 py-16 md:py-20 mx-auto",
+      width === "wide" &amp;&amp; "max-w-[1200px]",
+      width === "default" &amp;&amp; "max-w-[1000px]",
+      width === "narrow" &amp;&amp; "max-w-[720px]",
+      className,
+    )}&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FINDING 12 ====== -->
+<div class="finding" id="f12" data-severity="low">
+  <div class="finding-head">
+    <span class="tag tag-low">Low</span>
+    <h3>12. letterSpacing: "-0.02em" magic number</h3>
+  </div>
+  <p class="finding-desc">
+    The value <code>letterSpacing: "-0.02em"</code> appears in 9 files. The <code>Text</code> component already encodes tracking values
+    for each variant. Using the Text component eliminates these magic numbers.
+    The <code>tracking-tight</code> Tailwind utility (-0.025em) is also available and close enough.
+  </p>
+
+  <div class="comparison">
+    <div class="comp-panel current">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Current — inline magic number
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-bad">style={{
+  letterSpacing: "-0.02em",
+}}</span>
+
+<span class="hl-dim">// Appears 9 times across 8 files.
+// Not derived from any token.</span></pre>
+      </div>
+    </div>
+    <div class="comp-panel better">
+      <div class="comp-panel-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Better — from the system
+      </div>
+      <div class="comp-panel-body">
+<pre><span class="hl-dim">// text.tsx already defines tracking per size:
+// "display-l": "tracking-[-0.02em]"
+// "h1": "tracking-[-0.018em]"</span>
+
+<span class="hl-dim">// Just use the Text component:</span>
+<span class="hl-good">&lt;Text as="h2" variant="display-l"&gt;</span>
+
+<span class="hl-dim">// Or use Tailwind:</span>
+<span class="hl-good">className="tracking-tight"</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SUMMARY TABLE ====== -->
+<div style="border-top: 1px solid var(--fog); padding-top: 40px; margin-top: 16px;">
+  <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;">Summary</h2>
+  <p style="font-size: 15px; color: var(--slate); max-width: 680px; margin-bottom: 24px;">
+    The core design system is good — tokens, CVA components, and brand identity are intentional.
+    The problem is that feature-level code bypasses the system with inline styles, duplicated patterns, and
+    formulaic layouts. Fixing this is mostly mechanical: use the Text component, replace style={} with Tailwind, and extract shared Section/SectionHeader components.
+  </p>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Finding</th>
+        <th>Severity</th>
+        <th>Files</th>
+        <th>Fix effort</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Text component unused</td><td><span class="tag tag-critical" style="font-size:10px;">Critical</span></td><td>9+</td><td>Medium — replace headings with &lt;Text&gt;</td></tr>
+      <tr><td>2</td><td>Inline style objects</td><td><span class="tag tag-high" style="font-size:10px;">High</span></td><td>33+</td><td>High — convert to Tailwind classes</td></tr>
+      <tr><td>3</td><td>Section heading copypasta</td><td><span class="tag tag-high" style="font-size:10px;">High</span></td><td>8</td><td>Low — extract SectionHeader</td></tr>
+      <tr><td>4</td><td>Two-tier authoring quality</td><td><span class="tag tag-high" style="font-size:10px;">High</span></td><td>33+</td><td>High — covered by fixes 1–3</td></tr>
+      <tr><td>5</td><td>clamp() monoculture</td><td><span class="tag tag-medium" style="font-size:10px;">Medium</span></td><td>6</td><td>Low — use Text variants + responsive</td></tr>
+      <tr><td>6</td><td>Raw rgba() values</td><td><span class="tag tag-medium" style="font-size:10px;">Medium</span></td><td>10+</td><td>Medium — replace with TW opacity</td></tr>
+      <tr><td>7</td><td>Section layout monotony</td><td><span class="tag tag-medium" style="font-size:10px;">Medium</span></td><td>6</td><td>Medium — design work needed</td></tr>
+      <tr><td>8</td><td>Decorative radial glow</td><td><span class="tag tag-medium" style="font-size:10px;">Medium</span></td><td>1</td><td>Trivial — remove gradient</td></tr>
+      <tr><td>9</td><td>Inconsistent max-widths</td><td><span class="tag tag-medium" style="font-size:10px;">Medium</span></td><td>8+</td><td>Low — define 2–3 named widths</td></tr>
+      <tr><td>10</td><td>hover:-translate-y on cards</td><td><span class="tag tag-low" style="font-size:10px;">Low</span></td><td>1</td><td>Trivial — swap to border-highlight</td></tr>
+      <tr><td>11</td><td>Section padding repetition</td><td><span class="tag tag-low" style="font-size:10px;">Low</span></td><td>6</td><td>Low — extract Section wrapper</td></tr>
+      <tr><td>12</td><td>letterSpacing magic number</td><td><span class="tag tag-low" style="font-size:10px;">Low</span></td><td>9</td><td>Trivial — use Text or tracking-tight</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====== RECOMMENDED FIX ORDER ====== -->
+<div style="border-top: 1px solid var(--fog); padding-top: 40px; margin-top: 8px;">
+  <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;">Recommended fix order</h2>
+  <p style="font-size: 15px; color: var(--slate); max-width: 680px; margin-bottom: 24px;">
+    Three changes fix 80% of the findings. Do them in this order:
+  </p>
+
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--electric); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;">1</div>
+      <div>
+        <div style="font-size: 17px; font-weight: 700; margin-bottom: 4px;">Extract SectionHeader + Section components</div>
+        <div style="font-size: 14px; color: var(--slate); line-height: 1.6;">
+          Create <code>SectionHeader</code> (uses <code>&lt;Text&gt;</code> internally) and <code>Section</code> (handles padding + max-width).
+          Replace the 8 identical heading blocks across home page.
+          <strong>Fixes: #1, #3, #5, #9, #11, #12.</strong>
+        </div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--electric); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;">2</div>
+      <div>
+        <div style="font-size: 17px; font-weight: 700; margin-bottom: 4px;">Convert inline styles to Tailwind in feature components</div>
+        <div style="font-size: 14px; color: var(--slate); line-height: 1.6;">
+          Replace <code>style={{}}</code> with Tailwind classes. Replace <code>rgba()</code> with opacity modifiers.
+          Focus on: <code>for-pros.tsx</code>, <code>consumer-footer.tsx</code>, <code>business-page.tsx</code>, <code>stats-section.tsx</code>.
+          <strong>Fixes: #2, #4, #6.</strong>
+        </div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--electric); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;">3</div>
+      <div>
+        <div style="font-size: 17px; font-weight: 700; margin-bottom: 4px;">Spot fixes</div>
+        <div style="font-size: 14px; color: var(--slate); line-height: 1.6;">
+          Remove the radial-gradient glow from category-grid.tsx. Swap hover:-translate-y to border-highlight
+          on featured-studios.tsx. These are 5-minute changes.
+          <strong>Fixes: #8, #10.</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== METHODOLOGY ====== -->
+<div style="border-top: 1px solid var(--fog); padding-top: 40px; margin-top: 40px; margin-bottom: 80px;">
+  <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;">Methodology</h2>
+  <p style="font-size: 14px; color: var(--slate); max-width: 680px; line-height: 1.7;">
+    This audit was conducted by reading every UI component and feature file in the <code>frontend/src/</code> tree,
+    pattern-matching against known AI slop indicators from:
+    <a href="https://www.developersdigest.tech/blog/ai-design-slop-and-how-to-spot-it" style="color: var(--violet);">Developers Digest (15 Patterns)</a>,
+    <a href="https://www.thefountaininstitute.com/blog/signs-vibe-coded-ui" style="color: var(--violet);">Fountain Institute (7 Signs)</a>,
+    <a href="https://sailop.com/blog/what-is-ai-slop-7-dimensions-of-generic-design" style="color: var(--violet);">Sailop (7 Dimensions)</a>,
+    <a href="https://thecrit.co/resources/vibe-coding-design-guide" style="color: var(--violet);">The Crit</a>, and
+    <a href="https://docs.bswen.com/blog/2026-03-20-ai-generated-ui-anti-patterns/" style="color: var(--violet);">BSWEN Anti-Patterns Guide</a>.
+    Code pattern counts were verified via codebase grep (inline style count, clamp occurrences, rgba values, letterSpacing magic numbers, font-bold usage).
+    Each finding includes the specific files and line-level evidence.
+  </p>
+</div>
+
+</div><!-- /.findings -->
+
+<script>
+function filterFindings(severity) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.trim().toLowerCase().startsWith(severity === 'all' ? 'all' : severity)) {
+      btn.classList.add('active');
+    }
+  });
+  document.querySelectorAll('.finding').forEach(f => {
+    if (severity === 'all') {
+      f.style.display = '';
+    } else {
+      f.style.display = f.dataset.severity === severity ? '' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
